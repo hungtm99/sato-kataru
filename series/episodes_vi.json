@@ -10,12 +10,12 @@
   ]
  },
  "s03_uchu": {
-  "title_jp": "会社員から宇宙飛行士まで、10段のぼってみた…4,127人が挑んだ仕事、月給はいくら？【アニメ】",
-  "title_vi": "Từ nhân viên văn phòng tới phi hành gia, leo thử 10 bậc… nghề 4.127 người đua vào, lương tháng bao nhiêu?",
+  "title_jp": "会社員から宇宙飛行士まで、10段のぼってみた…受かっても、飛べる保証がない仕事【アニメ】",
+  "title_vi": "Từ nhân viên văn phòng tới phi hành gia, leo thử 10 bậc… đỗ rồi vẫn không chắc được bay",
   "shorts_vi": [
    "Nhóm vỡ trận ở vòng thi cuối: bạn đã làm gì?",
    "Nộp đơn nghỉ cho ông trưởng phòng từng cười nhạo: ông nói gì?",
-   "Lương phi hành gia là bao nhiêu?"
+   "Được công nhận là phi hành gia rồi, còn bao nhiêu năm mới được bay?"
   ],
   "script_vi": "series/vi/s03_uchu.md"
  },

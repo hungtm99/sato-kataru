@@ -90,8 +90,8 @@
   .bd blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:0;font-size:14px}
   .bd hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   .acts{display:flex;gap:8px;margin-top:10px}
-  .ok,.no{border-radius:999px;padding:9px 20px;font-weight:600;font-size:14px;text-align:center}
-  .ok{background:var(--ok);color:#fff}.no{border:1px solid var(--line);color:var(--muted)} .big{display:block;padding:12px}
+  .acts a,a.big{border-radius:999px;padding:9px 20px;font-weight:600;font-size:14px;text-align:center}
+  a.yes{background:var(--ok);color:#fff}a.no{border:1px solid var(--line);color:var(--muted)} a.big{display:block;padding:12px}
   .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
   .nums b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
   .todo a{display:block;padding:9px 0;border-top:1px dashed var(--line)} .todo a:first-of-type{border-top:0}
@@ -163,7 +163,7 @@ function rel(iso){
   const s=d?`${d} ngày ${h%24} giờ`:h?`${h} giờ ${m%60} phút`:`${m} phút`;
   return ms>=0?`còn ${s}`:`${s} trước`;
 }
-function dur(a,b){const m=Math.round(((b?new Date(b):new Date())-new Date(a))/60000);return m>=60?`${Math.floor(m/60)} giờ ${m%60} phút`:`${m} phút`;}
+function dur(a,b){const m=Math.round(((b?new Date(b):new Date())-new Date(a))/60000);return m<1?"<1 phút":m>=60?`${Math.floor(m/60)} giờ ${m%60} phút`:`${m} phút`;}
 async function j(url){const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json();}
 async function t(url){const r=await fetch(url+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.text();}
 
@@ -218,10 +218,10 @@ function renderJobs(q){
   const jobs=(q.jobs||[]).filter(x=>x.status!=="skipped").sort((a,b)=>new Date(a.publish_at)-new Date(b.publish_at)).map(x=>LIVE&&["approved","test"].includes(x.status)?{...x,status:"rendering"}:x);
   const need=jobs.filter(x=>["pending","hold"].includes(x.status));
   document.getElementById("need").innerHTML = need.length
-    ? (need.filter(x=>x.status==="pending").length>1?`<a class="ok big" target="_blank" href="${issue("duyet",need.filter(x=>x.status==="pending").map(x=>x.ep).join(" "))}">Duyệt tất cả (${need.filter(x=>x.status==="pending").length})</a>`:"")+need.map(x=>`<div class="card"><div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
+    ? (need.filter(x=>x.status==="pending").length>1?`<a class="yes big" target="_blank" href="${issue("duyet",need.filter(x=>x.status==="pending").map(x=>x.ep).join(" "))}">Duyệt tất cả (${need.filter(x=>x.status==="pending").length})</a>`:"")+need.map(x=>`<div class="card"><div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
         <div style="margin-top:6px">${titleBlock(x.ep)}</div>
         <div class="muted" style="margin-top:6px">${x.kind==="short"?"Short":"Tập dài"} · dự kiến ${fmt(x.publish_at,{weekday:"short"})} · ${esc(x.note||"")}${x.main_id?` · <a href="https://youtu.be/${x.main_id}" target="_blank">xem video riêng tư</a>`:""}</div>
-        <div class="acts"><a class="ok" target="_blank" href="${issue("duyet",x.ep)}">Duyệt</a><a class="no" target="_blank" href="${issue("bo",x.ep)}">Bỏ</a></div>
+        <div class="acts"><a class="yes" target="_blank" href="${issue("duyet",x.ep)}">Duyệt</a><a class="no" target="_blank" href="${issue("bo",x.ep)}">Bỏ</a></div>
         ${readBtn((VI[x.ep]||{}).script_vi,(VI[x.ep]||{}).title_vi||x.ep)}</div>`).join("")
     : `<div class="card empty">Không có tập nào đang chờ bạn duyệt 🎉</div>`;
   const long=jobs.filter(x=>x.kind!=="short");
@@ -281,7 +281,7 @@ async function renderRun(){
     try{
       const jb=await j(`${API}/actions/runs/${run.id}/jobs`);
       const s=(jb.jobs&&jb.jobs[0]&&jb.jobs[0].steps)||[];
-      steps=`<ul class="rsteps">${s.filter(x=>!x.name.startsWith("Post ")&&x.name!=="Stop containers"&&x.name!=="Complete job").map(x=>{
+      steps=`<ul class="rsteps">${s.filter(x=>!x.name.startsWith("Post ")&&x.name!=="Stop containers"&&x.name!=="Complete job"&&x.conclusion!=="skipped").map(x=>{
         const c = x.status==="in_progress"?"run": x.conclusion==="success"?"ok": x.conclusion==="skipped"?"skip": x.conclusion?"bad":"";
         const ic = c==="ok"?"✓":c==="bad"?"!":c==="skip"?"–":"";
         const tm = x.started_at? (x.completed_at? dur(x.started_at,x.completed_at) : (x.status==="in_progress"? dur(x.started_at):"")) : "";

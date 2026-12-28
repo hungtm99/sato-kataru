@@ -1,0 +1,72 @@
+[2026-12-28 18:33] bước lint…
+Kiểm tra kịch bản s03_uchu: 30 cảnh, 99 câu
+=> ĐẠT (0 cảnh báo)
+[2026-12-28 18:33] bước giong…
+99 câu, 46 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s03/audio_report.md
+[2026-12-28 18:36] bước render…
+Tập: s03 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: 4 (RAM trống 6356 MB)
+  cảnh 1/30 đã dựng hình (tổng 0.1 phút)
+  cảnh 2/30 đã dựng hình (tổng 0.6 phút)
+  cảnh 3/30 đã dựng hình (tổng 1.1 phút)
+  cảnh 4/30 đã dựng hình (tổng 1.7 phút)
+  cảnh 5/30 đã dựng hình (tổng 2.0 phút)
+  cảnh 6/30 đã dựng hình (tổng 2.5 phút)
+  cảnh 7/30 đã dựng hình (tổng 3.0 phút)
+  cảnh 8/30 đã dựng hình (tổng 3.3 phút)
+  cảnh 9/30 đã dựng hình (tổng 3.3 phút)
+  cảnh 10/30 đã dựng hình (tổng 3.6 phút)
+  cảnh 11/30 đã dựng hình (tổng 3.9 phút)
+  cảnh 12/30 đã dựng hình (tổng 4.2 phút)
+  cảnh 13/30 đã dựng hình (tổng 4.7 phút)
+  cảnh 14/30 đã dựng hình (tổng 5.0 phút)
+  cảnh 15/30 đã dựng hình (tổng 5.6 phút)
+  cảnh 16/30 đã dựng hình (tổng 6.2 phút)
+  cảnh 17/30 đã dựng hình (tổng 6.7 phút)
+  cảnh 18/30 đã dựng hình (tổng 7.3 phút)
+  cảnh 19/30 đã dựng hình (tổng 7.7 phút)
+  cảnh 20/30 đã dựng hình (tổng 8.2 phút)
+  cảnh 21/30 đã dựng hình (tổng 8.4 phút)
+  cảnh 22/30 đã dựng hình (tổng 9.0 phút)
+  cảnh 23/30 đã dựng hình (tổng 9.8 phút)
+  cảnh 24/30 đã dựng hình (tổng 10.0 phút)
+  cảnh 25/30 đã dựng hình (tổng 10.2 phút)
+  cảnh 26/30 đã dựng hình (tổng 10.4 phút)
+  cảnh 27/30 đã dựng hình (tổng 10.5 phút)
+  cảnh 28/30 đã dựng hình (tổng 10.7 phút)
+  cảnh 29/30 đã dựng hình (tổng 10.9 phút)
+  cảnh 30/30 đã dựng hình (tổng 11.1 phút)
+Độ to: -15.3 LUFS, đỉnh -1.7 dBTP
+
+OK series/episodes/s03_uchu/output/s03_1080p.mp4  11.1 phút  30 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/s03_uchu/output/youtube.txt + thumbnail.png
+[2026-12-28 18:54] bước am_luong…
+s03: -15.3 LUFS, đỉnh -1.6 dBTP
+s03: -14.4 LUFS, đỉnh -1.3 dBTP
+[2026-12-28 18:54] bước pack…
+Gói đăng YouTube: series/episodes/s03_uchu/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-28 18:54] bước qa…
+QA s03: ĐẠT — sẵn sàng đăng
+
+  ! Độ dài 11:08 (≥12:00 để đặt quảng cáo giữa video)
+  ✓ Khung hình 1920x1080
+  ✓ Tiếng/hình lệch 0.10s
+  ✓ Độ to -14.4 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -1.3 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit giọng là VOICEVOX (không phải bản nháp)
+  ✓ Credit đủ giọng
+  ✓ 13 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 40 ký tự
+  ✓ Mô tả 1187 ký tự (≤5000)
+  ✓ Tag 119 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 184 KB
+[2026-12-28 18:54] bước shorts…
+  Short 1: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts/s03_s1.mp4  32.0s
+  Short 2: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts/s03_s2.mp4  46.3s
+  Short 3: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts/s03_s3.mp4  41.7s
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts  (chữ đăng: posts.txt)
+[2026-12-28 18:56] render xong
+[2026-12-28 18:56] video: https://youtu.be/R_ymyCjRORs (hẹn 2026-12-30T18:00+07:00)
+[2026-12-28 18:57] Short: https://youtu.be/09svpAKMCW0, https://youtu.be/r0DT4b4Lp-g, https://youtu.be/1pPTWOzNPAk

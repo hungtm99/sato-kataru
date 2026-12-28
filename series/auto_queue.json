@@ -22,14 +22,20 @@
     {
       "ep": "s03_uchu",
       "kind": "long",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2026-12-30T18:00+07:00",
       "shorts_at": [
         "2027-01-01T20:00+07:00",
         "2027-01-02T20:00+07:00",
         "2027-01-03T20:00+07:00"
       ],
-      "note": ""
+      "note": "",
+      "main_id": "R_ymyCjRORs",
+      "short_ids": [
+        "09svpAKMCW0",
+        "r0DT4b4Lp-g",
+        "1pPTWOzNPAk"
+      ]
     },
     {
       "ep": "s05_shirobai",

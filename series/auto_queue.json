@@ -51,9 +51,10 @@
     {
       "ep": "z39_satou",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-04T18:00+07:00",
-      "note": ""
+      "note": "",
+      "main_id": "CrYy7t48Yp4"
     },
     {
       "ep": "z40_shirobai",

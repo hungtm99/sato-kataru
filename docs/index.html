@@ -153,8 +153,9 @@ function stepper(j){
     return `<div class="step ${c}"><div class="bar"></div>${n}</div>`;}).join("")}</div>`;
 }
 
+let LIVE=false;
 function renderJobs(q){
-  const jobs=(q.jobs||[]).slice().reverse();
+  const jobs=(q.jobs||[]).slice().reverse().map(x=>LIVE&&["approved","test"].includes(x.status)?{...x,status:"rendering"}:x);
   const need=jobs.filter(x=>x.status==="pending");
   document.getElementById("need").innerHTML = need.length
     ? need.map(x=>`<div class="card"><div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
@@ -206,7 +207,7 @@ async function renderRun(){
     const runs=r.workflow_runs||[];
     if(!runs.length){el.innerHTML=`<div class="empty">Chưa có lần chạy nào.</div>`;return;}
     const run=runs.find(x=>x.status!=="completed")||runs[0];
-    const live=run.status!=="completed";
+    const live=run.status!=="completed"; LIVE=live;
     const st= live ? ["Đang chạy","var(--run)",true] : run.conclusion==="success" ? ["Xong","var(--ok)"] : run.conclusion==="cancelled" ? ["Đã huỷ","var(--idle)"] : ["Lỗi","var(--accent)"];
     let steps="";
     try{
@@ -229,10 +230,10 @@ async function load(){
   let q={jobs:[]}, cal=null;
   try{ q=await j(RAW+"series/auto_queue.json"); }catch(e){ document.getElementById("jobs").innerHTML=`<div class="card err">Không đọc được hàng đợi (${esc(e.message)}).</div>`; }
   try{ cal=await j(RAW+"series/content_calendar.json"); }catch(e){}
+  await renderRun();
   renderJobs(q); renderTimeline(q,cal);
   const ep=((q.jobs||[]).slice().reverse().find(x=>x.status!=="github")||{}).ep;
   if(ep){ try{ const lg=await t(RAW+`build/auto/${ep}.log`); document.getElementById("log").textContent=lg.trim().split("\n").filter(l=>l.startsWith("[")).slice(-15).join("\n")||"—"; }catch(e){ document.getElementById("log").textContent="Chưa có nhật ký (máy chủ chưa chạy xong lần nào)."; } }
-  await renderRun();
   document.getElementById("upd").textContent="Cập nhật "+new Date().toLocaleTimeString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
 }
 document.getElementById("btn").onclick=load;

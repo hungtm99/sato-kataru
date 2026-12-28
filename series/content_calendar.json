@@ -1,0 +1,77 @@
+{
+  "_huong_dan": "Lịch đăng do Claude cập nhật (ngoài hàng đợi tự động). status: scheduled | published",
+  "items": [
+    {
+      "at": "2026-12-26T19:35+07:00",
+      "kind": "Short 由来",
+      "code": "z30",
+      "title": "【由来】門松",
+      "video_id": "JeLUpmO2xb0",
+      "status": "scheduled"
+    },
+    {
+      "at": "2026-12-27T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z31",
+      "title": "【由来】福袋",
+      "video_id": "9YMzHmszLrI",
+      "status": "scheduled"
+    },
+    {
+      "at": "2026-12-28T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z32",
+      "title": "【由来】おせち",
+      "video_id": "iZnJbv_w680",
+      "status": "scheduled"
+    },
+    {
+      "at": "2026-12-29T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z33",
+      "title": "【由来】お屠蘇",
+      "video_id": "z5hCRTQg1Dc",
+      "status": "scheduled"
+    },
+    {
+      "at": "2026-12-30T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z34",
+      "title": "【由来】除夜の鐘",
+      "video_id": "xF90UZEPF98",
+      "status": "scheduled"
+    },
+    {
+      "at": "2026-12-31T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z35",
+      "title": "【由来】大晦日",
+      "video_id": "CRZprMi7z5s",
+      "status": "scheduled"
+    },
+    {
+      "at": "2027-01-01T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z36",
+      "title": "【由来】初詣",
+      "video_id": "fS5kILKkoc0",
+      "status": "scheduled"
+    },
+    {
+      "at": "2027-01-02T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z37",
+      "title": "【由来】初夢",
+      "video_id": "02ws0YPZiE4",
+      "status": "scheduled"
+    },
+    {
+      "at": "2027-01-03T18:00+07:00",
+      "kind": "Short 由来",
+      "code": "z38",
+      "title": "【由来】お年玉",
+      "video_id": "02IlQNFKFuk",
+      "status": "scheduled"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>佐藤くんが語る — Tiến độ</title>
+<meta name="theme-color" content="#14161c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fffdf8; --ink:#1d1d22; --muted:#6b6a72; --line:#e4dfd3;
+    --accent:#c8402c; --ok:#2f7d4f; --warn:#b7791f; --run:#2b5fb4; --idle:#8a8794;
+    --radius:16px; --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(40,30,10,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14161c; --card:#1d2028; --ink:#eceae4; --muted:#9a98a3; --line:#2c303a;
+      --accent:#ff6a4d; --ok:#5cc58a; --warn:#e8b04a; --run:#6f9df0; --idle:#7c7a86;
+      --shadow:0 1px 0 rgba(255,255,255,.03), 0 10px 30px -14px rgba(0,0,0,.6); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;
+    padding:env(safe-area-inset-top) 0 40px;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand .jp{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:26px;letter-spacing:.02em}
+  .brand .jp span{color:var(--accent)}
+  .brand .sub{color:var(--muted);font-size:13px}
+  .refresh{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+  button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:7px 14px;cursor:pointer}
+  button:active{transform:scale(.97)}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:26px 2px 10px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+  .grid{display:grid;gap:12px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;
+    background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);white-space:nowrap}
+  .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+  .pill.live::before{animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .title{font-weight:700;font-size:17px}
+  .jpt{font-family:"Noto Sans JP",sans-serif;font-weight:700}
+  .muted{color:var(--muted);font-size:13px}
+  a{color:var(--run);text-decoration:none} a:hover{text-decoration:underline}
+  /* stepper */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 6px}
+  .step{font-size:12px;color:var(--muted);text-align:center}
+  .step .bar{height:6px;border-radius:6px;background:var(--line);margin-bottom:6px;overflow:hidden;position:relative}
+  .step.done .bar{background:var(--ok)} .step.done{color:var(--ink)}
+  .step.now .bar{background:linear-gradient(90deg,var(--run) 0 40%,var(--line) 40%)}
+  .step.now .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:sweep 1.4s infinite}
+  .step.now{color:var(--run);font-weight:600}
+  .step.bad .bar{background:var(--accent)} .step.bad{color:var(--accent);font-weight:600}
+  @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-top:8px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0}
+  .count{font-variant-numeric:tabular-nums;font-weight:600}
+  /* run steps */
+  .rsteps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .rsteps li{display:flex;align-items:center;gap:10px;font-size:14px}
+  .dot{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;color:#fff;background:var(--line)}
+  .dot.ok{background:var(--ok)} .dot.run{background:var(--run);animation:pulse 1.2s infinite} .dot.bad{background:var(--accent)} .dot.skip{background:var(--idle)}
+  /* timeline */
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px dashed var(--line)}
+  .tl li:first-child{border-top:0}
+  .tl .when{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);line-height:1.3}
+  .tl .when b{display:block;color:var(--ink);font-size:14px}
+  .tl li.past{opacity:.55}
+  .tl li.today .when b{color:var(--accent)}
+  .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--line);color:var(--muted);margin-right:6px}
+  .tag.long{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+  pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);max-height:260px;overflow:auto}
+  .empty{color:var(--muted);text-align:center;padding:18px}
+  .err{color:var(--accent);font-size:13px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="jp">佐藤くんが<span>語る</span></div>
+      <div class="sub">Bảng theo dõi tiến độ sản xuất &amp; đăng video</div>
+    </div>
+    <div class="refresh"><span id="upd">Đang tải…</span><button id="btn">Làm mới</button></div>
+  </header>
+
+  <h2>Máy chủ đang làm gì</h2>
+  <div id="run" class="card"><div class="empty">Đang tải…</div></div>
+
+  <h2>Cần bạn duyệt</h2>
+  <div id="need" class="grid"></div>
+
+  <h2>Tập dài tự động</h2>
+  <div id="jobs" class="grid"></div>
+
+  <h2>Lịch đăng 14 ngày tới</h2>
+  <div class="card"><ul id="tl" class="tl"></ul></div>
+
+  <h2>Nhật ký gần nhất</h2>
+  <div class="card"><pre id="log">—</pre></div>
+
+  <footer>Tự làm mới mỗi phút · Dữ liệu từ repo hungtm99/sato-kataru · <a href="https://github.com/hungtm99/sato-kataru/actions" target="_blank">Mở tab Actions</a></footer>
+</div>
+
+<script>
+const OWNER="hungtm99", REPO="sato-kataru";
+const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
+const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const TZ="Asia/Ho_Chi_Minh";
+
+const ST={
+  pending:  ["Chờ duyệt","var(--warn)"],
+  approved: ["Đã duyệt · chờ máy chủ","var(--run)"],
+  test:     ["Render thử · chờ máy chủ","var(--run)"],
+  rendering:["Đang render","var(--run)",true],
+  rendered: ["Đã render · chờ đăng","var(--run)"],
+  uploaded: ["Đã hẹn giờ đăng","var(--ok)"],
+  tested:   ["Render thử xong","var(--ok)"],
+  late:     ["Trễ giờ · để Riêng tư","var(--warn)"],
+  failed:   ["Lỗi","var(--accent)"],
+  github:   ["Chuyển GitHub","var(--idle)"],
+};
+const pill=(s)=>{const [t,c,live]=ST[s]||[s,"var(--idle)"];return `<span class="pill${live?" live":""}" style="--c:${c}">${t}</span>`;};
+const esc=(s)=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const fmt=(iso,opt={})=>new Date(iso).toLocaleString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",...opt});
+const dayKey=(d)=>new Date(d).toLocaleDateString("en-CA",{timeZone:TZ});
+function rel(iso){
+  const ms=new Date(iso)-Date.now(), a=Math.abs(ms), m=Math.round(a/60000), h=Math.floor(m/60), d=Math.floor(h/24);
+  const s=d?`${d} ngày ${h%24} giờ`:h?`${h} giờ ${m%60} phút`:`${m} phút`;
+  return ms>=0?`còn ${s}`:`${s} trước`;
+}
+function dur(a,b){const m=Math.round(((b?new Date(b):new Date())-new Date(a))/60000);return m>=60?`${Math.floor(m/60)} giờ ${m%60} phút`:`${m} phút`;}
+async function j(url){const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json();}
+async function t(url){const r=await fetch(url+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.text();}
+
+function stage(s){ // vị trí trên thanh 4 bước
+  return {pending:0,approved:1,test:1,rendering:1,rendered:2,tested:2,uploaded:3,late:2,failed:-1}[s] ?? 0;
+}
+function stepper(j){
+  const names=["Duyệt","Render","Tải lên","Công khai"], s=j.status, k=stage(s);
+  const published = s==="uploaded" && j.publish_at && new Date(j.publish_at)<Date.now();
+  return `<div class="steps">${names.map((n,i)=>{
+    let c="";
+    if(s==="failed"){ c = i===0?"done":(i===1?"bad":""); }
+    else if(published || i<k || (i===0 && s!=="pending")) c="done";
+    else if(i===k && ["rendering","approved","test"].includes(s) && i===1) c="now";
+    else if(i===k && s==="rendered") c="now";
+    else if(i===3 && s==="uploaded") c="now";
+    return `<div class="step ${c}"><div class="bar"></div>${n}</div>`;}).join("")}</div>`;
+}
+
+function renderJobs(q){
+  const jobs=(q.jobs||[]).slice().reverse();
+  const need=jobs.filter(x=>x.status==="pending");
+  document.getElementById("need").innerHTML = need.length
+    ? need.map(x=>`<div class="card"><div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
+        <div class="muted" style="margin-top:6px">Mở chat với Claude và trả lời "duyệt ${esc(x.ep)}". ${esc(x.note||"")}</div></div>`).join("")
+    : `<div class="card empty">Không có tập nào đang chờ bạn duyệt 🎉</div>`;
+  document.getElementById("jobs").innerHTML = jobs.length ? jobs.map(x=>{
+    const vid = x.main_id ? `<a href="https://youtu.be/${x.main_id}" target="_blank">youtu.be/${x.main_id}</a>` : "—";
+    const shorts = (x.shorts_at||[]).map((a,i)=>{const id=(x.short_ids||[])[i];return `${fmt(a)}${id?` · <a href="https://youtu.be/${id}" target="_blank">xem</a>`:""}`;}).join("<br>")||"—";
+    return `<div class="card">
+      <div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
+      ${stepper(x)}
+      <dl class="kv">
+        <dt>Công khai</dt><dd>${x.publish_at?`${fmt(x.publish_at,{weekday:"short"})} <span class="muted count">(${rel(x.publish_at)})</span>`:"—"}</dd>
+        <dt>Video</dt><dd>${vid}</dd>
+        <dt>Short</dt><dd>${shorts}</dd>
+        ${x.note?`<dt>Ghi chú</dt><dd>${esc(x.note)}</dd>`:""}
+      </dl></div>`;}).join("") : `<div class="card empty">Chưa có tập nào trong hàng đợi.</div>`;
+}
+
+function renderTimeline(q,cal){
+  const now=Date.now(), end=now+14*864e5, start=now-2*864e5, ev=[];
+  for(const x of q.jobs||[]){
+    if(["github"].includes(x.status)) continue;
+    if(x.publish_at) ev.push({at:x.publish_at,kind:"Tập dài",title:x.ep,long:true,id:x.main_id,st:x.status});
+    (x.shorts_at||[]).forEach((a,i)=>ev.push({at:a,kind:"Short",title:`${x.ep} · s${i+1}`,id:(x.short_ids||[])[i],st:x.status}));
+  }
+  for(const c of (cal&&cal.items)||[]) ev.push({at:c.at,kind:c.kind,title:c.title,id:c.video_id,st:c.status});
+  const list=ev.filter(e=>{const tt=new Date(e.at);return tt>=start&&tt<=end;}).sort((a,b)=>new Date(a.at)-new Date(b.at));
+  const today=dayKey(now);
+  document.getElementById("tl").innerHTML = list.length ? list.map(e=>{
+    const tt=new Date(e.at), past=tt<now, isToday=dayKey(tt)===today;
+    const d=tt.toLocaleDateString("vi-VN",{timeZone:TZ,weekday:"short",day:"2-digit",month:"2-digit"});
+    const h=tt.toLocaleTimeString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+    const ok = e.id ? `<a href="https://youtu.be/${e.id}" target="_blank">${past?"Đã lên":"Đã hẹn"}</a>` : `<span class="muted">${e.long?(ST[e.st]||[e.st])[0]:"chưa tải"}</span>`;
+    return `<li class="${past?"past":""} ${isToday?"today":""}"><div class="when"><b>${isToday?"Hôm nay":d}</b>${h}</div>
+      <div><span class="tag ${e.long?"long":""}">${esc(e.kind)}</span><span class="jpt">${esc(e.title)}</span></div><div>${ok}</div></li>`;}).join("")
+    : `<li class="empty">Không có lịch trong 14 ngày tới.</li>`;
+}
+
+const STEP_VN={"Set up job":"Khởi động","Initialize containers":"Bật VOICEVOX","Run actions/checkout@v4":"Lấy mã nguồn",
+  "Có việc không?":"Kiểm tra hàng đợi","Run actions/setup-python@v5":"Cài Python","Cài công cụ":"Cài công cụ",
+  "Đặt khoá YouTube (không in ra log)":"Nạp khoá YouTube","Lấy lại video đã render ở lần chạy trước (nếu có)":"Lấy video đã render",
+  "Chờ VOICEVOX sẵn sàng":"Chờ VOICEVOX","Render + đăng":"Render + đăng","Giữ video đã render cho lần chạy sau":"Lưu video",
+  "Lưu video làm bản tải về (7 ngày)":"Lưu bản tải về","Ghi trạng thái về repo":"Ghi trạng thái"};
+async function renderRun(){
+  const el=document.getElementById("run");
+  try{
+    const r=await j(`${API}/actions/runs?per_page=5`);
+    const runs=r.workflow_runs||[];
+    if(!runs.length){el.innerHTML=`<div class="empty">Chưa có lần chạy nào.</div>`;return;}
+    const run=runs.find(x=>x.status!=="completed")||runs[0];
+    const live=run.status!=="completed";
+    const st= live ? ["Đang chạy","var(--run)",true] : run.conclusion==="success" ? ["Xong","var(--ok)"] : run.conclusion==="cancelled" ? ["Đã huỷ","var(--idle)"] : ["Lỗi","var(--accent)"];
+    let steps="";
+    try{
+      const jb=await j(`${API}/actions/runs/${run.id}/jobs`);
+      const s=(jb.jobs&&jb.jobs[0]&&jb.jobs[0].steps)||[];
+      steps=`<ul class="rsteps">${s.filter(x=>!x.name.startsWith("Post ")&&x.name!=="Stop containers"&&x.name!=="Complete job").map(x=>{
+        const c = x.status==="in_progress"?"run": x.conclusion==="success"?"ok": x.conclusion==="skipped"?"skip": x.conclusion?"bad":"";
+        const ic = c==="ok"?"✓":c==="bad"?"!":c==="skip"?"–":"";
+        const tm = x.started_at? (x.completed_at? dur(x.started_at,x.completed_at) : (x.status==="in_progress"? dur(x.started_at):"")) : "";
+        return `<li><span class="dot ${c}">${ic}</span><span style="flex:1">${esc(STEP_VN[x.name]||x.name)}</span><span class="muted count">${tm}</span></li>`;}).join("")}</ul>`;
+    }catch(e){}
+    el.innerHTML=`<div class="row"><span class="title">Lần chạy #${run.run_number}</span><span class="pill${st[2]?" live":""}" style="--c:${st[1]}">${st[0]}</span></div>
+      <div class="muted" style="margin-top:4px">Bắt đầu ${fmt(run.run_started_at||run.created_at)} · ${live?"đã chạy ":"mất "}${dur(run.run_started_at||run.created_at, live?null:run.updated_at)} ·
+      <a href="${run.html_url}" target="_blank">chi tiết</a></div>${steps}`;
+  }catch(e){ el.innerHTML=`<div class="err">Không đọc được trạng thái máy chủ (${esc(e.message)}). GitHub giới hạn 60 lần/giờ cho mỗi mạng; thử lại sau ít phút.</div>`; }
+}
+
+async function load(){
+  document.getElementById("upd").textContent="Đang tải…";
+  let q={jobs:[]}, cal=null;
+  try{ q=await j(RAW+"series/auto_queue.json"); }catch(e){ document.getElementById("jobs").innerHTML=`<div class="card err">Không đọc được hàng đợi (${esc(e.message)}).</div>`; }
+  try{ cal=await j(RAW+"series/content_calendar.json"); }catch(e){}
+  renderJobs(q); renderTimeline(q,cal);
+  const ep=((q.jobs||[]).slice().reverse().find(x=>x.status!=="github")||{}).ep;
+  if(ep){ try{ const lg=await t(RAW+`build/auto/${ep}.log`); document.getElementById("log").textContent=lg.trim().split("\n").filter(l=>l.startsWith("[")).slice(-15).join("\n")||"—"; }catch(e){ document.getElementById("log").textContent="Chưa có nhật ký (máy chủ chưa chạy xong lần nào)."; } }
+  await renderRun();
+  document.getElementById("upd").textContent="Cập nhật "+new Date().toLocaleTimeString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+}
+document.getElementById("btn").onclick=load;
+load(); setInterval(load,60000);
+</script>
+</body>
+</html>

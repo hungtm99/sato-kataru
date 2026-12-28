@@ -22,14 +22,14 @@
     {
       "ep": "s03_uchu",
       "kind": "long",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2026-12-30T18:00+07:00",
       "shorts_at": [
         "2027-01-01T20:00+07:00",
         "2027-01-02T20:00+07:00",
         "2027-01-03T20:00+07:00"
       ],
-      "note": "cắt lại 3 Short (tập dài đã lên)",
+      "note": "",
       "old_ids": [
         "R_ymyCjRORs",
         "09svpAKMCW0",
@@ -38,7 +38,11 @@
         "Ijpihpzlg0U"
       ],
       "main_id": "I9O0IbakbB8",
-      "short_ids": []
+      "short_ids": [
+        "EdhEVDOvDGk",
+        "Sf-NIYyr-kQ",
+        "euOjMLcUUVQ"
+      ]
     },
     {
       "ep": "s05_shirobai",

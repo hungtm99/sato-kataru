@@ -3,7 +3,7 @@
   "jobs": [
     {
       "ep": "s04_kenji",
-      "status": "rendering",
+      "status": "failed",
       "publish_at": "2026-12-28T20:00+07:00",
       "shorts_at": [
         "2026-12-29T12:00+07:00",
@@ -12,7 +12,7 @@
       ],
       "main_id": null,
       "short_ids": [],
-      "note": "duyệt 28/12; không kịp thì tự dời sang hôm sau"
+      "note": "lỗi ở bước render (xem build/auto/s04_kenji.log)"
     }
   ]
 }

@@ -73,3 +73,17 @@ Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 33
   cảnh 18/19 đã dựng hình (tổng 7.4 phút)
     (RAM trống chỉ còn 550 MB, chờ máy nhả RAM tối đa 180 giây... tắt bớt Chrome/ứng dụng khác sẽ nhanh hơn)
     (RAM trống hiện tại 568 MB, tiếp tục)
+[2026-12-28 15:58] bước lint…
+Kiểm tra kịch bản s04_kenji: 19 cảnh, 71 câu
+=> ĐẠT (0 cảnh báo)
+[2026-12-28 15:58] bước giong…
+71 câu, 35 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s04/audio_report.md
+[2026-12-28 15:58] đã tắt VOICEVOX để nhường RAM cho render
+[2026-12-28 15:58] bước render…
+
+[DỪNG] Chưa thấy VOICEVOX đang chạy (http://127.0.0.1:50021).
+  Mở ứng dụng VOICEVOX, đợi nó khởi động xong rồi chạy lại.
+  Chưa cài: chạy install_voicevox.bat.
+
+[2026-12-28 15:58:41] render.py dừng với mã 3, không phải do hết RAM -> không chạy lại.
+[2026-12-28 15:58] lỗi ở bước render (xem build/auto/s04_kenji.log)

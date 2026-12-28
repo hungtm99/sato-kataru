@@ -50,6 +50,21 @@ def update_video(video_id, title=None, thumb=None):
     return ", ".join(out)
 
 
+def delete_video(video_id):
+    """Xoá hẳn 1 video. Chỉ khi: đang Riêng tư VÀ không phải video đang dùng trong hàng chờ. Người dùng phải xác nhận trong chat trước."""
+    jobs = json.load(open(os.path.join(U.ROOT, "series", "auto_queue.json"), encoding="utf-8"))["jobs"]
+    if any(video_id == j.get("main_id") or video_id in j.get("short_ids", []) for j in jobs):
+        return "KHÔNG xoá: video đang dùng trong hàng chờ"
+    _, _, r = U._req("GET", f"{U.API}/videos?part=snippet,status&id={video_id}")
+    if not r.get("items"):
+        return "không còn trên YouTube"
+    it = r["items"][0]
+    if it["status"]["privacyStatus"] != "private" or it["status"].get("publishAt"):
+        return "KHÔNG xoá: video không ở trạng thái Riêng tư/đang hẹn giờ"
+    U._req("DELETE", f"{U.API}/videos?id={video_id}")
+    return "đã xoá: " + it["snippet"]["title"][:60]
+
+
 def main():
     if not os.path.exists(OPS):
         return
@@ -63,6 +78,8 @@ def main():
                 op["result"] = set_status(op["video_id"], "public")
             elif op["action"] == "schedule":
                 op["result"] = set_status(op["video_id"], "private", op["at"])
+            elif op["action"] == "delete":
+                op["result"] = delete_video(op["video_id"])
             elif op["action"] == "unschedule":          # huỷ giờ đăng, giữ Riêng tư (không xoá)
                 op["result"] = set_status(op["video_id"], "private")
             elif op["action"] == "playlist":

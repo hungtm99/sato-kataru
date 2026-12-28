@@ -122,6 +122,36 @@
       "name": "佐藤くんが語る 〇〇になるまで図鑑",
       "done": true,
       "result": "đã thêm vào danh sách phát"
+    },
+    {
+      "video_id": "R_ymyCjRORs",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá hẳn 28/12 22:54",
+      "done": false
+    },
+    {
+      "video_id": "09svpAKMCW0",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá hẳn 28/12 22:54",
+      "done": false
+    },
+    {
+      "video_id": "r0DT4b4Lp-g",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá hẳn 28/12 22:54",
+      "done": false
+    },
+    {
+      "video_id": "1pPTWOzNPAk",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá hẳn 28/12 22:54",
+      "done": false
+    },
+    {
+      "video_id": "Ijpihpzlg0U",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá hẳn 28/12 22:54",
+      "done": false
     }
   ]
 }

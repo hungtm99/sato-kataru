@@ -13,35 +13,33 @@
 #   Trang phục: spacesuit_helmet (buồng lái) → mid (văn phòng) → base (ở nhà, dẫn chuyện) → rookie (các vòng tuyển)
 #   → mid (L7 về công ty) → flight (L8–L9) → spacesuit_helmet / spacesuit (L10, エピローグ).
 
-# Cảnh "tương lai": buồng lái trước phóng, 佐藤 x=640 + stand để ngồi đúng ghế/dây đai tiền cảnh
+# Mở đầu viết lại 28/12 (đêm): trả đúng lời hứa của bìa (月給36万円) trong 10 giây đầu, rồi mở câu hỏi mới của tiêu đề (受かっても、飛べる保証がない).
 @scene zk_capsule day 佐藤:640 | オープニング
 !narration light
 !style 佐藤 spacesuit_helmet
 !act 佐藤 stand
 !bgm tension
-N 佐藤 deadpan close push >N deadpan: あなたは今、/宇宙へ向かう席に座っている。
-!caption 打ち上げの朝
+N 佐藤 worry close push >N worry: あなたは今、/打ち上げ直前のロケットに乗っている。
+N 佐藤 deadpan wide >N deadpan: 命を預けるこの仕事。/月給は、約36万円。
+N 佐藤 shock push >N worry: それでも、4,127人が応募して、/4,125人が落とされた。
 
 @scene zk_sales_office day 佐藤:330 権田:970 |
 !style 佐藤 mid
 !act 佐藤 type
 !act 権田 stand
-N 佐藤 worry wide >N worry: 数年前は、ただの会社員だった。/部長には、笑われた。
+!caption 数年前
 N >権田 smirk >佐藤 worry two >N deadpan: 「会社員が、宇宙飛行士？/寝言は、寝て言え」
-N 佐藤 normal close push >N deadpan: でも、あの年の試験は/学歴も専門も、問わなかった。
-N 佐藤 normal stand >N deadpan: 会社員でも、応募できたのだ。
-N 佐藤 worry close >N worry: 応募したのは、4,127人。/選ばれたのは、たった2人。
-N 佐藤 normal push >N deadpan: 宇宙までの階段は、全10段。/あなたは、何段目まで残れる？
+N 佐藤 worry close >N worry: 笑われたあなたは、/ただの会社員だった。
+N 佐藤 deadpan push >N deadpan: しかも、この試験。/受かっても、宇宙へ行ける/保証は、どこにもない。
 !title 佐藤くんが語る 階級図鑑|全10段|会社員 → 宇宙飛行士
 
-@scene zk_stairs_space day 佐藤:400 | 宇宙飛行士の選び方
+@scene zk_stairs_space day 佐藤:400 | 10段の階段
 !style 佐藤 base
 !act 佐藤 present
 !bgm calm
-N 佐藤 normal wide: 試験の流れと数字は、本物。/会社員のあなたの物語は、/作り話です。
-N 佐藤 normal close: 日本の宇宙飛行士を選ぶのは、JAXA。/2021年の募集は、/13年ぶりだった。
+N 佐藤 normal wide: 階段は、全10段。/試験の流れと数字は、本物。/あなたの物語は、作り話です。
 !show doc 2021年の募集条件|日本国籍|社会人経験 3年以上|身長 149.5〜190.5cm|★学歴・専門は問わない|（前回は理系の4年制大卒以上）
-N 佐藤 worry explain push: 前回、2008年は「理系の大卒」が条件。/この回、その壁がなくなり、/代わりに試験が、あなたを確かめる。
+N 佐藤 normal close >N deadpan: 2021年、13年ぶりの募集。/学歴も専門も、問わない。/だから、会社員でも応募できた。
 
 # ───────── LEVEL 1
 @scene zk_sales_office day 佐藤:330 白石:900 | LEVEL1 忘れた夢
@@ -212,9 +210,9 @@ N 佐藤 happy tel >N happy: 「宇宙飛行士の候補者に、/あなたが�
 N >佐藤 normal >白石 happy wide: 次の日、JAXAが発表した。/4,127人から、2人。/倍率は、2,000倍を超えていた。
 !show doc 合格のあと|★2023年4月　JAXAの職員に|約20か月の基礎訓練|今の会社とは、お別れ
 N 佐藤 worry document push >N worry: 4月からは、JAXAの職員。/つまり、10年勤めた会社とは、/お別れだった。
-N 佐藤 worry close >N worry: では、宇宙飛行士の給料は、/いったい、いくらなのか。
-N 佐藤 shock front >N deadpan: 当時の募集要項では、/35歳で、本給は約36万円。/手当とボーナスは、別につく。
-N 佐藤 fake_sad wide >N deadpan: 命を預ける仕事にしては、/思ったより、ふつうだ。/僕は、電卓を二度たたいた。
+N 佐藤 worry close >N worry: そして、最初に話した給料。/新しい職場の募集要項を、/もう一度、開いてみた。
+N 佐藤 shock front >N deadpan: 35歳で、本給は約36万円。/手当とボーナスは別につく。/でも、桁を間違えたかと思った。
+N 佐藤 fake_sad wide >N deadpan: 倍率2,000倍を勝ち抜いて、/給料は、前の会社とあまり/変わらない。僕なら、三日悩む。
 
 @scene zk_sales_office night 佐藤:330 権田:970 |
 !act 佐藤 document
@@ -269,10 +267,10 @@ N 佐藤 normal close push >N deadpan: そして、2024年の秋。/あなたは
 !show doc 宇宙飛行士　認定|2024年10月21日付|★基礎訓練を、修了|次は、宇宙へ行く日を待つ
 N 佐藤 happy wide >N happy: 2024年10月21日付。/あなたは、正式に/宇宙飛行士として認定された。
 !act 鬼頭 clipboard
-N 佐藤 normal explain: でも、すぐに宇宙へ行けるわけではない。/選抜から飛ぶまで、/長くて7年から10年かかる。
-N 佐藤 worry front >N worry: しかも、必ず飛べるという/保証は、どこにもない。/待ったまま終わる可能性もある。
+N 佐藤 normal explain: でも、すぐに宇宙へ/行けるわけではない。/では、何年待つのか。
+N 佐藤 worry front >N worry: 選抜から飛ぶまで、/長くて7年から10年。/しかも、必ず飛べる保証はない。
 N 佐藤 normal stand close: 目指すのは、国際宇宙ステーション。/地上約400キロに浮かぶ、/人が暮らせる実験室だ。
-N 佐藤 normal explain ots push: 1秒に約7.7キロの速さで、/90分で地球を1周する。/1日に、約16周。
+N 佐藤 worry close push >N worry: 昔の同僚は、昇進して、/家を買い、子どもが生まれた。/あなたは、まだ地上にいる。
 N >佐藤 worry >鬼頭 deadpan two >N worry: 待つ間も、訓練は終わらない。/英語も、ロシア語も、体力も。/毎日が、本番の準備だった。
 !pause 0.6
 N 佐藤 shock close push >N deadpan: そして、ある日。/あなたの名前が、/宇宙へ向かうクルーとして呼ばれた。

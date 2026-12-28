@@ -34,7 +34,7 @@ def set_banner(png):
     return "đã đổi ảnh bìa kênh"
 
 
-def update_video(video_id, title=None, thumb=None):
+def update_video(video_id, title=None, thumb=None, desc_replace=None):
     """Đổi tiêu đề và/hoặc ảnh bìa video đã tải lên; giữ nguyên mô tả, thẻ, lịch đăng."""
     out = []
     if title:
@@ -43,6 +43,13 @@ def update_video(video_id, title=None, thumb=None):
         keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
         U._req("PUT", f"{U.API}/videos?part=snippet", {"id": video_id, "snippet": dict(keep, title=title)})
         out.append("đã đổi tiêu đề")
+    if desc_replace:
+        _, _, r = U._req("GET", f"{U.API}/videos?part=snippet&id={video_id}")
+        sn = r["items"][0]["snippet"]
+        keep = {k: sn[k] for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+        d = sn.get("description", "")
+        U._req("PUT", f"{U.API}/videos?part=snippet", {"id": video_id, "snippet": dict(keep, description=d.replace(*desc_replace))})
+        out.append(f"đã thay {d.count(desc_replace[0])} chỗ trong mô tả")
     if thumb:
         U._req("POST", f"{U.UP}/thumbnails/set?videoId={video_id}&uploadType=media",
                raw=open(os.path.join(U.ROOT, thumb), "rb").read(), headers={"Content-Type": "image/jpeg"})
@@ -85,7 +92,7 @@ def main():
             elif op["action"] == "playlist":
                 U.add_to_playlist(op["video_id"], op["name"]); op["result"] = "đã thêm vào danh sách phát"
             elif op["action"] == "update":
-                op["result"] = update_video(op["video_id"], op.get("title"), op.get("thumb"))
+                op["result"] = update_video(op["video_id"], op.get("title"), op.get("thumb"), op.get("desc_replace"))
             elif op["action"] == "banner":
                 op["result"] = set_banner(op["file"])
             else:

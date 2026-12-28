@@ -212,6 +212,30 @@
       "note": "người dùng xác nhận xoá 28/12 23:59",
       "done": true,
       "result": "đã xoá: 会社をやめて宇宙飛行士へ。給料はいくら？【アニメ】 #Shorts"
+    },
+    {
+      "video_id": "a8eLUGu3QtI",
+      "action": "unschedule",
+      "note": "Short cũ s04, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "Su71i6tHkh8",
+      "action": "unschedule",
+      "note": "Short cũ s04, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "ZZxAUQ1HgEI",
+      "action": "unschedule",
+      "note": "Short cũ s04, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "rH431EQbJBs",
+      "action": "unschedule",
+      "note": "bản cũ s04 (đang công khai) → Riêng tư, đã có bản thay, chờ người dùng cho xoá",
+      "done": false
     }
   ]
 }

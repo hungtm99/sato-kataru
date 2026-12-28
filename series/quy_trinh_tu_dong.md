@@ -27,7 +27,8 @@ Bằng chứng: kênh Việt Cỏ Khong Ngu (cơ động 506K, CSGT 263K, phi c�
   7. Kết: trả món nợ của lỗi mở đầu, tính tổng được/mất bằng bảng, hỏi một câu khó chọn để bình luận.
 - Mỗi tập phải khác nhau ở: loại lỗi mở đầu, vật xuyên suốt, vai người đối chiếu, kiểu kết. Đây cũng là điều giữ kênh khỏi quy định "nội dung lặp khuôn".
 - Lương: ghi rõ của tỉnh/năm nào, trung bình hay khởi điểm. Điều chỉ là lời đồn: 「と言われる」.
-- Mẫu: `s05_shirobai` (nợ một lần bỏ qua), `s06_shinkansen` (nợ một phút).
+- Mẫu: `s04_kenji` (một vụ án xuyên suốt), `s05_shirobai` (nợ một lần bỏ qua), `s06_shinkansen` (nợ một phút).
+- Người dùng dặn 28/12/2026: không ngại dựng lại, biết chưa tốt thì phải sửa. Trước khi đưa duyệt phải tự hỏi: bỏ hết số liệu đi thì còn câu chuyện nào khiến người ta xem tới cuối không? Không có thì viết lại.
 
 ## Giọng kể và cách dẫn (28/12/2026, học từ kênh mẫu)
 - Kênh mẫu dùng MỘT người kể: câu nối câu liền mạch (~205 chữ/phút), tự đổi giọng khi nhại lời nhân vật, xưng "bạn" với người xem.

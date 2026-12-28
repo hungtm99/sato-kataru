@@ -45,7 +45,7 @@
     {
       "ep": "z39_satou",
       "kind": "short",
-      "status": "pending",
+      "status": "test",
       "publish_at": "2027-01-04T18:00+07:00",
       "note": ""
     },

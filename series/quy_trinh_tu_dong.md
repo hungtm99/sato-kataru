@@ -34,6 +34,7 @@ Bằng chứng: kênh Việt Cỏ Khong Ngu (cơ động 506K, CSGT 263K, phi c�
 - Máy đã tự làm (`narration` trong `engine/voices.json`): xuống dòng phụ đề không còn thành chỗ lấy hơi; dấu phẩy sau cụm ngắn đọc liền; câu 「…」 đứng riêng được diễn giọng khác; sau câu thoại nghỉ lâu hơn; nhạc nền có hoà âm. Câu 「…」 của ai thì ghi `>Tên` người đó ĐẦU TIÊN trong dòng N.
 - Khi viết: câu nên nối nhau (だから/ところが/そして), đừng toàn cụm danh từ cụt; tối đa 2 dấu 、 mỗi câu; chỗ cần lặng thì dùng `!pause`, không dùng dấu phẩy.
 - Mỗi tập phải có: 1 câu nói rõ số liệu thật/nhân vật hư cấu (trong 30 giây đầu); giải thích ngay từ khó bằng lời thường khi nó xuất hiện (切符とは…); 2–4 câu ý kiến riêng của người kể (僕なら…); 1 lần xin 高評価 ở khoảng 40–50%, gắn với câu hỏi đang bỏ ngỏ; 1 câu nhắc "đã mất bao nhiêu năm rồi" ở giữa.
+- Người dùng đã chọn cách B (một người kể, tự đổi giọng) ngày 28/12/2026. Chỗ nghỉ tự tính theo dấu câu: sau でも/そして rất ngắn, phẩy ~0,2–0,27 s, chấm ~0,5 s, … ~0,75 s, hết cảnh dài hơn; không câu nào nghỉ y hệt câu nào.
 - Đọc liền mạch làm tập ngắn đi ~15%: viết 95–105 câu để giữ ≥ 8:20.
 
 ## Short cắt từ tập dài: dừng trước lời giải

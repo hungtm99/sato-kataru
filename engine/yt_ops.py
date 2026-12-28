@@ -63,6 +63,8 @@ def main():
                 op["result"] = set_status(op["video_id"], "public")
             elif op["action"] == "schedule":
                 op["result"] = set_status(op["video_id"], "private", op["at"])
+            elif op["action"] == "unschedule":          # huỷ giờ đăng, giữ Riêng tư (không xoá)
+                op["result"] = set_status(op["video_id"], "private")
             elif op["action"] == "update":
                 op["result"] = update_video(op["video_id"], op.get("title"), op.get("thumb"))
             elif op["action"] == "banner":

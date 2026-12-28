@@ -22,16 +22,16 @@
     {
       "ep": "s03_uchu",
       "kind": "long",
-      "status": "uploaded",
+      "status": "approved",
       "publish_at": "2026-12-30T18:00+07:00",
       "shorts_at": [
         "2027-01-01T20:00+07:00",
         "2027-01-02T20:00+07:00",
         "2027-01-03T20:00+07:00"
       ],
-      "note": "",
-      "main_id": "R_ymyCjRORs",
-      "short_ids": [
+      "note": "người dùng yêu cầu sửa và đăng lại 28/12 22:10",
+      "old_ids": [
+        "R_ymyCjRORs",
         "09svpAKMCW0",
         "r0DT4b4Lp-g",
         "1pPTWOzNPAk"

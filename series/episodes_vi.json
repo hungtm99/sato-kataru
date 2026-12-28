@@ -10,13 +10,14 @@
   ]
  },
  "s03_uchu": {
-  "title_jp": "会社員から宇宙飛行士まで、10段のぼってみた…4,127人中、残るのは2人【アニメ】",
-  "title_vi": "Từ nhân viên văn phòng tới phi hành gia, leo thử 10 bậc… 4.127 người, chỉ còn 2",
+  "title_jp": "会社員から宇宙飛行士まで、10段のぼってみた…4,127人が挑んだ仕事、月給はいくら？【アニメ】",
+  "title_vi": "Từ nhân viên văn phòng tới phi hành gia, leo thử 10 bậc… nghề 4.127 người đua vào, lương tháng bao nhiêu?",
   "shorts_vi": [
-   "Đêm cả nhóm sụp đổ ở vòng thi cuối phi hành gia",
-   "Ngày nộp đơn nghỉ cho ông trưởng phòng từng nói \"nói mơ thì đi ngủ mà nói\"",
-   "Bài huấn luyện khổ nhất của phi hành gia không phải là học về vũ trụ"
-  ]
+   "Nhóm vỡ trận ở vòng thi cuối: bạn đã làm gì?",
+   "Nộp đơn nghỉ cho ông trưởng phòng từng cười nhạo: ông nói gì?",
+   "Lương phi hành gia là bao nhiêu?"
+  ],
+  "script_vi": "series/vi/s03_uchu.md"
  },
  "s05_shirobai": {
   "title_jp": "白バイ警察官の階級を8段のぼってみた…手当は1日560円、出世すると降ろされる？【アニメ】",

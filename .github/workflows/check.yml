@@ -1,0 +1,37 @@
+# Kiểm lint + cách đọc thật của VOICEVOX khi Claude đẩy series/check.json.
+name: check
+on:
+  push:
+    paths: ["series/check.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-cjk
+          pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg
+          mkdir -p assets/fonts
+          ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc assets/fonts/NotoSansCJK-Bold.ttc
+          ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc assets/fonts/NotoSansCJK-Regular.ttc
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 5; done
+          PYTHONIOENCODING=utf-8 python engine/kana_check.py
+      - if: always()
+        run: |
+          git config user.name "check"
+          git config user.email "check@users.noreply.github.com"
+          git add series/check && git commit -qm "check: cách đọc" || exit 0
+          git pull --rebase -q && git push -q

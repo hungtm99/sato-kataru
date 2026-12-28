@@ -1,14 +1,14 @@
 {
-  "_huong_dan": "Claude ghi tập đã duyệt vào đây với status approved. pending = chờ bạn duyệt (máy bỏ qua). Trạng thái do máy cập nhật: rendering, rendered, uploaded, late, failed.",
+  "_huong_dan": "kind long|short. pending = chờ bạn duyệt trên web; approved -> máy render + hẹn giờ -> uploaded. hold = QA chưa đạt, đang Riêng tư. failed/skipped.",
   "jobs": [
     {
       "ep": "s04_kenji",
       "status": "uploaded",
       "publish_at": "2026-12-28T18:10+07:00",
       "shorts_at": [
-        "2026-12-29T18:00+07:00",
-        "2026-12-30T18:00+07:00",
-        "2026-12-31T18:00+07:00"
+        "2026-12-29T20:00+07:00",
+        "2026-12-30T20:00+07:00",
+        "2026-12-31T20:00+07:00"
       ],
       "main_id": "rH431EQbJBs",
       "short_ids": [
@@ -16,8 +16,21 @@
         "Su71i6tHkh8",
         "ZZxAUQ1HgEI"
       ],
-      "note": "đăng ngay 28/12 theo yêu cầu; Short dời sang 18:00"
+      "note": "đăng ngay 28/12 theo yêu cầu; Short dời sang 18:00",
+      "kind": "long"
+    },
+    {
+      "ep": "s03_uchu",
+      "kind": "long",
+      "status": "approved",
+      "publish_at": "2026-12-30T18:00+07:00",
+      "shorts_at": [
+        "2027-01-01T20:00+07:00",
+        "2027-01-02T20:00+07:00",
+        "2027-01-03T20:00+07:00"
+      ],
+      "note": ""
     }
   ],
-  "_gio_dang": "Giờ đăng mặc định từ 28/12/2026: 18:00 giờ Việt Nam cho cả tập dài và Short."
+  "_gio_dang": "Giờ VN: tập dài và Short 由来 18:00 (20:00 Nhật); Short cắt từ tập dài 20:00 (22:00 Nhật), để hai Short không ra cùng lúc."
 }

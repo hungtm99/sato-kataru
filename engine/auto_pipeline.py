@@ -7,7 +7,9 @@ Task Scheduler chạy tệp này mỗi giờ (cài bằng setup_auto.bat). Mỗi
      -> "rendered". Lỗi ở bước nào thì ghi "failed" + tên bước, KHÔNG thử lại vòng lặp (Claude/bạn sửa rồi đặt lại "approved").
   3. Tập "rendered" -> tải video dài lên (Riêng tư + giờ công khai publish_at), ảnh bìa, danh sách phát
      -> tải các Short (giờ trong shorts_at, mô tả có link tập chính) -> "uploaded".
-     Nếu publish_at đã qua hoặc còn dưới 30 phút: KHÔNG tự công khai, tải lên Riêng tư và ghi "late" để bạn quyết.
+     publish_at đã qua hoặc còn dưới 30 phút -> dời sang ngày trống kế tiếp.
+     QA chưa đạt -> tải lên Riêng tư, KHÔNG hẹn giờ, "status": "hold". "kind": "short" = Short độc lập (由来).
+     Có lỗi bất kỳ -> thoát mã 1 để GitHub báo đỏ + gửi email.
 "status": "test" = chỉ render thử, không tải lên (để kiểm tra máy chủ).
 Nhật ký: build/auto/<tập>.log, tóm tắt: build/auto/status.md.
 
@@ -23,7 +25,11 @@ OUT = os.path.join(ROOT, "build", "auto")
 LOCK = os.path.join(OUT, "lock")
 PY = sys.executable
 STEPS = [("lint", ["engine/lint.py"]), ("giong", ["engine/review_audio.py"]), ("render", ["engine/render_retry.py"]),
-         ("pack", ["engine/pack.py"]), ("qa", ["engine/qa.py"]), ("shorts", ["engine/shorts.py"])]
+         ("am_luong", ["engine/fix_audio.py"]), ("pack", ["engine/pack.py"]), ("qa", ["engine/qa.py"]), ("shorts", ["engine/shorts.py"])]
+# Short độc lập (由来): cùng engine, xuất clip dọc bằng xclip.py
+STEPS_SHORT = [("lint", ["engine/lint.py"]), ("render", ["engine/render_retry.py"]), ("am_luong", ["engine/fix_audio.py"]),
+               ("doc", ["engine/xclip.py"])]
+ERRORS = []          # có lỗi -> thoát mã 1 -> GitHub báo đỏ và gửi email
 
 
 def now():
@@ -93,20 +99,26 @@ def run_step(ep, name, script):
     return p.returncode == 0
 
 
+def _fail(q, j, note):
+    j["status"] = "failed"; j["note"] = note
+    ERRORS.append(f"{j['ep']}: {note}"); log(j["ep"], note); save(q)
+
+
 def render(q, j):
-    ep = j["ep"]
+    ep, short = j["ep"], j.get("kind") == "short"
     if not start_voicevox():
-        j["note"] = "VOICEVOX chưa chạy được, sẽ thử lại lần sau"; log(ep, j["note"]); return
-    j["status"] = "rendering"; save(q)
-    for name, script in STEPS:
-        if name == "render" and os.environ.get("STOP_VOICEVOX_CMD"):
-            # giọng đã lưu xong: tắt VOICEVOX để nhường RAM cho bước vẽ hình (máy chủ GitHub)
-            subprocess.run(os.environ["STOP_VOICEVOX_CMD"], shell=True)
-            log(ep, "đã tắt VOICEVOX để nhường RAM cho render")
+        j["note"] = "VOICEVOX chưa chạy được, sẽ thử lại lần sau"; log(ep, j["note"]); ERRORS.append(j["note"]); return
+    j["status"] = "rendering"; j.pop("qa", None); save(q)
+    for name, script in (STEPS_SHORT if short else STEPS):
         ok = run_step(ep, name, script)
-        if not ok and name not in ("qa", "shorts"):     # qa/shorts lỗi thì vẫn đăng được video dài
-            j["status"] = "failed"; j["note"] = f"lỗi ở bước {name} (xem build/auto/{ep}.log)"
-            log(ep, j["note"]); save(q); return
+        if ok:
+            continue
+        if name == "qa":                       # QA trượt: KHÔNG hẹn giờ, giữ Riêng tư chờ người duyệt
+            j["qa"] = "chưa đạt"; ERRORS.append(f"{ep}: QA chưa đạt")
+        elif name == "shorts":                 # thiếu Short không chặn video dài, nhưng phải báo
+            ERRORS.append(f"{ep}: lỗi cắt Short")
+        else:
+            _fail(q, j, f"lỗi ở bước {name} (xem build/auto/{ep}.log)"); return
     j["status"] = "rendered"; j["note"] = ""; log(ep, "render xong"); save(q)
 
 
@@ -116,49 +128,79 @@ def _has_keys():
                for f in ("client_secret.json", "yt_upload_token.json"))
 
 
-def _shift_if_late(j):
-    """Không kịp giờ thì dời sang ngày hôm sau cùng giờ (Short dời theo)."""
+def _shift_if_late(q, j):
+    """Không kịp giờ thì dời sang ngày trống kế tiếp (không trùng ngày với video cùng loại). Short cắt dời theo."""
     at = j.get("publish_at")
-    if not at:
-        return False
-    moved = False
-    while datetime.fromisoformat(at) < now() + timedelta(minutes=30):
-        at = (datetime.fromisoformat(at) + timedelta(days=1)).isoformat(timespec="minutes"); moved = True
-    if moved:
-        days = (datetime.fromisoformat(at) - datetime.fromisoformat(j["publish_at"])).days
-        j["publish_at"] = at
-        j["shorts_at"] = [(datetime.fromisoformat(a) + timedelta(days=days)).isoformat(timespec="minutes")
-                          for a in j.get("shorts_at", [])]
-        log(j["ep"], f"không kịp giờ cũ, dời sang {at}")
-    return moved
+    if not at or datetime.fromisoformat(at) >= now() + timedelta(minutes=30):
+        return
+    kind = j.get("kind", "long")
+    busy = {o["publish_at"][:10] for o in q["jobs"] if o is not j and o.get("publish_at") and o.get("kind", "long") == kind}
+    t0 = t = datetime.fromisoformat(at)
+    while t < now() + timedelta(minutes=30) or t.strftime("%Y-%m-%d") in busy:
+        t += timedelta(days=1)
+    j["publish_at"] = t.isoformat(timespec="minutes")
+    j["shorts_at"] = [(datetime.fromisoformat(a) + (t - t0)).isoformat(timespec="minutes") for a in j.get("shorts_at", [])]
+    log(j["ep"], f"không kịp giờ cũ, dời sang {j['publish_at']}")
+
+
+def _latest_long(q):
+    """Tập dài mới nhất đã (hoặc sắp) công khai trước giờ này -> link trong mô tả Short 由来."""
+    c = [o for o in q["jobs"] if o.get("kind", "long") == "long" and o.get("main_id") and o["status"] == "uploaded"
+         and datetime.fromisoformat(o["publish_at"]) <= now()]
+    if not c:
+        return None
+    o = max(c, key=lambda x: x["publish_at"])
+    import yt_upload as U
+    return json.load(open(os.path.join(U.ep_dir(o["ep"]), "meta.json"), encoding="utf-8"))["title"], o["main_id"]
 
 
 def upload(q, j):
-    ep = j["ep"]
+    ep, short = j["ep"], j.get("kind") == "short"
     if not _has_keys():
         j["note"] = "đã render, chờ khoá YouTube (Secrets) để đăng"; log(ep, j["note"]); save(q); return
     import glob
-    if not glob.glob(os.path.join(ROOT, "series", "episodes", ep + "*", "output", "*_1080p.mp4")):
+    if not glob.glob(os.path.join(ROOT, "series", "episodes", ep + "*", "output", "*_x.mp4" if short else "*_1080p.mp4")):
         j["status"] = "approved"; j["note"] = "mất video đã render, render lại"; log(ep, j["note"]); save(q); return
     import yt_upload as U
-    _shift_if_late(j)
-    at = j.get("publish_at")
-    late = (not at) or datetime.fromisoformat(at) < now() + timedelta(minutes=30)
+    hold = j.get("qa") == "chưa đạt" and not j.get("qa_ok")
+    if not j.get("main_id"):
+        _shift_if_late(q, j)
+    at = None if hold else j["publish_at"]
+    def got(v):
+        j["main_id"] = v; save(q)
     try:
         if not j.get("main_id"):
-            j["main_id"] = U.do_main(ep, None if late else at)
-            save(q)
-            log(ep, f"video dài: https://youtu.be/{j['main_id']} ({'RIÊNG TƯ, chưa hẹn giờ' if late else 'hẹn ' + at})")
-        if j.get("shorts_at") and not j.get("short_ids") and not late:
-            ats = [a for a in j["shorts_at"] if datetime.fromisoformat(a) > now() + timedelta(minutes=30)]
-            if ats:
-                j["short_ids"] = U.do_shorts(ep, j["main_id"], ats)
-                log(ep, "Short: " + ", ".join(f"https://youtu.be/{v}" for v in j["short_ids"]))
-    except SystemExit as e:
-        j["status"] = "failed"; j["note"] = f"lỗi tải lên: {str(e)[:200]}"; log(ep, j["note"]); save(q); return
-    j["status"] = "late" if late else "uploaded"
-    j["note"] = "giờ công khai đã qua: video để Riêng tư, cần chọn giờ mới" if late else ""
+            if short:
+                U.do_yurai(ep, at, on_id=got, promo=_latest_long(q))
+            else:
+                U.do_main(ep, at, on_id=got)
+            log(ep, f"video: https://youtu.be/{j['main_id']} ({'RIÊNG TƯ, chờ duyệt vì QA chưa đạt' if hold else 'hẹn ' + at})")
+        elif j.get("qa_ok"):                  # bạn đã cho qua tập bị giữ: hẹn giờ cho video đang Riêng tư
+            _shift_if_late(q, j)
+            import yt_ops
+            log(ep, "cho đăng tập bị giữ: " + yt_ops.set_status(j["main_id"], "private", j["publish_at"]))
+        if j.get("shorts_at") and not hold and len(j.get("short_ids", [])) < len(j["shorts_at"]):
+            def got_s(i, v):
+                j.setdefault("short_ids", []).append(v); save(q)
+            U.do_shorts(ep, j["main_id"], j["shorts_at"], done=j.get("short_ids"), on_id=got_s)
+            log(ep, "Short: " + ", ".join(f"https://youtu.be/{v}" for v in j.get("short_ids", [])))
+    except (SystemExit, Exception) as e:
+        _fail(q, j, f"lỗi tải lên: {str(e)[:200]}"); return
+    j["status"] = "hold" if hold else "uploaded"
+    j["note"] = "QA chưa đạt: video đang Riêng tư, xem rồi quyết" if hold else ""
     save(q)
+
+
+def clean_done(q):
+    """Xoá video + khung hình của tập đã đăng để bộ nhớ đệm GitHub (10 GB) không đầy."""
+    import glob, shutil
+    for j in q["jobs"]:
+        if j.get("status") == "uploaded":
+            for d in glob.glob(os.path.join(ROOT, "series", "episodes", j["ep"] + "*", "output")):
+                shutil.rmtree(d, ignore_errors=True)
+    for f in glob.glob(os.path.join(ROOT, "build", "cache", "*.mp4")):
+        if time.time() - os.path.getmtime(f) > 4 * 86400:
+            os.remove(f)
 
 
 def main():
@@ -169,7 +211,9 @@ def main():
     todo = [j for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test")]
     if not todo:
         return
+    todo.sort(key=lambda j: j.get("publish_at") or "9")      # gần giờ đăng làm trước
     os.makedirs(OUT, exist_ok=True)
+    clean_done(q)
     if os.path.exists(LOCK) and time.time() - os.path.getmtime(LOCK) < 6 * 3600:
         print("Đang có một lần chạy khác."); return
     open(LOCK, "w").write(str(os.getpid()))
@@ -187,6 +231,8 @@ def main():
                 upload(q, j)
     finally:
         os.remove(LOCK)
+    if ERRORS:
+        print("CÓ LỖI:\n  " + "\n  ".join(ERRORS)); sys.exit(1)
 
 
 if __name__ == "__main__":

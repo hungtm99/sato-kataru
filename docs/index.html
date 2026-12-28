@@ -88,6 +88,12 @@
   .bd p{margin:6px 0} .bd ul{margin:6px 0;padding-left:18px} .bd li{margin:4px 0}
   .bd blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:0;font-size:14px}
   .bd hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+  .acts{display:flex;gap:8px;margin-top:10px}
+  .ok,.no{border-radius:999px;padding:9px 20px;font-weight:600;font-size:14px;text-align:center}
+  .ok{background:var(--ok);color:#fff}.no{border:1px solid var(--line);color:var(--muted)} .big{display:block;padding:12px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+  .nums b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+  .todo a{display:block;padding:9px 0;border-top:1px dashed var(--line)} .todo a:first-of-type{border-top:0}
 </style>
 </head>
 <body>
@@ -111,6 +117,12 @@
 
   <h2>Lịch đăng 14 ngày tới</h2>
   <div class="card"><ul id="tl" class="tl"></ul></div>
+
+  <h2>Số liệu kênh</h2>
+  <div id="stats" class="card"><div class="empty">Đang tải…</div></div>
+
+  <h2>Việc tay (YouTube không cho tự động)</h2>
+  <div id="todo" class="card todo"><div class="empty">Đang tải…</div></div>
 
   <h2>Nhật ký gần nhất</h2>
   <div class="card"><pre id="log">—</pre></div>
@@ -137,6 +149,8 @@ const ST={
   tested:   ["Render thử xong","var(--ok)"],
   late:     ["Trễ giờ · để Riêng tư","var(--warn)"],
   failed:   ["Lỗi","var(--accent)"],
+  hold:     ["Giữ lại · QA chưa đạt","var(--accent)"],
+  skipped:  ["Đã bỏ","var(--idle)"],
   github:   ["Chuyển GitHub","var(--idle)"],
 };
 const pill=(s)=>{const [t,c,live]=ST[s]||[s,"var(--idle)"];return `<span class="pill${live?" live":""}" style="--c:${c}">${t}</span>`;};
@@ -178,11 +192,12 @@ async function openScript(path,title){
 }
 function closeM(){document.getElementById("modal").classList.remove("open");document.body.style.overflow="";}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM();});
+const issue=(a,eps)=>`https://github.com/${OWNER}/${REPO}/issues/new?title=${encodeURIComponent(a+": "+eps)}&body=${encodeURIComponent("Bấm Submit / Create để xác nhận.")}`;
 const readBtn=(path,title)=>path?`<button class="read" onclick='openScript(${JSON.stringify(path)},${JSON.stringify(title)})'>Đọc kịch bản tiếng Việt</button>`:"";
 function titleBlock(ep){const v=VI[ep]||{};return `${v.title_jp?`<span class="jpt">${esc(v.title_jp)}</span>`:""}${v.title_vi?`<span class="vi">${esc(v.title_vi)}</span>`:""}`;}
 
 function stage(s){ // vị trí trên thanh 4 bước
-  return {pending:0,approved:1,test:1,rendering:1,rendered:2,tested:2,uploaded:3,late:2,failed:-1}[s] ?? 0;
+  return {pending:0,approved:1,test:1,rendering:1,rendered:2,tested:2,uploaded:3,late:2,hold:2,skipped:0,failed:-1}[s] ?? 0;
 }
 function stepper(j){
   const names=["Duyệt","Render","Tải lên","Công khai"], s=j.status, k=stage(s);
@@ -199,15 +214,17 @@ function stepper(j){
 
 let LIVE=false;
 function renderJobs(q){
-  const jobs=(q.jobs||[]).slice().reverse().map(x=>LIVE&&["approved","test"].includes(x.status)?{...x,status:"rendering"}:x);
-  const need=jobs.filter(x=>x.status==="pending");
+  const jobs=(q.jobs||[]).filter(x=>x.status!=="skipped").sort((a,b)=>new Date(a.publish_at)-new Date(b.publish_at)).map(x=>LIVE&&["approved","test"].includes(x.status)?{...x,status:"rendering"}:x);
+  const need=jobs.filter(x=>["pending","hold"].includes(x.status));
   document.getElementById("need").innerHTML = need.length
-    ? need.map(x=>`<div class="card"><div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
+    ? (need.filter(x=>x.status==="pending").length>1?`<a class="ok big" target="_blank" href="${issue("duyet",need.filter(x=>x.status==="pending").map(x=>x.ep).join(" "))}">Duyệt tất cả (${need.filter(x=>x.status==="pending").length})</a>`:"")+need.map(x=>`<div class="card"><div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
         <div style="margin-top:6px">${titleBlock(x.ep)}</div>
-        <div class="muted" style="margin-top:6px">Mở chat với Claude và trả lời "duyệt ${esc(x.ep)}". ${esc(x.note||"")}</div>
+        <div class="muted" style="margin-top:6px">${x.kind==="short"?"Short":"Tập dài"} · dự kiến ${fmt(x.publish_at,{weekday:"short"})} · ${esc(x.note||"")}${x.main_id?` · <a href="https://youtu.be/${x.main_id}" target="_blank">xem video riêng tư</a>`:""}</div>
+        <div class="acts"><a class="ok" target="_blank" href="${issue("duyet",x.ep)}">Duyệt</a><a class="no" target="_blank" href="${issue("bo",x.ep)}">Bỏ</a></div>
         ${readBtn((VI[x.ep]||{}).script_vi,(VI[x.ep]||{}).title_vi||x.ep)}</div>`).join("")
     : `<div class="card empty">Không có tập nào đang chờ bạn duyệt 🎉</div>`;
-  document.getElementById("jobs").innerHTML = jobs.length ? jobs.map(x=>{
+  const long=jobs.filter(x=>x.kind!=="short");
+  document.getElementById("jobs").innerHTML = long.length ? long.slice(-6).map(x=>{
     const vid = x.main_id ? `<a href="https://youtu.be/${x.main_id}" target="_blank">youtu.be/${x.main_id}</a>` : "—";
     const shorts = (x.shorts_at||[]).map((a,i)=>{const id=(x.short_ids||[])[i];return `${fmt(a)}${id?` · <a href="https://youtu.be/${id}" target="_blank">xem</a>`:""}`;}).join("<br>")||"—";
     return `<div class="card">
@@ -226,9 +243,9 @@ function renderJobs(q){
 function renderTimeline(q,cal){
   const now=Date.now(), end=now+14*864e5, start=now-2*864e5, ev=[];
   for(const x of q.jobs||[]){
-    if(["github"].includes(x.status)) continue;
+    if(["github","skipped"].includes(x.status)) continue;
     const v=VI[x.ep]||{};
-    if(x.publish_at) ev.push({at:x.publish_at,kind:"Tập dài",title:v.title_jp||x.ep,vi:v.title_vi,script:v.script_vi,long:true,id:x.main_id,st:x.status});
+    if(x.publish_at) ev.push({at:x.publish_at,kind:x.kind==="short"?"Short 由来":"Tập dài",title:v.title_jp||x.ep,vi:v.title_vi,script:v.script_vi,long:x.kind!=="short",id:x.main_id,st:x.status});
     (x.shorts_at||[]).forEach((a,i)=>ev.push({at:a,kind:"Short",title:`${x.ep} · s${i+1}`,vi:(v.shorts_vi||[])[i],script:v.script_vi,id:(x.short_ids||[])[i],st:x.status}));
   }
   for(const c of (cal&&cal.items)||[]) ev.push({at:c.at,kind:c.kind,title:c.title,vi:c.title_vi,script:c.script_vi,id:c.video_id,st:c.status});
@@ -238,8 +255,9 @@ function renderTimeline(q,cal){
     const tt=new Date(e.at), past=tt<now, isToday=dayKey(tt)===today;
     const d=tt.toLocaleDateString("vi-VN",{timeZone:TZ,weekday:"short",day:"2-digit",month:"2-digit"});
     const h=tt.toLocaleTimeString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
-    const ok = e.id ? `<a href="https://youtu.be/${e.id}" target="_blank">${past?"Đã lên":"Đã hẹn"}</a>` : `<span class="muted">${e.long?(ST[e.st]||[e.st])[0]:"chưa tải"}</span>`;
-    return `<li class="${past?"past":""} ${isToday?"today":""}"><div class="when"><b>${isToday?"Hôm nay":d}</b>${h}</div>
+    const jst=tt.toLocaleTimeString("vi-VN",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"});
+    const ok = e.id ? `<a href="https://youtu.be/${e.id}" target="_blank">${past?"Đã lên":"Đã hẹn"}</a>` : `<span class="muted">${(ST[e.st]||["chưa tải"])[0]}</span>`;
+    return `<li class="${past?"past":""} ${isToday?"today":""}"><div class="when"><b>${isToday?"Hôm nay":d}</b>${h}<br><span style="font-size:11px">${jst} Nhật</span></div>
       <div><span class="tag ${e.long?"long":""}">${esc(e.kind)}</span><span class="jpt">${esc(e.title)}</span>${e.vi?`<span class="vi">${esc(e.vi)}</span>`:""}${readBtn(e.script,e.vi||e.title)}</div><div>${ok}</div></li>`;}).join("")
     : `<li class="empty">Không có lịch trong 14 ngày tới.</li>`;
 }
@@ -274,6 +292,30 @@ async function renderRun(){
   }catch(e){ el.innerHTML=`<div class="err">Không đọc được trạng thái máy chủ (${esc(e.message)}). GitHub giới hạn 60 lần/giờ cho mỗi mạng; thử lại sau ít phút.</div>`; }
 }
 
+async function renderStats(q){
+  const el=document.getElementById("stats");
+  try{
+    const s=await j(RAW+"series/stats/videos.json"), h=await j(RAW+"series/stats/history.json");
+    const old=h.length>1?h[Math.max(0,h.length-8)]:null, c=s.channel, d=(a,b)=>old?`<span class="muted">+${(a-b).toLocaleString("vi-VN")}</span>`:"";
+    const L=s.videos.filter(v=>v.privacy==="public"&&v.s>180).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,5);
+    const S=s.videos.filter(v=>v.privacy==="public"&&v.s<=180&&Date.now()-new Date(v.at)>2*864e5).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,10);
+    const avg=S.length?Math.round(S.reduce((x,v)=>x+v.views,0)/S.length):0;
+    el.innerHTML=`<div class="nums"><div><b>${c.subs}</b>đăng ký ${old?d(c.subs,old.subs):""}</div><div><b>${c.views.toLocaleString("vi-VN")}</b>lượt xem ${old?d(c.views,old.views):""}</div><div><b>${avg.toLocaleString("vi-VN")}</b>lượt / Short</div></div>
+      <div class="muted" style="margin:12px 0 4px">Tập dài mới nhất</div>${L.map(v=>`<div class="row" style="flex-wrap:nowrap;padding:5px 0"><a class="jpt" style="font-size:13px" target="_blank" href="https://youtu.be/${v.id}">${esc(v.title.slice(0,34))}</a><b class="count">${v.views}</b></div>`).join("")}
+      <div class="muted" style="margin-top:8px">Cập nhật ${esc(s.generated)} · tự chạy 6:07 mỗi sáng</div>`;
+  }catch(e){ el.innerHTML='<div class="empty">Chưa có số liệu.</div>'; }
+}
+function renderTodo(q){
+  const lim=Date.now()-3*864e5, out=[];
+  for(const x of (q.jobs||[]).filter(x=>x.main_id&&["uploaded","hold"].includes(x.status))){
+    if(new Date(x.publish_at)<lim) continue;
+    if(x.kind==="short") out.push([x.main_id,`${x.ep}: gắn “Video có liên quan” = tập dài mới nhất`]);
+    else out.push([x.main_id,`${x.ep}: bật thử nghiệm A/B ảnh bìa`]);
+  }
+  for(const x of (q.jobs||[]).filter(x=>x.kind!=="short")) (x.short_ids||[]).forEach((id,i)=>{ if(new Date((x.shorts_at||[])[i])>lim) out.push([id,`${x.ep} Short ${i+1}: gắn “Video có liên quan” = tập này`]); });
+  document.getElementById("todo").innerHTML=out.length?out.map(([id,t])=>`<a target="_blank" href="https://studio.youtube.com/video/${id}/edit">${esc(t)} ›</a>`).join(""):'<div class="empty">Không có việc nào.</div>';
+}
+
 async function load(){
   document.getElementById("upd").textContent="Đang tải…";
   let q={jobs:[]}, cal=null;
@@ -281,7 +323,7 @@ async function load(){
   try{ cal=await j(RAW+"series/content_calendar.json"); }catch(e){}
   try{ VI=await j(RAW+"series/episodes_vi.json"); }catch(e){ VI={}; }
   await renderRun();
-  renderJobs(q); renderTimeline(q,cal);
+  renderJobs(q); renderTimeline(q,cal); renderTodo(q); renderStats(q);
   const ep=((q.jobs||[]).slice().reverse().find(x=>x.status!=="github")||{}).ep;
   if(ep){ try{ const lg=await t(RAW+`build/auto/${ep}.log`); document.getElementById("log").textContent=lg.trim().split("\n").filter(l=>l.startsWith("[")).slice(-15).join("\n")||"—"; }catch(e){ document.getElementById("log").textContent="Chưa có nhật ký (máy chủ chưa chạy xong lần nào)."; } }
   document.getElementById("upd").textContent="Cập nhật "+new Date().toLocaleTimeString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});

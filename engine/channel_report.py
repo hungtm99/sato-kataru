@@ -89,6 +89,8 @@ def main():
          "| Đăng | Dài | Lượt xem | Thích | Bình luận | Trạng thái | Tiêu đề | ID |", "|---|---|---|---|---|---|---|---|"]
     for v in sorted(vids, key=lambda x: x["at"], reverse=True):
         L.append(f"| {v['at'][:16]} | {v['s']//60}:{v['s']%60:02d} | {v['views']} | {v['likes']} | {v['comments']} | {v['privacy']} | {v['title'].replace('|','｜')} | {v['id']} |")
+    U.playlist_id("")
+    L += ["", "Danh sách phát: " + " / ".join(U._PL or {})]
     open(os.path.join(OUT, "videos.md"), "w", encoding="utf-8").write("\n".join(L) + f"\n\nGhi chú: {note or 'đủ số liệu'}\n")
     json.dump({"generated": now, "channel": ch, "videos": vids, "note": note}, open(os.path.join(OUT, "videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hp = os.path.join(OUT, "history.json")

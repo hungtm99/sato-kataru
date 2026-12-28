@@ -1,0 +1,34 @@
+# Nút "Duyệt" trên web theo dõi mở sẵn một issue; chủ repo bấm Submit là xong. Người khác mở issue thì bị bỏ qua.
+name: duyet
+on:
+  issues:
+    types: [opened]
+concurrency:
+  group: duyet
+permissions:
+  contents: write
+  issues: write
+  actions: write
+jobs:
+  approve:
+    if: github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'duyet:') || startsWith(github.event.issue.title, 'bo:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Duyệt
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 engine/approve.py
+          git config user.name "duyet"
+          git config user.email "duyet@users.noreply.github.com"
+          git add series/auto_queue.json
+          git commit -qm "Duyệt từ điện thoại (#$N)" || true
+          git pull --rebase -q && git push -q
+          gh workflow run auto_render.yml
+          gh issue comment "$N" --body-file /tmp/reply.md
+          gh issue close "$N"

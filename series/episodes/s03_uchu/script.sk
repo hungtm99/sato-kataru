@@ -1,0 +1,326 @@
+# 〇〇になるまで図鑑 「宇宙飛行士になるまでの全10レベル」 ※全編ナレーション（佐藤の語り）。会話なし。
+# 主人公「あなた」を佐藤が演じる。人物・会社は架空（実在の宇宙飛行士は登場させない・名前も出さない）。
+# 選抜の流れ・日付・人数・訓練内容は JAXA などの公開情報どおり（出典は meta.json【参考】と review/v1_bienkich.md）。
+# 年表（あなた）：2021年11月 32歳・会社員、募集を知る → 2022年3月 書類 → 5月 第0次（英語・一般教養）→ 7月 第1次
+#   → 10月 第2次（約1週間）→ 2023年1月 第3次（約3週間・閉鎖環境 約1週間）→ 2月27日 合格の電話 → 4月 JAXAへ・退職
+#   → 基礎訓練 約20か月 → 2024年10月21日 宇宙飛行士に認定 → （年は言わない）打ち上げの日
+# 人物の線：権田＝会社の部長（「寝言は、寝て言え」→ 退職の日「引き継ぎは、完璧にしていけよ」→ 打ち上げ「寝言じゃ、なかったな」）
+#           黒川＝エリートの受験者（「記念受験ですか」→ 最終選抜で班を仕切って崩れる →「……助かった」→「先に行け」）
+#           白石＝会社の後輩（募集を教える → 打ち上げの日、テレビの前にみんなを集める）。鬼頭＝試験監督／看護師役／面接官／教官。
+# 背景：zk_〜 のみ（v2a で宇宙・選抜・2020年代オフィスの背景を追加済み）。
+# 語りの声：「>N <表情>」= VOICEVOX の語りの感情。deadpan 決め台詞 / worry 緊張 / happy 喜び（sad は使わない）。
+# v2c dựng hình（12/12/2026）：2 người trong khung đặt ở x≈310/990 (hoặc 290/970) để cận/trung cảnh không cắt mặt người kia.
+#   Trang phục: spacesuit_helmet (buồng lái) → mid (văn phòng) → base (ở nhà, dẫn chuyện) → rookie (các vòng tuyển)
+#   → mid (L7 về công ty) → flight (L8–L9) → spacesuit_helmet / spacesuit (L10, エピローグ).
+
+# Cảnh "tương lai": buồng lái trước phóng, 佐藤 x=640 + stand để ngồi đúng ghế/dây đai tiền cảnh
+@scene zk_capsule day 佐藤:640 | オープニング
+!narration light
+!style 佐藤 spacesuit_helmet
+!act 佐藤 stand
+!bgm tension
+N 佐藤 deadpan close push >N deadpan: あなたは今、/宇宙へ向かう席に座っている。
+!caption 打ち上げの朝
+
+@scene zk_sales_office day 佐藤:330 権田:970 |
+!style 佐藤 mid
+!act 佐藤 type
+!act 権田 stand
+N 佐藤 worry wide >N worry: 数年前は、ただの会社員だった。/部長には、笑われた。
+N >権田 smirk >佐藤 worry two >N deadpan: 「会社員が、宇宙飛行士？/寝言は、寝て言え」
+N 佐藤 normal close push >N deadpan: でも、あの年の試験は/学歴も専門も、問わなかった。
+N 佐藤 normal stand >N deadpan: 会社員でも、応募できたのだ。
+N 佐藤 worry close >N worry: 応募したのは、4,127人。/選ばれたのは、たった2人。
+N 佐藤 normal push >N deadpan: 宇宙までの階段は、全10段。/あなたは、何段目まで残れる？
+!title 佐藤くんが語る 〇〇になるまで図鑑|全10レベル|宇宙飛行士になるまで
+
+@scene zk_stairs_space day 佐藤:400 | 宇宙飛行士の選び方
+!style 佐藤 base
+!act 佐藤 present
+!bgm calm
+N 佐藤 normal wide: ここからは、実際の選抜の流れどおりに、/会社員のあなたが/宇宙へ行くまでを、10段でたどる。
+N 佐藤 normal close: 日本の宇宙飛行士を選ぶのは、JAXA。/2021年の募集は、/13年ぶりだった。
+!show doc 2021年の募集条件|日本国籍|社会人経験 3年以上|身長 149.5〜190.5cm|★学歴・専門は問わない|（前回は理系の4年制大卒以上）
+N 佐藤 worry explain push: 前回、2008年は「理系の大卒」が条件。/この回、その壁がなくなり、/代わりに試験が、あなたを確かめる。
+
+# ───────── LEVEL 1
+@scene zk_sales_office day 佐藤:330 白石:900 | LEVEL1 忘れた夢
+!style 佐藤 mid
+!act 佐藤 type
+!act 白石 stand
+!bgm calm
+!title LEVEL 1|2021年11月・32歳|ふつうの会社員
+!show doc あなたのステータス：LEVEL 1|仕事　会社員（営業部）|宇宙の経験　ゼロ|★子どもの頃の夢　宇宙飛行士|壁　「もう遅い」という思い込み
+N 佐藤 worry wide: 2021年11月。あなたは32歳。/毎朝同じ電車に乗り、/同じ席でパソコンを打っていた。
+N >白石 happy >佐藤 normal phone two: 昼休み、後輩がスマホを見せてきた。/「宇宙飛行士の募集、/学歴不問ですって」
+N 佐藤 shock close push >N deadpan: その言葉で、/ずっと忘れていたものを思い出した。
+!show photo 小学生の作文「ぼくの夢は、宇宙飛行士」
+N 佐藤 worry ots >N worry: 小学生のとき、作文に書いた夢。/大人になるうちに、/口に出さなくなった夢。
+
+@scene zk_sales_office night 佐藤:330 権田:970 |
+!act 佐藤 stand
+!act 権田 stand
+N >佐藤 worry >権田 smirk two: その夕方、部長に話してみると、/返ってきたのは、あの言葉だった。
+N >権田 smirk arms_crossed close >N deadpan: 「寝言は、寝て言え」
+N 佐藤 worry wide: 締め切りは、3月4日。/応募するには、まず/健康診断の結果が必要だった。
+N 佐藤 normal document push >N deadpan: あなたは、有給を1日取った。/行き先は、近所の病院だった。
+
+# ───────── LEVEL 2
+# zk_home_night — căn hộ 1K đêm khuya, bàn nhỏ + laptop là đạo cụ của desk/type
+@scene zk_home_night night 佐藤:640 | LEVEL2 書類応募
+!style 佐藤 base
+!act 佐藤 desk
+!bgm calm
+!title LEVEL 2|2022年3月・33歳|書類を出す
+!show doc 書類選抜|エントリーシート|★健康診断の結果も一緒に出す|締め切り　2022年3月4日 正午
+N 佐藤 worry wide: エントリーシートには、/中学校を出てからの経歴を、/すべて書く欄があった。
+N 佐藤 worry close >N worry: 宇宙に関係する経験は、ひとつもない。/書けるのは、会社での10年だけ。
+!pause 0.6
+N 佐藤 normal desk push >N deadpan: あなたは、ごまかさずに書いた。/「調整と段取りなら、/誰にも負けません」
+N 佐藤 worry type close: 締め切りの前の晩。/送信ボタンを押す指が、/少しだけ震えた。
+
+@scene zk_sales_office day 佐藤:330 白石:970 |
+!style 佐藤 mid
+!act 佐藤 type
+!act 白石 stand
+!caption 2022年4月
+N >白石 shock >佐藤 normal two: 応募者は、4,127人。/前回の約4.3倍。/過去最多だった。
+N 佐藤 normal explain: およそ2割は、理系以外の出身。/日本中で、たくさんの大人が/同じ夢を、思い出していた。
+N 佐藤 happy close >N happy: 書類を通ったのは、2,266人。/その中に、あなたの名前もあった。
+N 佐藤 worry push >N worry: 次は、英語の試験。/最後に英語を勉強したのは、/大学のときだった。
+
+# ───────── LEVEL 3
+# zk_exam_hall — 鬼頭 làm giám thị cầm bìa kẹp
+@scene zk_exam_hall day 佐藤:330 鬼頭:970 | LEVEL3 英語と教養
+!style 佐藤 rookie
+!act 佐藤 study
+!act 鬼頭 clipboard
+!bgm tension
+!title LEVEL 3|2022年5月・33歳|第0次選抜
+!show doc 第0次選抜|英語の試験（5月7日・8日）|★英語に通った人だけ、次へ|一般教養・理数・小論文・適性検査
+N 佐藤 worry wide >N worry: 第0次選抜。/最初の関門は、英語だった。/ここで落ちれば、次はない。
+
+# 早朝の自宅（同じ部屋の昼版）：英語の本を立って読む
+@scene zk_home_night day 佐藤:640 |
+!style 佐藤 base
+!act 佐藤 book
+N 佐藤 normal push: あなたは毎朝5時に起きて、/出社前の1時間を、/英語にあてた。
+
+@scene zk_exam_hall day 佐藤:330 鬼頭:970 |
+!style 佐藤 rookie
+!act 佐藤 study
+!act 鬼頭 clipboard
+N 佐藤 worry study close: 英語を越えると、一般教養、/理数、小論文、適性検査。/学歴の代わりに、基礎の力をみる。
+N >佐藤 shock >鬼頭 deadpan two >N worry: 理数の問題を前に、/あなたの手は、何度も止まった。
+
+@scene zk_sales_office night 佐藤:640 |
+!style 佐藤 mid
+!act 佐藤 desk
+!caption 2022年6月
+N 佐藤 worry desk wide: 6月の終わり。/2,266人は、205人になった。
+N 佐藤 happy close >N happy: およそ11人に1人。/その205人に、あなたは残った。
+N 佐藤 worry push >N worry: ここから先は、紙の試験ではない。/あなたの体と心が、/丸ごと調べられる。
+
+# ───────── LEVEL 4
+# zk_clinic — 鬼頭 làm y tá/giám sát cầm bìa kẹp hồ sơ khám
+@scene zk_clinic day 佐藤:330 鬼頭:970 | LEVEL4 第1次選抜
+!style 佐藤 rookie
+!act 佐藤 stand
+!act 鬼頭 clipboard
+!bgm tension
+!title LEVEL 4|2022年7月・33歳|第1次選抜
+!show doc 第1次選抜|医学検査|プレゼンテーション|資質をみる検査|★操作の技能をみるテスト
+N >佐藤 normal >鬼頭 normal two: 7月、第1次選抜。/医学検査に、プレゼン、/操作の技能をみるテスト。
+N 佐藤 worry close: 待合室には、/研究者、医師、技術者。/名札の肩書きが、まぶしく見えた。
+
+@scene zk_interview_room day 黒川:310 佐藤:950 |
+!style 黒川 mid
+!act 黒川 stand
+!act 佐藤 stand
+N >黒川 smirk close >N deadpan: 隣の受験者が、名札を見て笑った。/「会社員？/記念受験ですか」
+N 佐藤 normal present ots >N deadpan: プレゼンで、あなたは/背伸びをしなかった。/話したのは、会社での大トラブル。
+N 佐藤 normal explain: 部署も立場も違う人たちと、/3日で乗り切った話。/それが、あなたの一番の経験だった。
+!caption 2022年9月
+N >佐藤 happy >黒川 normal stand wide >N happy: 205人は、50人になった。/あなたも、あの受験者も、/まだ残っていた。
+N 佐藤 worry close push >N worry: 次の第2次選抜は、およそ1週間。/英語の面接が、待っていた。
+
+# ───────── LEVEL 5
+@scene zk_clinic day 佐藤:640 | LEVEL5 第2次選抜
+!style 佐藤 rookie
+!act 佐藤 bag
+!bgm tension
+!title LEVEL 5|2022年10月・33歳|第2次選抜
+!show doc 第2次選抜（約1週間）|2回目の医学検査|面接（英語・資質・プレゼン）|★10月17日スタート
+N 佐藤 normal wide: 10月17日、第2次選抜が始まった。/2回目の医学検査と、/面接が続く1週間。
+
+@scene zk_interview_room day 鬼頭:310 佐藤:950 |
+!act 鬼頭 desk
+!act 佐藤 stand
+N >佐藤 worry >鬼頭 deadpan two >N worry: 英語の面接。/面接官の質問が、/頭の中で、うまく訳せない。
+N 佐藤 shock close >N worry: 用意した答えが、/ひとつも出てこなかった。
+!pause 0.6
+N 佐藤 normal explain ots >N deadpan: あなたは、難しい単語を捨てた。/短い英語で、ゆっくりと、/自分の言葉だけを話した。
+N >鬼頭 happy close: 面接官は、ペンを置いて、/初めて少しだけ笑った。
+N 佐藤 normal present: この年の選抜には、/月面に見立てた場所を歩き、/英語で発表する試験もあったという。
+N 佐藤 happy stand wide >N happy: 50人は、10人になった。/その中に、あなたもいた。
+N 佐藤 worry close push >N worry: 10人から、2人へ。/最後の試験は、/外に出られない建物で行われた。
+
+# ───────── LEVEL 6
+# zk_isolation — ban ngày 黒川 chiếm bảng trắng (phải), 佐藤 xách đồ vào ở cạnh giường tầng (trái);
+#   ban đêm đổi chỗ: 佐藤 đứng trước bảng trắng.
+@scene zk_isolation day 佐藤:330 黒川:970 | LEVEL6 最終選抜
+!style 佐藤 rookie
+!style 黒川 mid
+!act 黒川 stand
+!act 佐藤 box
+!bgm mystery
+!title LEVEL 6|2023年1月・34歳|第3次選抜（最終）
+!show doc 第3次選抜（最終）|検査と試験　約3週間|★閉ざされた施設で　約1週間|2月　最後の面接
+N 佐藤 normal wide: 1月、最終の第3次選抜。/検査と試験は、約3週間。
+N 佐藤 worry stand close >N worry: その中に、閉ざされた施設で/約1週間すごす試験があった。/ドアが閉まれば、外には出られない。
+N 佐藤 normal explain: ちなみに前回、2008年の募集の/選抜では、ひとり100羽の/折り鶴を折る課題も出たという。
+N >黒川 smirk >佐藤 worry two: 同じ班には、あの受験者がいた。/「全部、俺が仕切る。/君は、言われたとおりに」
+
+@scene zk_isolation night 黒川:310 佐藤:950 |
+!act 黒川 document
+!act 佐藤 stand
+N >黒川 worry >佐藤 sad wide >N worry: 数日後の夜。班の作業は、/締め切りを前に、/ばらばらになっていた。
+!react 佐藤 sad close
+!pause 0.6
+N 佐藤 normal present ots >N deadpan: あなたは、ボードの前に立った。/「いったん止めて、/全員の進み具合を、確かめよう」
+N 佐藤 normal close: それは、会社で10年、/毎日のように、/やってきたことだった。
+N >黒川 shock >佐藤 normal two: 作業は、時間内に終わった。/その夜、あの受験者が/小さく言った。「……助かった」
+N 佐藤 worry stand close push >N worry: 2月、最後の面接。/そして、電話を待つ日々が始まった。
+
+# ───────── LEVEL 7
+@scene zk_sales_office day 佐藤:330 白石:970 | LEVEL7 合格・退職
+!style 佐藤 mid
+!act 佐藤 stand
+!act 白石 stand
+!bgm tension
+!title LEVEL 7|2023年2月・34歳|合格、そして退職
+!caption 2023年2月27日
+N 佐藤 shock tel close >N deadpan: 2023年2月27日。/会社の昼休みに、/1本の電話が鳴った。
+!pause 0.6
+N 佐藤 happy tel >N happy: 「宇宙飛行士の候補者に、/あなたが選ばれました」
+!bgm triumph
+!react 白石 shock close
+N >佐藤 normal >白石 happy wide: 次の日、JAXAが発表した。/4,127人から、2人。/倍率は、2,000倍を超えていた。
+!show doc 合格のあと|★2023年4月　JAXAの職員に|約20か月の基礎訓練|今の会社とは、お別れ
+N 佐藤 worry document push >N worry: 4月からは、JAXAの職員。/つまり、10年勤めた会社とは、/お別れだった。
+
+@scene zk_sales_office night 佐藤:330 権田:970 |
+!act 佐藤 document
+!act 権田 stand
+!bgm calm
+N >佐藤 normal >権田 shock two: あなたは、部長に/退職届を出した。
+N >権田 shock close: 部長は、しばらく黙っていた。/「……本気、だったのか」
+N 佐藤 normal bow ots >N deadpan: 「10年間、/お世話になりました」
+N >権田 normal arms_crossed wide >N deadpan: 部長は、目をそらして言った。/「引き継ぎは、/完璧にしていけよ」
+!react 佐藤 happy close
+N 佐藤 normal phone: あの受験者からも、/短いメッセージが届いた。/「先に行け。俺も、必ず行く」
+N 佐藤 worry close push >N worry: でも、本当の試験は、/合格してから始まった。
+
+# ───────── LEVEL 8
+# zk_classroom — từ đây mặc áo bay xanh (flight)
+@scene zk_classroom day 佐藤:640 | LEVEL8 基礎訓練
+!style 佐藤 flight
+!act 佐藤 study
+!bgm calm
+!title LEVEL 8|2023年4月・34歳|基礎訓練（約20か月）
+!show doc 基礎訓練の4つの柱|JAXAの仕事と、工学の基礎|ISSと「きぼう」のしくみ|宇宙での実験に必要な科学|★体力・飛行・語学・サバイバル
+N 佐藤 normal wide: 4月。青い訓練服に着替えて、/約20か月の基礎訓練が始まった。
+N 佐藤 worry study: 学ぶのは、ISSのしくみ、/宇宙での実験、工学の基礎。/そして、英語とロシア語。
+N 佐藤 shock close >N worry: ロシア語の文字は、/最初、記号にしか見えなかった。
+
+# zk_airfield — cầm bìa kẹp danh sách kiểm tra trước khi bay
+@scene zk_airfield day 佐藤:760 |
+!act 佐藤 clipboard
+!caption アメリカ・テキサス州
+N 佐藤 worry wide >N worry: 一番苦しんだのは、/アメリカで受けた、/飛行機の操縦訓練だった。
+N 佐藤 worry push: 計器を見ながら、/管制官と英語で無線を交わす。/頭が、いくつあっても足りない。
+
+# zk_pool — 鬼頭 làm huấn luyện viên cầm bìa kẹp
+@scene zk_pool day 佐藤:330 鬼頭:970 |
+!act 佐藤 stand
+!act 鬼頭 clipboard
+N >鬼頭 deadpan >佐藤 worry two: 訓練服を着たまま、/75メートル泳ぐ。/そのあと、10分間の立ち泳ぎ。
+N 佐藤 worry close: 水を吸った服は、/思っていたより、ずっと重かった。
+N 佐藤 normal wide: 体力づくりは、週に3回、/1回およそ2時間。/野外でのサバイバル訓練もあった。
+N 佐藤 normal explain ots: 火山の地形を歩く、地質の訓練。/重さが消える、無重量の体験。
+N >佐藤 happy >鬼頭 normal two >N deadpan: どの訓練でも、あなたを支えたのは、/会社で身につけた、/「進み具合を確かめる」くせだった。
+N 佐藤 normal close push >N deadpan: そして、2024年の秋。/あなたは、1枚の通知を受け取る。
+
+# ───────── LEVEL 9
+# zk_control_room — 鬼頭 (giáo quan) vỗ tay lúc trao chứng nhận, sau đó cầm bìa kẹp
+@scene zk_control_room day 佐藤:330 鬼頭:970 | LEVEL9 宇宙飛行士認定
+!style 佐藤 flight
+!act 佐藤 document
+!act 鬼頭 clap
+!bgm triumph
+!title LEVEL 9|2024年10月・35歳|宇宙飛行士に認定
+!show doc 宇宙飛行士　認定|2024年10月21日付|★基礎訓練を、修了|次は、宇宙へ行く日を待つ
+N 佐藤 happy wide >N happy: 2024年10月21日付。/あなたは、正式に/宇宙飛行士として認定された。
+!act 鬼頭 clipboard
+N 佐藤 normal explain: でも、すぐに宇宙へ行けるわけではない。/選抜から飛ぶまで、/長くて7年から10年かかる。
+N 佐藤 normal stand close: 目指すのは、国際宇宙ステーション。/地上から、約400キロの上空だ。
+N 佐藤 normal explain ots push: 1秒に約7.7キロの速さで、/90分で地球を1周する。/1日に、約16周。
+N >佐藤 worry >鬼頭 deadpan two >N worry: 待つ間も、訓練は終わらない。/英語も、ロシア語も、体力も。/毎日が、本番の準備だった。
+!pause 0.6
+N 佐藤 shock close push >N deadpan: そして、ある日。/あなたの名前が、/宇宙へ向かうクルーとして呼ばれた。
+
+# ───────── LEVEL 10
+@scene zk_capsule day 佐藤:640 | LEVEL10 打ち上げの日
+!style 佐藤 spacesuit_helmet
+!act 佐藤 stand
+!bgm tension
+!title LEVEL 10|その日|打ち上げの朝
+N 佐藤 deadpan push >N deadpan: そして、打ち上げの朝。/あなたは今、/宇宙へ向かう席に座っている。
+N 佐藤 normal close >N worry: ヘルメットの中で、/自分の息の音だけが聞こえる。
+
+@scene zk_sales_office_tv day 白石:310 権田:970 |
+!act 白石 stand
+!act 権田 stand
+!caption 同じころ・あなたが辞めた会社
+N >白石 happy wide: その頃、あなたが辞めた会社では、/後輩が、テレビの前に/みんなを集めていた。
+N >権田 normal arms_crossed ots: 部長は、腕を組んだまま、/画面から目を離さなかった。
+
+@scene zk_capsule day 佐藤:640 |
+!style 佐藤 spacesuit_helmet
+!act 佐藤 stand
+N 佐藤 deadpan push >N deadpan: 10、9、8……/カウントダウンが、/ゼロに近づいていく。
+!se impact shake
+N 佐藤 shock close shake >N deadpan: 体が、座席に/ぐっと押しつけられる。
+!pause 0.6
+N 佐藤 normal wide >N worry: そして、ふっと、/体が軽くなった。
+
+# zk_earth_window — trong trạm: bỏ mũ, mặc spacesuit
+@scene zk_earth_window day 佐藤:640 |
+!style 佐藤 spacesuit
+!act 佐藤 stand
+!bgm triumph
+N 佐藤 happy wide >N happy: 窓の外に、/青い地球があった。
+N 佐藤 normal hand_chest push >N deadpan: 作文に書いた夢は、/20年以上かけて、/本当になった。
+
+@scene zk_sales_office_tv day 白石:310 権田:970 |
+!act 白石 clap
+!act 権田 stand
+!pause 0.6
+N >権田 happy close >N deadpan: テレビの前で、部長が/ぽつりと言った。/「寝言じゃ、なかったな」
+!act 権田 clap
+N >白石 happy wide >N happy: オフィスに、/拍手が広がった。
+
+# ───────── エピローグ
+# 「答えは、10段目」: quay lại cầu thang 10 bậc, lần này mặc đồ phi hành gia và chỉ lên bậc 10
+@scene zk_stairs_space day 佐藤:400 | エピローグ
+!style 佐藤 spacesuit
+!act 佐藤 present
+!bgm calm
+N 佐藤 normal wide >N deadpan: あなたは、何段目まで残れるか。/この物語の答えは、10段目だった。
+N 佐藤 normal explain push: 必要だったのは、特別な学歴ではない。/書類を出す勇気と、毎朝の1時間と、/会社で身につけた、段取りの力。
+
+@scene zk_earth_window day 佐藤:640 |
+!style 佐藤 spacesuit
+!act 佐藤 stand
+N 佐藤 happy close: 今のあなたなら、何段目まで行ける？/一番きつそうなのは、どのレベル？/コメントで、教えてください。
+N 佐藤 happy bow wide >N happy: チャンネル登録をして、/次の図鑑で、待っていてください。

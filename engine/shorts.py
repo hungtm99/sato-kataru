@@ -114,14 +114,14 @@ CTA_S = 2.6   # thẻ kêu gọi hiện trong số giây cuối của mỗi Shor
 
 
 def _overlay_cta(png):
-    """Thẻ kêu gọi cuối Short: nền mờ + 'xem bản đầy đủ' to, chỉ đường tới bình luận ghim."""
+    """Thẻ kêu gọi cuối Short: nền mờ + 'xem bản đầy đủ' to, chỉ tới tên kênh (28/12: link trong bình luận/mô tả Short KHÔNG bấm được, tên kênh thì bấm được)."""
     import skia
     t = (f'<rect x="0" y="{VID_Y}" width="{SW}" height="608" fill="#000" fill-opacity="0.62"/>'
          f'<rect x="120" y="{VID_Y+120}" width="840" height="150" rx="75" fill="#d62d20"/>'
          f'<path d="M250 {VID_Y+160} L250 {VID_Y+230} L312 {VID_Y+195} Z" fill="#fff"/>'
-         f'<text x="640" y="{VID_Y+223}" font-size="78" font-weight="bold" text-anchor="middle" fill="#fff">本編はこちら</text>'
-         f'<text x="540" y="{VID_Y+370}" font-size="54" font-weight="bold" text-anchor="middle" fill="#111" stroke="#111" stroke-width="10">固定コメントのリンクから</text>'
-         f'<text x="540" y="{VID_Y+370}" font-size="54" font-weight="bold" text-anchor="middle" fill="#ffe14d">固定コメントのリンクから</text>'
+         f'<text x="640" y="{VID_Y+223}" font-size="66" font-weight="bold" text-anchor="middle" fill="#fff">本編はチャンネルで</text>'
+         f'<text x="540" y="{VID_Y+370}" font-size="54" font-weight="bold" text-anchor="middle" fill="#111" stroke="#111" stroke-width="10">@kaisha_no_sato をタップ</text>'
+         f'<text x="540" y="{VID_Y+370}" font-size="54" font-weight="bold" text-anchor="middle" fill="#ffe14d">@kaisha_no_sato をタップ</text>'
          f'<text x="540" y="{VID_Y+470}" font-size="46" font-weight="bold" text-anchor="middle" fill="#111" stroke="#111" stroke-width="9">チャンネル登録もぜひ</text>'
          f'<text x="540" y="{VID_Y+470}" font-size="46" font-weight="bold" text-anchor="middle" fill="#fff">チャンネル登録もぜひ</text>')
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{SW}" height="{SH}" viewBox="0 0 {SW} {SH}">{t}</svg>'
@@ -151,7 +151,7 @@ def main(arg):
     out = os.path.join(ep_dir, "output", "shorts")
     os.makedirs(out, exist_ok=True)
     rows, total = _timeline(ep_dir, ep)
-    R.prepare_glyphs("".join(s.get("hook", "") for s in cfg) + "続きは本編で佐藤くんが語る本編はこちら固定コメントのリンクからチャンネル登録もぜひ")
+    R.prepare_glyphs("".join(s.get("hook", "") for s in cfg) + "続きは本編で佐藤くんが語る本編はチャンネルで@kaisha_no_satoをタップチャンネル登録もぜひ")
     ep_title = m.get("title", "")
     posts = [f"# Shorts + X — {ep}  (tập chính: {ep_title})\n",
              "Cách đăng Shorts: YouTube Studio > Tạo > Tải video lên (điện thoại hoặc máy tính), dán tiêu đề + mô tả,\n"

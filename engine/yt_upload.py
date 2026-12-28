@@ -170,7 +170,34 @@ def _guard():
         raise SystemExit("Laptop không đăng: việc đăng chạy trên GitHub (xoá tệp UPLOAD_ON_GITHUB_ONLY nếu muốn đăng từ laptop).")
 
 
-def do_main(ep, at, dry=False):
+def find_existing(title):
+    """ID của video trùng tiêu đề trong 60 video mới nhất của kênh (kể cả Riêng tư) -> không đăng trùng khi chạy lại."""
+    _, _, c = _req("GET", f"{API}/channels?part=contentDetails&mine=true")
+    pl = c["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    _, _, r = _req("GET", f"{API}/playlistItems?part=snippet&maxResults=50&playlistId={pl}")
+    for it in r.get("items", []):
+        if it["snippet"]["title"].strip() == title.strip()[:100]:
+            return it["snippet"]["resourceId"]["videoId"]
+    return None
+
+
+def _extra(what, fn, *a):
+    """Ảnh bìa / danh sách phát lỗi thì chỉ cảnh báo: video đã lên rồi, không được làm hỏng cả lần đăng."""
+    try:
+        fn(*a)
+    except SystemExit as e:
+        print(f"  [CẢNH BÁO] {what}: {str(e)[:200]}")
+
+
+def _put(path, title, desc, tags, at, cat, dry):
+    old = None if dry else find_existing(title)
+    if old:
+        print(f"  đã có trên kênh, không tải lại: https://youtu.be/{old}")
+        return old
+    return upload_video(path, title, desc, tags, at, cat, dry=dry)
+
+
+def do_main(ep, at, dry=False, on_id=lambda v: None):
     _guard()
     d = ep_dir(ep)
     m = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
@@ -178,33 +205,54 @@ def do_main(ep, at, dry=False):
     if not vids:
         sys.exit("Chưa có video *_1080p.mp4 trong output (chưa render?)")
     yt = parse_youtube_txt(os.path.join(d, "output", "youtube.txt"))
-    vid = upload_video(vids[-1], yt["title"] or m["title"], yt["description"], yt["tags"] or m.get("tags", []),
-                       at, CATEGORY.get(m.get("category", ""), "1"), dry=dry)
-    set_thumbnail(vid, os.path.join(d, "output", "thumbnail.png"), dry)
-    add_to_playlist(vid, yt["playlist"] or m.get("playlist"), dry)
+    vid = _put(vids[-1], yt["title"] or m["title"], yt["description"], yt["tags"] or m.get("tags", []),
+               at, CATEGORY.get(m.get("category", ""), "1"), dry)
+    on_id(vid)                       # ghi mã video NGAY, trước ảnh bìa
+    _extra("ảnh bìa", set_thumbnail, vid, os.path.join(d, "output", "thumbnail.png"), dry)
+    _extra("danh sách phát", add_to_playlist, vid, yt["playlist"] or m.get("playlist"), dry)
     return vid
 
 
-def do_shorts(ep, main_id, ats, dry=False):
-    """ats: danh sách giờ công khai cho từng Short theo thứ tự s1, s2, s3…"""
+def do_shorts(ep, main_id, ats, dry=False, done=None, on_id=lambda i, v: None):
+    """ats: giờ công khai cho từng Short theo thứ tự s1, s2, s3… (None = bỏ qua). done: các ID đã đăng ở lần trước."""
     _guard()
     d = ep_dir(ep)
     m = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
     files = sorted(glob.glob(os.path.join(d, "output", "shorts", "*_s[0-9].mp4")))
     url = f"https://youtu.be/{main_id}"
-    ids = []
+    ids = list(done or [])
     for i, s in enumerate(m.get("shorts", [])):
+        if i < len(ids):
+            continue
         if i >= len(files) or i >= len(ats):
             break
         desc = s.get("desc", "").replace("{MAIN_URL}", url)
         if url not in desc:
-            desc += f"\n本編はこちら → {url}"
+            desc = f"▶本編はチャンネルで公開中 @kaisha_no_sato\n{url}\n\n{desc}"      # trong Short chỉ @tên kênh là bấm được, URL thì không
         desc += "\n\n" + m.get("shorts_tags", "")
         tags = [t.lstrip("#") for t in m.get("shorts_tags", "").split()] + ["Shorts"]
-        vid = upload_video(files[i], s["title"], desc, tags, ats[i], CATEGORY.get(m.get("category", ""), "1"), dry=dry)
-        add_to_playlist(vid, m.get("shorts_playlist", "本編の名場面（Short切り抜き）"), dry)
-        ids.append(vid)
+        vid = _put(files[i], s["title"], desc, tags, ats[i], CATEGORY.get(m.get("category", ""), "1"), dry)
+        ids.append(vid); on_id(i, vid)
+        _extra("danh sách phát", add_to_playlist, vid, m.get("shorts_playlist", "本編の名場面（Short切り抜き）"), dry)
     return ids
+
+
+def do_yurai(ep, at, dry=False, on_id=lambda v: None, promo=None):
+    """Short độc lập (由来…): output/zNN_x.mp4. promo = (tiêu đề, id) tập dài mới nhất, chèn link vào mô tả."""
+    _guard()
+    d = ep_dir(ep)
+    m = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+    f = sorted(glob.glob(os.path.join(d, "output", "*_x.mp4")))
+    if not f:
+        sys.exit("Chưa có clip dọc *_x.mp4 trong output")
+    yt = parse_youtube_txt(os.path.join(d, "output", "youtube.txt"))
+    desc = yt["description"] or m["description"]
+    if promo:
+        desc = desc.rstrip() + f"\n\n▶長編アニメ「{promo[0]}」はチャンネルで公開中 @kaisha_no_sato\nhttps://youtu.be/{promo[1]}"
+    vid = _put(f[-1], m["title"], desc, m.get("tags_yt", []), at, CATEGORY.get(m.get("category", ""), "1"), dry)
+    on_id(vid)
+    _extra("danh sách phát", add_to_playlist, vid, m.get("playlist"), dry)
+    return vid
 
 
 def main():

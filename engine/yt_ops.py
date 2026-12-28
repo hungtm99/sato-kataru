@@ -26,7 +26,7 @@ def main():
     if not os.path.exists(OPS):
         return
     d = json.load(open(OPS, encoding="utf-8"))
-    changed = False
+    changed, bad = False, 0
     for op in d.get("ops", []):
         if op.get("done"):
             continue
@@ -39,11 +39,13 @@ def main():
                 op["result"] = "không rõ action"
             op["done"] = True
         except SystemExit as e:
-            op["result"] = f"lỗi: {str(e)[:200]}"
+            op["result"] = f"lỗi: {str(e)[:200]}"; bad += 1
         print(op["video_id"], op["action"], "->", op["result"], flush=True)
         changed = True
     if changed:
         json.dump(d, open(OPS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if bad:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

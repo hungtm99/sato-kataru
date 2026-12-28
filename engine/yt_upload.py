@@ -164,7 +164,14 @@ def add_to_playlist(video_id, name, dry=False):
 
 
 # ------------------------------------------------------------------ hai việc chính
+def _guard():
+    """Từ 28/12/2026 chỉ GitHub được đăng tự động. Laptop có tệp UPLOAD_ON_GITHUB_ONLY thì không đăng (tránh đăng trùng)."""
+    if not os.environ.get("GITHUB_ACTIONS") and os.path.exists(os.path.join(ROOT, "UPLOAD_ON_GITHUB_ONLY")):
+        raise SystemExit("Laptop không đăng: việc đăng chạy trên GitHub (xoá tệp UPLOAD_ON_GITHUB_ONLY nếu muốn đăng từ laptop).")
+
+
 def do_main(ep, at, dry=False):
+    _guard()
     d = ep_dir(ep)
     m = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
     vids = sorted(glob.glob(os.path.join(d, "output", "*_1080p.mp4")))
@@ -180,6 +187,7 @@ def do_main(ep, at, dry=False):
 
 def do_shorts(ep, main_id, ats, dry=False):
     """ats: danh sách giờ công khai cho từng Short theo thứ tự s1, s2, s3…"""
+    _guard()
     d = ep_dir(ep)
     m = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
     files = sorted(glob.glob(os.path.join(d, "output", "shorts", "*_s[0-9].mp4")))

@@ -198,6 +198,18 @@
       ],
       "done": true,
       "result": "đã thay 1 chỗ trong mô tả"
+    },
+    {
+      "video_id": "I9O0IbakbB8",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá 28/12 23:59",
+      "done": false
+    },
+    {
+      "video_id": "euOjMLcUUVQ",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá 28/12 23:59",
+      "done": false
     }
   ]
 }

@@ -202,7 +202,7 @@ const STEP_VN={"Set up job":"Khởi động","Initialize containers":"Bật VOIC
 async function renderRun(){
   const el=document.getElementById("run");
   try{
-    const r=await j(`${API}/actions/runs?per_page=5`);
+    const r=await j(`${API}/actions/workflows/auto_render.yml/runs?per_page=5`);
     const runs=r.workflow_runs||[];
     if(!runs.length){el.innerHTML=`<div class="empty">Chưa có lần chạy nào.</div>`;return;}
     const run=runs.find(x=>x.status!=="completed")||runs[0];

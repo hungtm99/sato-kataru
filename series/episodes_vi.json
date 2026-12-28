@@ -1,74 +1,74 @@
 {
-  "s04_kenji": {
-    "title_jp": "検事になるまでの8つのステップ【アニメ】",
-    "title_vi": "8 bước để trở thành công tố viên (kiểm sát viên)",
-    "script_vi": "series/vi/s04_kenji.md",
-    "shorts_vi": [
-      "100 người thi, không tới 4 người trụ lại… sự thật về lối vào nghề luật: kỳ thi dự bị",
-      "Buổi đào tạo công tố viên mới: giảng viên đóng vai nghi phạm thật sự nghiêm túc",
-      "Gặp lại ở tòa cậu bạn từng cười \"muốn lương cao thì vào văn phòng luật\""
-    ]
-  },
-  "s03_uchu": {
-    "title_jp": "「会社員が宇宙飛行士？」と笑われた32歳→宇宙へ行くまでの全10レベル【アニメ】",
-    "title_vi": "\"Dân văn phòng mà đòi làm phi hành gia?\" Người 32 tuổi bị cười nhạo → 10 cấp độ để bay vào vũ trụ",
-    "shorts_vi": [
-      "Đêm cả nhóm sụp đổ ở vòng thi cuối phi hành gia",
-      "Ngày nộp đơn nghỉ cho ông trưởng phòng từng nói \"nói mơ thì đi ngủ mà nói\"",
-      "Bài huấn luyện khổ nhất của phi hành gia không phải là học về vũ trụ"
-    ]
-  },
-  "s05_shirobai": {
-    "title_jp": "「バイクに乗ったこともないのに？」と笑われた警察官→駅伝の先頭を走る白バイ隊員になるまで【アニメ】",
-    "title_vi": "Viên cảnh sát bị cười \"chưa từng lái mô tô mà đòi…?\" → người dẫn đầu đoàn chạy Ekiden đầu năm",
-    "script_vi": "series/vi/s05_shirobai.md",
-    "shorts_vi": [
-      "Xe 300 kg đổ xuống: bạn có dựng nổi không?",
-      "Dẫn đầu đoàn chạy: khó nhất không phải là tốc độ?"
-    ]
-  },
-  "z39_satou": {
-    "title_jp": "【由来】佐藤さんはなぜ日本一多い？名字に隠れた「藤」の正体【アニメ】",
-    "title_vi": "Vì sao họ Sato nhiều nhất Nhật Bản? Bí mật chữ \"藤\" trong cái tên",
-    "script_vi": "series/vi/z39.md"
-  },
-  "z40_shirobai": {
-    "title_jp": "【由来】白バイは昔、白くなかった？最初の色は真逆だった【アニメ】",
-    "title_vi": "Xe mô tô cảnh sát (Shirobai) ngày xưa không phải màu trắng? Màu đầu tiên hoàn toàn khác",
-    "script_vi": "series/vi/z40.md"
-  },
-  "z41_nanakusa": {
-    "title_jp": "【由来】七草がゆは胃を休めるため？本当は「人の日」の行事だった【アニメ】",
-    "title_vi": "Cháo thất thảo để dạ dày nghỉ ngơi? Thật ra là nghi lễ của \"Ngày con người\"",
-    "script_vi": "series/vi/z41.md"
-  },
-  "z42_daruma": {
-    "title_jp": "【由来】だるまに手足がないのはなぜ？モデルは「座り続けた人」【アニメ】",
-    "title_vi": "Vì sao Daruma không có tay chân? Nguyên mẫu là \"người ngồi mãi không đứng dậy\"",
-    "script_vi": "series/vi/z42.md"
-  },
-  "z43_seijin": {
-    "title_jp": "【由来】成人式は昔からの伝統？始まりは戦後の小さな町だった【アニメ】",
-    "title_vi": "Lễ thành nhân là truyền thống lâu đời? Bắt đầu từ một thị trấn nhỏ sau chiến tranh",
-    "script_vi": "series/vi/z43.md"
-  },
-  "z44_kagamibiraki": {
-    "title_jp": "【由来】鏡開きはなぜ「割る」と言わない？武士が避けた2つの言葉【アニメ】",
-    "title_vi": "Kagami-biraki: vì sao không nói \"đập\" bánh? Hai từ mà samurai kiêng kỵ",
-    "script_vi": "series/vi/z44.md"
-  },
-  "z45_110ban": {
-    "title_jp": "【由来】110番はなぜ「1・1・0」？最後の0に隠れた工夫【アニメ】",
-    "title_vi": "Vì sao gọi cảnh sát là 1-1-0? Mẹo nhỏ ẩn trong số 0 cuối cùng",
-    "script_vi": "series/vi/z45.md"
-  },
-  "s06_shinkansen": {
-    "title_jp": "「布団が、勝手にふくらむ」新幹線の運転士の24時間…15秒単位で生きる男のリアル【アニメ】",
-    "title_vi": "\"Tấm chăn tự phồng lên\": 24 giờ của lái tàu Shinkansen… đời thật của người sống theo từng 15 giây",
-    "script_vi": "series/vi/s06_shinkansen.md",
-    "shorts_vi": [
-      "Chạy 285 km/h và tính toán không ngừng. Đang lái mà đau bụng thì sao?",
-      "\"Cậu lái à? Xin lỗi, tớ…\": câu nói của bạn thuở nhỏ khi xuống tàu"
-    ]
-  }
+ "s04_kenji": {
+  "title_jp": "法学部生から検事まで、8段のぼってみた…年に70人しかなれない仕事【アニメ】",
+  "title_vi": "Từ sinh viên luật tới công tố viên, leo thử 8 bậc… nghề mỗi năm chỉ 70 người vào được",
+  "script_vi": "series/vi/s04_kenji.md",
+  "shorts_vi": [
+   "100 người thi, không tới 4 người trụ lại… sự thật về lối vào nghề luật: kỳ thi dự bị",
+   "Buổi đào tạo công tố viên mới: giảng viên đóng vai nghi phạm thật sự nghiêm túc",
+   "Gặp lại ở tòa cậu bạn từng cười \"muốn lương cao thì vào văn phòng luật\""
+  ]
+ },
+ "s03_uchu": {
+  "title_jp": "会社員から宇宙飛行士まで、10段のぼってみた…4,127人中、残るのは2人【アニメ】",
+  "title_vi": "Từ nhân viên văn phòng tới phi hành gia, leo thử 10 bậc… 4.127 người, chỉ còn 2",
+  "shorts_vi": [
+   "Đêm cả nhóm sụp đổ ở vòng thi cuối phi hành gia",
+   "Ngày nộp đơn nghỉ cho ông trưởng phòng từng nói \"nói mơ thì đi ngủ mà nói\"",
+   "Bài huấn luyện khổ nhất của phi hành gia không phải là học về vũ trụ"
+  ]
+ },
+ "s05_shirobai": {
+  "title_jp": "白バイ警察官の階級を8段のぼってみた…手当は1日560円、出世すると降ろされる？【アニメ】",
+  "title_vi": "Leo thử 8 bậc cảnh sát mô tô trắng… phụ cấp 560 yên/ngày, thăng chức là bị cho xuống xe?",
+  "script_vi": "series/vi/s05_shirobai.md",
+  "shorts_vi": [
+   "Lái xe trắng 300 kg: phụ cấp mỗi ngày bao nhiêu?",
+   "\"Chỉ hôm nay thôi, bỏ qua cho em\": 2 tiếng sau chuyện gì xảy ra?"
+  ]
+ },
+ "z39_satou": {
+  "title_jp": "【由来】佐藤さんはなぜ日本一多い？名字に隠れた「藤」の正体【アニメ】",
+  "title_vi": "Vì sao họ Sato nhiều nhất Nhật Bản? Bí mật chữ \"藤\" trong cái tên",
+  "script_vi": "series/vi/z39.md"
+ },
+ "z40_shirobai": {
+  "title_jp": "【由来】白バイは昔、白くなかった？最初の色は真逆だった【アニメ】",
+  "title_vi": "Xe mô tô cảnh sát (Shirobai) ngày xưa không phải màu trắng? Màu đầu tiên hoàn toàn khác",
+  "script_vi": "series/vi/z40.md"
+ },
+ "z41_nanakusa": {
+  "title_jp": "【由来】七草がゆは胃を休めるため？本当は「人の日」の行事だった【アニメ】",
+  "title_vi": "Cháo thất thảo để dạ dày nghỉ ngơi? Thật ra là nghi lễ của \"Ngày con người\"",
+  "script_vi": "series/vi/z41.md"
+ },
+ "z42_daruma": {
+  "title_jp": "【由来】だるまに手足がないのはなぜ？モデルは「座り続けた人」【アニメ】",
+  "title_vi": "Vì sao Daruma không có tay chân? Nguyên mẫu là \"người ngồi mãi không đứng dậy\"",
+  "script_vi": "series/vi/z42.md"
+ },
+ "z43_seijin": {
+  "title_jp": "【由来】成人式は昔からの伝統？始まりは戦後の小さな町だった【アニメ】",
+  "title_vi": "Lễ thành nhân là truyền thống lâu đời? Bắt đầu từ một thị trấn nhỏ sau chiến tranh",
+  "script_vi": "series/vi/z43.md"
+ },
+ "z44_kagamibiraki": {
+  "title_jp": "【由来】鏡開きはなぜ「割る」と言わない？武士が避けた2つの言葉【アニメ】",
+  "title_vi": "Kagami-biraki: vì sao không nói \"đập\" bánh? Hai từ mà samurai kiêng kỵ",
+  "script_vi": "series/vi/z44.md"
+ },
+ "z45_110ban": {
+  "title_jp": "【由来】110番はなぜ「1・1・0」？最後の0に隠れた工夫【アニメ】",
+  "title_vi": "Vì sao gọi cảnh sát là 1-1-0? Mẹo nhỏ ẩn trong số 0 cuối cùng",
+  "script_vi": "series/vi/z45.md"
+ },
+ "s06_shinkansen": {
+  "title_jp": "駅員から新幹線の運転士まで、7段のぼってみた…時速285キロで腹痛がきたら？【アニメ】",
+  "title_vi": "Từ nhân viên ga tới lái tàu Shinkansen, leo thử 7 bậc… đau bụng ở 285 km/h thì sao?",
+  "script_vi": "series/vi/s06_shinkansen.md",
+  "shorts_vi": [
+   "Đang lái 285 km/h mà đau bụng thì sao?",
+   "\"Cậu lái chuyến này á? Xin lỗi, tớ…\""
+  ]
+ }
 }

@@ -1,37 +1,31 @@
-# 24 giờ của lái tàu Shinkansen
-**Tiêu đề Nhật:** 「布団が、勝手にふくらむ」新幹線の運転士の24時間…15秒単位で生きる男のリアル【アニメ】
-**Tiêu đề Việt:** "Tấm chăn tự phồng lên": 24 giờ của lái tàu Shinkansen… đời thật của người sống theo từng 15 giây
-> Lên sóng 3/1, ngày cao điểm người Nhật đi tàu về sau Tết. Góc kể mới: cuộc sống sau khi vào nghề, các bước vào nghề kể bằng hồi tưởng.
+# Leo 7 bậc: từ nhân viên ga tới lái tàu Shinkansen
+**Tiêu đề Nhật:** 駅員から新幹線の運転士まで、7段のぼってみた…時速285キロで腹痛がきたら？【アニメ】
+**Tiêu đề Việt:** Từ nhân viên ga tới lái tàu Shinkansen, leo thử 7 bậc… đau bụng ở 285 km/h thì sao?
+> Lên sóng 3/1, cao điểm người Nhật về lại thành phố. Viết lại 28/12 theo dạng leo cấp bậc. Nhân vật, hãng tàu hư cấu; số liệu có nguồn trong mô tả.
 
 ## Mở đầu
-3 giờ 50 sáng, tấm chăn tự phồng lên. Không có tiếng động, chỉ có lưng bị nâng bật dậy. Lái tàu Shinkansen không được phép ngủ quên.
-285 km/h, sau lưng là 1.300 chỗ ngồi. Nghề này có một điều lạ: ngày làm hoàn hảo nhất là ngày không ai nhận ra.
+Đang chạy 285 km/h thì bạn đau bụng. Sau lưng là 1.300 ghế, buồng lái chỉ có mình bạn, không được tự ý đứng dậy. Ngày xưa bạn thân từng cười: "Lái tàu á? Cả ngày ngồi không chứ gì".
 
-## 11:30, đi làm và điểm danh
-Giờ đi làm mỗi ngày mỗi khác, tính theo từng phút. Đo cồn, kiểm tra sức khỏe. "Từ bữa tối hôm trước, công việc đã bắt đầu." Chỉnh đồng hồ bỏ túi khớp từng giây. Lịch chạy của lái tàu tính theo từng 15 giây, cả giờ chạy ngang qua ga.
+## Bậc 1 · 22 tuổi · Làm ở ga
+Vào công ty chưa được lái, thường bắt đầu từ ga. Một hôm tàu tới trễ đúng 1 phút. Người đàn ông mặc lễ phục chạy tới, chuyến nối vừa đi mất: "Hôm nay cưới con gái tôi". Với ông ấy, đó là một phút của cả đời.
 
-## Hồi tưởng 1: 10 năm trước
-Bạn đứng cuối sân ga ngắm tàu. Bạn thuở nhỏ cười: "Lái tàu à? Cả ngày chỉ ngồi thôi mà". Nhưng vào công ty chưa được lái ngay: làm ở ga, rồi trưởng tàu. Người bế em bé, người chống gậy, lối đi rung lắc. Cảnh này về sau làm thay đổi cách bạn phanh.
+## Bậc 2 · 25 tuổi · Trưởng tàu
+Lên tàu rồi, nhưng ở toa cuối, ngược hẳn phía buồng lái. Cửa sắp đóng thì có người bế em bé chạy tới. Bạn chờ 3 giây, rồi các ga sau gỡ lại từng giây. Người đó đứng bế con suốt chuyến. Hình ảnh này sẽ đổi cách bạn phanh.
 
-## 14:00, bài toán ở 285 km/h
-Rời Tokyo. Trong buồng lái gần như chỉ có một mình bạn. Mỗi giây tàu đi khoảng 80 mét. Bạn liên tục tính: còn 19 km, còn 4 phút, vậy cần 285 km/h. Dốc, cua, gió, tàu phía trước đổi là tính lại. Một lái tàu kể: không mệt người, nhưng não thì mệt kinh khủng.
-**Đang lái mà đau bụng thì sao?** Không được tự ý rời ghế. Báo qua bộ đàm, đổi người ở ga giữa đường. Vì thế có người không uống cà phê trước ca.
+## Bậc 3 · 27 tuổi · Trường đào tạo
+Khám sức khỏe, kiểm tra thích ứng, thi viết, thi tay nghề: rớt một môn là không được ngồi ghế lái. Người kể: "Nghe tới chữ 'điện' là tôi đã buồn ngủ".
 
-## Hồi tưởng 2: trường đào tạo
-Bốn bài thi: sức khỏe, thích hợp, lý thuyết, thực hành. Một lái tàu có thật đi qua ga, trưởng tàu, tàu thường rồi mới lên Shinkansen ở năm thứ 7 (giấu tên).
-Lúc học việc, bạn dừng đúng vị trí nhưng tàu giật. Người hướng dẫn nói: "Khách không nhìn mặt cậu. Nhưng cú phanh thì ai cũng nhớ". Từ đó bạn muốn phanh êm tới mức không ai biết tàu đã dừng.
+## Bậc 4 · 28 tuổi · Lái tập
+Dừng đúng vạch nhưng giật mạnh. Người hướng dẫn: "Khách không nhìn mặt cậu, nhưng ai cũng nhớ cú phanh". Bạn nhớ người bế em bé. Nửa năm sau, ông hỏi: "…Ơ, vừa dừng rồi à?"
 
-## Buổi tối ở Osaka
-Không về nhà, ngủ lại. Điện thoại có ảnh cưới của bạn thuở nhỏ: "Tớ vẫn để trống chỗ cho cậu đấy". Thứ bảy, chủ nhật, Tết: ngày mọi người đi lại nhiều nhất là ngày bạn ngồi ghế lái. Dưới đệm có túi khí nâng lưng dậy, vì chuông sẽ đánh thức cả đồng nghiệp.
+## Bậc 5 · 29 tuổi · Lái tàu thường
+Lương: trung bình cả nước của nghề lái tàu, tuổi 41, khoảng 7,19 triệu yên/năm (tính đơn giản). Đi làm là đo nồng độ cồn, chỉnh đồng hồ quả quýt đúng từng giây. Bạn thân: "Vẫn ngồi không à? Tớ sắp cưới, nhất định phải tới".
 
-## 3:50 sáng ngày 3/1
-Ngoài cửa sổ trắng xóa: tuyết. Đúng ngày đông nhất. Cao điểm có hơn 400 chuyến một ngày, một tàu trễ là lan ra phía sau. Trễ 5 phút. Có cái trễ được phép gỡ lại, có cái không. Đoạn tuyết thì chờ; ra khỏi tuyết thì nhặt lại từng giây. Còn 3 phút, rồi 2 phút.
+## Bậc 6 · 32 tuổi · Lái Shinkansen
+Giờ tàu chia theo 15 giây: một phút ngày ấy, giờ cắt làm bốn mà giữ. Trong đầu tính toán liên tục, "não mệt hơn người". Đau bụng thì sao? Báo qua bộ đàm, đổi người ở ga giữa đường. Vì vậy có người không uống cà phê trước khi lái. Đêm ngủ lại Osaka, ảnh đám cưới gửi tới: "Ghế của cậu vẫn để trống". Bạn cũng lỡ, giống người đàn ông năm ấy. 3 giờ 50 sáng, tấm nệm tự phồng dựng bạn dậy.
 
-## Cú phanh cuối
-Trong tàu nhiều người đã đứng dậy. Trưởng tàu nhìn ra ngoài: cảnh vật đã đứng yên từ lúc nào.
-Khách xuống hết, không ai nhìn buồng lái. Trong đó có bạn thuở nhỏ. "Ơ, cậu lái à? Xin lỗi, tớ…" "**Tớ ngủ suốt.**" Đó là lời khen vui nhất bạn từng nghe.
+## Bậc 7 · 38 tuổi · Chuyến tàu ngày Tết
+3/1, tuyết. Trễ 5 phút. "Ngày đó 1 phút đã làm mất một ngày của cả đời. Hôm nay là 5 phút." Trong tuyết thì chờ, qua rồi thì nhặt lại từng giây: còn 3 phút, 2 phút. Phanh cuối: trưởng tàu nhìn ra mới biết tàu đã dừng. Trên sân ga là người bạn thân: "Cậu lái chuyến này á? Xin lỗi, tớ… ngủ suốt". Đó là lời khen hay nhất bạn từng nghe.
 
 ## Kết
-Sống theo 15 giây, bị chăn đánh thức, ngày lễ càng không có nhà. Nhưng nếu có ai đó ngủ yên trên tàu, thì hôm đó là hoàn hảo. Bạn chịu được cuộc sống này mấy ngày?
-
-**Nguồn:** JR Central (15 giây, 285 km/h, 1.318 chỗ), nippon.com, Toyo Keizai, Serai, Bunshun, JR West, Norimono News…
+16 năm, 7 bậc. Mất: ngày lễ và chiếc ghế trống hôm ấy. Nhưng nếu ai đó ngủ yên được thì "chỉ ngồi không" cũng tốt. Bạn làm hay không làm nghề này?

@@ -1,104 +1,86 @@
 {
   "episode": 0,
-  "series": "〇〇になるまで図鑑",
+  "series": "階級図鑑",
   "format": "narration",
-  "title_jp": "新幹線の運転士の24時間",
-  "title": "「布団が、勝手にふくらむ」新幹線の運転士の24時間…15秒単位で生きる男のリアル【アニメ】",
-  "playlist": "佐藤くんが語る 〇〇になるまで図鑑",
-  "description": "新幹線の運転士になると、生活はどう変わるのか？ 布団がふくらんで起こされる朝、15秒単位の時刻表、時速285キロの中で続く計算、運転中におなかが痛くなったら？ 幼なじみの結婚式にも行けない「あなた」の24時間を、運転席に座るまでの道のりとともにアニメでたどります。\n\n📺 佐藤くんが語る 〇〇になるまで図鑑｜語り：佐藤くん\n\n{CHAPTERS}\n\n【参考】\n・JR東海 技術資料（各駅の発車・通過・到着時刻を15秒単位で設定） https://company.jr-central.co.jp/company/technology/_pdf/report_02.pdf\n・JR東海 アニュアルレポート2025（最高速度285km/h、座席数1,318席） https://company.jr-central.co.jp/ir/annualreport/_pdf/annualreport2025-13.pdf\n・nippon.com 東海道新幹線（1日平均365本、ピーク時432本） https://www.nippon.com/ja/features/h00201/\n・東洋経済オンライン（泊まり勤務の例、分単位の出退勤） https://toyokeizai.net/articles/-/74995\n・サライ（懐中時計の時刻合わせ） https://serai.jp/hobby/1187615\n・文春オンライン（通過時刻の計算、「脳みそは疲れる」） https://bunshun.jp/articles/-/4702\n・JR西日本 広報誌（平成5年入社→駅・車掌・在来線→平成12年 新幹線運転士） https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_134/rail/index.html\n・スタディサプリ進路（運転免許の試験4科目、新幹線運転士への道） https://shingakunet.com/bunnya/w0009/x0123/\n・ライフハッカー（定刻起床装置の開発の経緯） https://www.lifehacker.jp/article/150828_fuminners_fuminners_photo/\n・乗りものニュース（乗務中の腹痛への対応） https://trafficnews.jp/post/107325 https://trafficnews.jp/post/37931/2\n・東洋経済オンライン（停止を助ける装置の導入計画） https://toyokeizai.net/articles/-/913616\n\n※勤務の時刻や道のりは会社や担当によって違います。この動画は一例です。\n※登場する人物・場面はすべて架空で、実在の運転士・鉄道会社とは関係ありません。\n\n{CREDITS}\n\n#佐藤くんが語る #新幹線 #運転士 #仕事のリアル #アニメ",
+  "title_jp": "駅員から新幹線の運転士まで 全7段",
+  "title": "駅員から新幹線の運転士まで、7段のぼってみた…時速285キロで腹痛がきたら？【アニメ】",
+  "playlist": "佐藤くんが語る 階級図鑑",
+  "description": "時速285キロの運転室で、おなかが痛くなったら？ 駅の仕事から、車掌、養成所、見習い、在来線、そして新幹線の運転士へ。席を立てない先頭の椅子まで、7段のぼります。給料は？ 布団が勝手にふくらむ朝とは？ 「座ってるだけだろ」と笑った幼なじみに、最後に言われたひと言とは。\n\n📺 佐藤くんが語る 階級図鑑｜語り：佐藤くん\n\n{CHAPTERS}\n\n【参考】\n・JR東海 技術資料（各駅の発車・通過・到着時刻を15秒単位で設定） https://company.jr-central.co.jp/company/technology/_pdf/report_02.pdf\n・JR東海 アニュアルレポート2025（最高速度285km/h、座席数1,318席） https://company.jr-central.co.jp/ir/annualreport/_pdf/annualreport2025-13.pdf\n・nippon.com 東海道新幹線（1日平均365本、ピーク時432本） https://www.nippon.com/ja/features/h00201/\n・東洋経済オンライン（泊まり勤務の例、分単位の出退勤） https://toyokeizai.net/articles/-/74995\n・サライ（懐中時計の時刻合わせ） https://serai.jp/hobby/1187615\n・文春オンライン（通過時刻の計算、「脳みそは疲れる」） https://bunshun.jp/articles/-/4702\n・JR西日本 広報誌（平成5年入社→駅・車掌・在来線→平成12年 新幹線運転士） https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_134/rail/index.html\n・スタディサプリ進路（運転免許の試験4科目、新幹線運転士への道） https://shingakunet.com/bunnya/w0009/x0123/\n・ライフハッカー（定刻起床装置の開発の経緯） https://www.lifehacker.jp/article/150828_fuminners_fuminners_photo/\n・乗りものニュース（乗務中の腹痛への対応） https://trafficnews.jp/post/107325 https://trafficnews.jp/post/37931/2\n・東洋経済オンライン（停止を助ける装置の導入計画） https://toyokeizai.net/articles/-/913616\n・LIMO（令和7年賃金構造基本統計調査 鉄道運転従事者：月46万3600円、ボーナス162万8300円、平均41歳） https://limo.media/articles/-/153448?page=1\n\n※年約719万円は、月の給与×12＋ボーナスの単純計算で、鉄道運転従事者全体の平均です（新幹線だけの数字ではありません）。\n※順番・年齢・勤務は会社によって違います。この動画は一例です。\n※登場する人物・場面はすべて架空で、実在の運転士・鉄道会社とは関係ありません。\n\n{CREDITS}\n\n#佐藤くんが語る #新幹線 #運転士 #階級 #アニメ",
   "tags": [
     "佐藤くんが語る",
-    "〇〇になるまで図鑑",
-    "新幹線 運転士",
+    "階級図鑑",
     "新幹線",
+    "新幹線 運転士",
     "運転士",
-    "新幹線の運転士になるには",
-    "仕事の裏側",
-    "24時間",
-    "定刻起床装置",
-    "懐中時計",
+    "運転士 年収",
+    "鉄道員",
     "車掌",
+    "駅員",
+    "養成所",
+    "定刻起床装置",
     "Uターンラッシュ",
-    "鉄道",
-    "仕事のリアル",
+    "仕事の裏側",
+    "ランク",
     "アニメ"
   ],
   "queries": [
     "新幹線 運転士",
-    "運転士 24時間",
-    "新幹線 運転士 生活"
+    "運転士 給料",
+    "車掌 運転士"
   ],
   "category": "映画とアニメ",
   "altered_content": "いいえ（明らかに架空のアニメーション）",
   "made_for_kids": false,
   "thumbnail": {
-    "style": "quote",
-    "bg": "zk_crew_bed",
-    "time": "night",
-    "scale": 1.6,
-    "head_y": 310,
+    "style": "level",
     "cast": [
       [
         "sato",
-        900,
+        880,
         "shock",
-        "zk_stand|railman_nocap",
-        -0.3,
-        [
-          "sweat"
-        ]
-      ]
-    ],
-    "top": "3:50 強制起床",
-    "bottom": "寝坊、不可能",
-    "hi": [
-      "不可能"
-    ],
-    "size_top": 120,
-    "size_bottom": 150,
-    "y_top": 124
-  },
-  "thumbnail_b": {
-    "style": "quote",
-    "bg": "zk_cab",
-    "time": "day",
-    "scale": 1.6,
-    "head_y": 320,
-    "cast": [
-      [
-        "sato",
-        640,
-        "worry",
         "zk_stand|railman",
-        0.0,
+        -0.25,
         [
           "sweat"
-        ]
+        ],
+        {}
       ]
     ],
-    "top": "時速285キロで腹痛",
-    "bottom": "→ どうする？",
+    "top": "新幹線",
+    "bottom": "腹痛、どうする？",
     "hi": [
       "腹痛"
     ],
-    "size_top": 116,
-    "size_bottom": 150,
-    "y_top": 120
-  },
-  "thumbnail_c": {
-    "style": "quote",
-    "bg": "zk_rail_platform",
-    "time": "day",
-    "scale": 1.7,
+    "badge": "全7段",
+    "prop": [
+      "meter",
+      470,
+      400,
+      "285"
+    ],
+    "scale": 2.05,
     "head_y": 310,
+    "w_top": 640,
+    "size_bottom": 150,
+    "bgcol": [
+      "#2b7a8c",
+      "#07202b"
+    ]
+  },
+  "thumbnail_b": {
+    "style": "level",
     "cast": [
       [
         "kurokawa",
-        300,
+        310,
         "smirk",
         "zk_stand|mid",
-        0.4,
-        []
+        0.35,
+        [],
+        {
+          "s": 1.75,
+          "dy": 60
+        }
       ],
       [
         "sato",
@@ -108,21 +90,63 @@
         -0.3,
         [
           "sweat"
-        ]
+        ],
+        {
+          "s": 1.85
+        }
       ]
     ],
-    "top": "「座ってるだけだろ」",
-    "bottom": "→ 脳が、疲れる",
+    "top": "「座るだけ」",
+    "bottom": "→ 平均719万",
     "hi": [
-      "脳"
+      "719万"
     ],
-    "size_top": 108,
-    "size_bottom": 142,
-    "y_top": 122
+    "scale": 1.8,
+    "head_y": 330,
+    "w_top": 1000,
+    "size_top": 170,
+    "size_bottom": 160,
+    "bgcol": [
+      "#3a4f8f",
+      "#0b1026"
+    ],
+    "prop": null,
+    "badge": ""
+  },
+  "thumbnail_c": {
+    "style": "level",
+    "cast": [
+      [
+        "sato",
+        900,
+        "shock",
+        "zk_stand|railman_nocap",
+        -0.3,
+        [
+          "sweat"
+        ],
+        {}
+      ]
+    ],
+    "top": "3時50分",
+    "bottom": "寝坊、不可能",
+    "hi": [
+      "不可能"
+    ],
+    "badge": "",
+    "scale": 2.05,
+    "head_y": 320,
+    "w_top": 720,
+    "size_top": 190,
+    "size_bottom": 160,
+    "bg": "zk_crew_bed",
+    "time": "night",
+    "dim": 0.25,
+    "prop": null
   },
   "shorts": [
     {
-      "from": "実は、ずっと計算",
+      "from": "残り19キロで、あと4分",
       "to": "おなかが痛くなったら",
       "hook": "時速285キロ|運転士の頭の中",
       "cliff": "運転中に腹痛…|どうする？",
@@ -142,8 +166,8 @@
   ],
   "shorts_tags": "#佐藤くんが語る #新幹線 #運転士 #アニメ",
   "experiment": {
-    "gia_thuyet": "Góc 'cuộc sống thật 24 giờ' + chi tiết lạ ở tiêu đề kéo nhiều lượt xem hơn góc 'các bước'",
-    "do": "lượt xem sau 7 ngày, lượt từ mục duyệt xem/đề xuất, % còn xem ở giây 30",
-    "so_voi": "s04_kenji (góc các bước)"
+    "gia_thuyet": "Leo 7 bậc + câu hỏi 'đau bụng khi đang lái' ở tiêu đề và bìa",
+    "do": "lượt xem sau 7 ngày, % còn xem ở giây 30",
+    "so_voi": "s05_shirobai"
   }
 }

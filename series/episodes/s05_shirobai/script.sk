@@ -1,235 +1,265 @@
-# 〇〇になるまで図鑑 「白バイ隊員になるまでの全8ステップ」 ※全編ナレーション（佐藤の語り）。会話なし。
-# 主人公「あなた」を佐藤が演じる。人物はすべて架空。実在の隊員・大会選手・車種・大学・大会名は出さない（駅伝は「お正月の大学駅伝」）。
-# 流れ・数字は公開情報（出典は meta.json【参考】）。年数と選抜の順番は都道府県で違うので「多くの県では」「〜という」で語る。
-# 人物の線：黒川＝警察学校の同期（「バイク、乗ったこともないのに？」→ 先に選ばれる → STEP7で「お前の線は、ぶれないな」）
-#           権田＝交番の所長（「まず、目の前の仕事だ」→ 推薦状を書く → 駅伝の沿道で敬礼）
-#           鬼頭＝白バイ訓練の教官（「起こせない人は、乗せません」）
-#           白石＝先輩隊員（公道デビューで前を走る）
-# 宙づりの問い：なぜ、いちばん難しいのは「速く走ること」ではないのか → STEP8で答え「ゆっくり、まっすぐ」。
+# 階級図鑑 「白バイ警察官の階級を8段のぼる」 ※全編ナレーション（佐藤の語り）。会話なし。
+# 28/12/2026 全面書き直し：LEVEL制。各LEVEL＝年齢＋階級＋給料＋1つの事件＋次へ持ちこす代償。
+# 主人公「あなた」を佐藤が演じる。人物はすべて架空。実在の隊員・大会選手・車種・大学・大会名は出さない。
+# 芯：23歳の夜、原付の高校生を「今日だけ」見逃した → その夜の事故 → 切符を切る理由 → 13年後、本人が部下になる。
+# 黒川＝同期。出世の道を選ぶ。会うたびに「で、まだ乗ってるのか？」→ 最後に答え。
+# 白石＝原付の高校生 → 会社員 → 警察官 → あなたの部下 → 先導。
+# 宙づりの問い：なぜ、あの切符を切らなかったのか／出世か、バイクか。
 
-@scene zk_ekiden day 佐藤:640 | オープニング
+@scene zk_koban night 佐藤:330 白石:960 | オープニング
 !narration light
+!style 佐藤 police
+!style 白石 student
+!act 佐藤 stand
+!act 白石 stand
+!bgm mystery
+!caption 夜11時の交番前
+N >白石 worry >佐藤 worry two >N worry: 「お願いします。/今日だけ、見逃して」
+N 佐藤 normal close push >N deadpan: あなたは、切符を/切らなかった。
+N 佐藤 shock wide >N deadpan: その2時間後。同じ原付が、/事故の現場に倒れていた。
+
+@scene zk_moto_road day 佐藤:640 |
 !style 佐藤 rider_helmet
 !act 佐藤 stand
 !bgm tension
-N 佐藤 deadpan close push >N deadpan: あなたの20メートル後ろを、/ランナーが走っている。
-!caption 1月2日　お正月の大学駅伝
-N 佐藤 worry wide >N worry: 車体は、約300キロ。/倒せば、レースが止まる。
+N 佐藤 deadpan close >N deadpan: この夜のせいで、あなたは/白バイに乗ることになる。
+N 佐藤 worry push >N worry: 階級は、上がっていく。/でも、上がりすぎると、/バイクを降ろされる。
+!title 佐藤くんが語る 階級図鑑|全8段|白バイ警察官
+N 佐藤 normal wide: いちばん下から、8段。/給料と、代償を見ていこう。
 
-@scene zk_koban day 佐藤:330 黒川:960 |
-!style 佐藤 police
-!style 黒川 police
-!act 佐藤 stand
-!act 黒川 stand
-N >黒川 smirk >佐藤 worry two >N deadpan: 数年前、同期は笑った。/「乗ったこともないのに、/白バイ？」
-N 佐藤 normal close push >N deadpan: そのとおり。あなたは、/免許すら持っていなかった。
-!title 佐藤くんが語る 〇〇になるまで図鑑|全8ステップ|白バイ隊員になるまで
-
-@scene zk_ekiden_walk day 佐藤:640 | あこがれの始まり
-!style 佐藤 base
-!act 佐藤 stand
-!bgm calm
-!caption あなたが小学生のころ
-N 佐藤 normal wide: 始まりは、小学生のお正月。/沿道で旗を振っていた。
-N 佐藤 happy close >N happy: でも、あなたの目は/選手ではなく、その前を走る/白いバイクを追っていた。
-N 佐藤 worry push >N worry: 実は、速く走ることより/ずっと難しい仕事だと、/知るのは、まだ先のことだ。
-
-# ───────── STEP 1
-@scene zk_exam_hall day 佐藤:330 鬼頭:970 | STEP1 警察官になる
-!style 佐藤 student
-!act 佐藤 study
-!act 鬼頭 clipboard
-!bgm tension
-!title STEP 1|大学4年・22歳|警察官採用試験
-!show doc ある年の東京の採用試験|男性・第1回・教養試験|受験者　2,659人|★最終合格　935人
-N 佐藤 normal wide >N deadpan: 白バイ隊員という職業に、/いきなり応募はできない。
-N 佐藤 normal study close: まずは、警察官になること。/筆記に、面接に、体力検査。
-N 佐藤 worry push >N worry: 東京のある回では、/2,659人が受けて、/最後まで残ったのは935人。
-N >鬼頭 deadpan >佐藤 worry two: 面接で、志望理由を聞かれた。/「白バイに、乗りたいです」
-N 佐藤 shock close >N worry: 面接官は、静かに言った。/「なれなくても、/続けられますか？」
-
-# ───────── STEP 2
-@scene zk_drill_yard day 佐藤:330 黒川:960 | STEP2 警察学校
+# ───────── LEVEL 1
+@scene zk_drill_yard day 佐藤:330 黒川:960 | LEVEL1 警察学校の巡査
 !style 佐藤 police
 !style 黒川 police
 !act 佐藤 stand
 !act 黒川 stand
 !bgm calm
-!title STEP 2|1年目の春|警察学校
-!show doc 警察学校|大卒は約6か月・全寮制|法律・逮捕術・救急法など|★ある県の起床は、6時30分
-N 佐藤 normal wide >N deadpan: 合格すると、全員が警察学校へ。/大学を出た人は、約6か月。/全寮制の生活が始まる。
-N 佐藤 worry close >N worry: 朝は点呼と、ランニング。/昼は法律、柔道か剣道、/逮捕術に、救急法。
-N >黒川 smirk >佐藤 worry two >N deadpan: 同期は、元バイク少年。/「白バイは、俺が先に乗る」
-N 佐藤 normal wide: 成績では、いつも真ん中。/でも、靴みがきと敬礼だけは、/毎朝、誰よりもていねいだった。
-N 佐藤 normal push >N deadpan: あなたにあったのは、/あの日の記憶だけだった。
+!title LEVEL 1|22歳|警察学校の巡査
+!show doc LEVEL 1　巡査（学校）|大卒は約6か月・全寮制|★東京の初任給　32万1,900円|（地域手当をふくむ・大卒程度）
+N 佐藤 normal wide >N deadpan: 警察学校。まだ、誰も/助けていないのに、/給料は、もう出る。
+N 佐藤 worry close >N worry: 東京なら、大卒で32万円ほど。/ただし、朝から晩まで、/自由は、ほとんどない。
+N >黒川 smirk >佐藤 normal two >N deadpan: 同期の黒川は、言った。/「俺は、出世する。/お前は？」
+N 佐藤 happy push >N happy: 「白バイに、乗りたい」/「免許は？」「まだ、ない」
+N >黒川 happy close >N deadpan: 黒川は、笑いすぎて/教官に、怒られた。
 
-# ───────── STEP 3
-@scene zk_koban day 佐藤:330 権田:970 | STEP3 交番勤務
+# ───────── LEVEL 2
+@scene zk_koban day 佐藤:330 権田:970 | LEVEL2 交番の巡査
 !style 佐藤 police
 !style 権田 police
 !act 佐藤 stand
 !act 権田 stand
 !bgm calm
-!title STEP 3|1年目の秋|交番のおまわりさん
-N 佐藤 normal wide: 卒業すると、まずは交番。/落とし物、迷子、道案内。
-N >権田 deadpan >佐藤 worry two >N deadpan: 「白バイ？ その前に、/目の前の仕事だ」/所長は、それしか言わない。
-N 佐藤 happy close >N happy: 泣いていた迷子が、/あなたの手を/ぎゅっと握って離さない。
-N 佐藤 worry push >N worry: 希望を出しても、/すぐには選ばれない。/実績と、上司の推薦がいる。
+!title LEVEL 2|23歳|交番の巡査
+!show doc LEVEL 2　巡査|東京の警察官の34.4%|★基本給　22万1,100円から|落とし物・迷子・事故の対応
+N 佐藤 normal wide: 卒業すると、まず交番。/落とし物、迷子、道案内。
+N >権田 deadpan >佐藤 worry two >N deadpan: 「優しいのは、いいことだ」/所長は、そこで一度、/言葉を切った。
+N >権田 normal close >N deadpan: 「だがな。優しいのと、/甘いのは、ちがうぞ」
+N 佐藤 normal push >N deadpan: そのときは、意味が/わからなかった。
 
-@scene zk_koban night 佐藤:330 権田:970 |
+@scene zk_koban night 佐藤:330 白石:960 |
+!style 白石 student
 !act 佐藤 document
-!act 権田 stand
-!caption 深夜2時
-N 佐藤 worry wide >N worry: 夜中の2時。/事故の知らせで、現場へ走る。
-N 佐藤 sad close >N worry: 倒れたバイクの横で、/若い人が、うずくまっていた。
-!pause 0.6
-N 佐藤 deadpan push >N deadpan: その夜、あなたの理由が変わった。/「乗りたい」から、/「事故を、なくしたい」へ。
+!act 白石 stand
+!bgm mystery
+!caption その年の冬
+N 佐藤 normal wide >N deadpan: 夜11時。原付を止めた。/後ろのライトが、切れている。
+N >白石 sad close >N worry: 高校生だった。/「親に、言わないで。/明日、直しますから」
+N 佐藤 worry close >N worry: 本当は、切符を切る場面だ。/でも、泣きそうな顔だった。
+N 佐藤 happy bow two >N deadpan: 手帳に1行だけ書いて、言った。/「気をつけて、帰ってね」
+!pause 0.7
+N 佐藤 shock push >N deadpan: 深夜1時。無線が鳴った。/原付が、後ろから/追突された。
 
-# ───────── STEP 4
-@scene zk_home_night night 佐藤:640 | STEP4 免許と推薦
-!style 佐藤 base
-!act 佐藤 study
-!bgm calm
-!title STEP 4|3年目|免許と、推薦状
-!show doc 白バイに乗るために|大型自動二輪の免許|日ごろの勤務の実績|★上司や先輩の推薦
-N 佐藤 normal wide: 白バイに乗るには、/大型二輪の免許が必要だ。
-N 佐藤 worry study close: 休みの日は、教習所。/バイクの重さに、/何度もよろめいた。
-N 佐藤 happy front >N happy: 同じ試験に、二度落ちて、/三度目で、やっと合格した。
-N 佐藤 normal push >N deadpan: それでも、非番の日には、/交通の先輩のもとへ通い、/顔と名前を覚えてもらう。
-
-@scene zk_koban day 佐藤:330 権田:970 |
+@scene zk_moto_road night 佐藤:640 |
 !style 佐藤 police
-!style 権田 police
 !act 佐藤 stand
-!act 権田 document
-N >権田 normal >佐藤 shock two >N deadpan: ある朝、所長が/1枚の紙を差し出した。
-N >権田 smirk close >N deadpan: 「お前の推薦状だ。/字は、間違ってないだろうな」
-N 佐藤 worry close >N worry: 同じ日、同期の名前は、/もう1つ先へ進んでいた。
-N 佐藤 happy bow wide >N happy: それでも、白バイ隊員の候補に、/あなたの名前が載った。
+!bgm tension
+N 佐藤 worry wide >N worry: 車の運転手は、こう言った。/「暗くて、見えなかった」
+N 佐藤 sad close >N worry: 命は、助かった。/でも、足の骨が折れていた。
+N 佐藤 sad push >N deadpan: 手帳には、あの1行。/「23時05分　ライト切れ　注意」
+!pause 0.6
+N 佐藤 deadpan front >N deadpan: 優しいのと、甘いのは、ちがう。/あなたは、そのページを/捨てられなかった。
 
-# ───────── STEP 5
-@scene zk_moto_yard day 佐藤:330 鬼頭:970 | STEP5 白バイの訓練
+# ───────── LEVEL 3
+@scene zk_moto_yard day 佐藤:330 鬼頭:970 | LEVEL3 白バイの訓練生
 !style 佐藤 rider
 !style 鬼頭 rider
 !act 佐藤 stand
 !act 鬼頭 clipboard
 !bgm tension
-!title STEP 5|4年目・26歳|選ばれるための訓練
-N 佐藤 worry wide >N worry: でも、候補はまだ候補。/訓練に呼ばれる人数も、/ごくわずかだ。
-N >鬼頭 deadpan >佐藤 worry two >N deadpan: 教官が指さしたのは、/地面に倒された、1台のバイク。
+!title LEVEL 3|26歳|白バイの訓練生
+!show doc LEVEL 3　ここまでの条件|大型二輪の免許|日ごろの勤務の実績|★上司や先輩の推薦
+N 佐藤 normal wide: 大型二輪の試験に、二度落ちた。/推薦状は、交番の所長が/書いてくれた。
+N >鬼頭 deadpan >佐藤 worry two >N deadpan: 教官が指さしたのは、/地面に倒された、1台のバイク。/「起こせ」
 
 @scene zk_moto_fall day 佐藤:640 |
 !style 佐藤 rider
 !act 佐藤 stand
-!show doc 最初の関門「引き起こし」|車体は、装備を入れて約300キロ|倒しては、起こす|★起こせない人は、乗れない
-N 佐藤 shock close push >N deadpan: 「起こせない人は、/乗せません」
-N 佐藤 worry wide >N worry: 約300キロ。力だけでは、/びくともしない。
-N 佐藤 sad close >N worry: ある元隊員は、最初、/起こすのに2、3分/かかったという。
-!pause 0.5
-N 佐藤 deadpan push >N deadpan: 腰を落とし、足で押す。/日が暮れるころ、/車体が、ふわりと起きた。
+N 佐藤 shock close push >N worry: 約300キロ。/びくとも、しない。
+N 佐藤 worry wide >N worry: ある元隊員も、最初は/起こすのに2、3分/かかったという。
+N 佐藤 fake_sad front >N deadpan: 正直に言うと、僕なら/この時点で、帰っている。
+N 佐藤 deadpan push >N deadpan: あなたは、腰を落とし、/足で押した。日が暮れるころ、/車体が、ふわりと起きた。
 
 @scene zk_moto_ride day 佐藤:640 |
 !style 佐藤 rider_helmet
 !act 佐藤 stand
-!show doc 基本の訓練|細い台を、ゆっくり渡る|8の字に、小さく回る|★パイロンの間をぬう
 N 佐藤 normal wide: 次は、細い台を/できるだけ、ゆっくり渡る。
-N 佐藤 worry front >N worry: 足をついたら、やり直し。/アクセル、ブレーキ、体の重心。/全部を同時に合わせる。
-N 佐藤 worry close shake >N worry: 遅いほど、バイクは倒れる。/あなたは、何度も転んだ。
-N 佐藤 normal push >N deadpan: そして、適性の試験。/ここで落ちれば、/元の職場へ戻る。
-!pause 0.6
-N 佐藤 happy close >N happy: 名前が、呼ばれた。/交通機動隊への、配属だった。
+N 佐藤 worry close shake >N worry: 遅いほど、バイクは倒れる。/足をついたら、やり直し。
+N 佐藤 worry front >N worry: 転ぶたびに、300キロを/また、自分で起こす。
+N 佐藤 happy push >N happy: そして、名前が呼ばれた。/交通機動隊への、配属だ。
 
-# ───────── STEP 6
-@scene zk_moto_yard day 佐藤:330 白石:960 | STEP6 交通機動隊
+# ───────── LEVEL 4
+@scene zk_moto_yard day 佐藤:640 | LEVEL4 交通機動隊の新隊員
 !style 佐藤 rider
-!style 白石 rider
 !act 佐藤 stand
-!act 白石 stand
 !bgm triumph
-!title STEP 6|4年目の春|交通機動隊・新隊員
-!show doc 白バイの豆知識|大正7年　赤い「赤バイ」が誕生|昭和11年　白に塗り替え|★今は法律で、色は白と決まっている
+!title LEVEL 4|27歳|交通機動隊の新隊員
+!show doc LEVEL 4　気になる手当|給料の仕組みは、ほかの警察官と同じ|ある県の、白バイでの取締り|★1日　560円
 N 佐藤 happy wide >N happy: ついに、白いバイクが/あなたの相棒になった。
-N 佐藤 normal explain: 実は白バイ、もとは赤かった。/昭和11年に、目立つ白へ/塗り替えられたという。
-N >白石 smirk >佐藤 shock two >N worry: 喜ぶのは、まだ早い。/新隊員の訓練が、/約1か月、待っていた。
-N 佐藤 worry close >N worry: ある元隊員の場合、/朝から晩まで、バイクの上。/好きでも、嫌になるほど。
+N 佐藤 worry close >N worry: では、危険な仕事のぶん、/給料は、いくら増えるのか。
+!pause 0.5
+N 佐藤 shock push >N deadpan: ある県の決まりでは、/1日、560円。
+N 佐藤 fake_sad front >N deadpan: お昼ごはんが、/ぎりぎり、食べられない。
 
 @scene zk_moto_road day 佐藤:640 |
 !style 佐藤 rider_helmet
 !act 佐藤 stand
-!caption 初めての公道
-N 佐藤 worry wide >N worry: そして、公道デビュー。/最初は、先輩が前を走る。
-N 佐藤 normal close: 信号、歩行者、横から来る車。/見るものは、/訓練コースの何倍もある。
-N 佐藤 deadpan push >N deadpan: 違反を見つけたら、/自分も事故を起こさずに、/安全に止める。
-N 佐藤 fake_sad front >N deadpan: ちなみに、給料は/ほかの警察官と同じ仕組み。/特別に高いわけではない。
+!bgm tension
+!caption 初めて切った切符
+N 佐藤 normal wide: 赤信号を抜けた車を、止めた。/運転手は、急いでいた。
+N 佐藤 worry front >N worry: 「なんで、俺だけなんだ」/「もっと悪いやつがいるだろ」
+N 佐藤 worry close >N worry: 一瞬、迷った。/「今日だけ」と言えば、/この場は、丸くおさまる。
+N 佐藤 deadpan push >N deadpan: 胸のポケットには、/手帳の、あの1ページ。/あなたは、切符を切った。
+N 佐藤 normal wide >N deadpan: 嫌われた。でも、その夜、/無線は、鳴らなかった。
 
-@scene zk_moto_road night 佐藤:640 |
-!style 佐藤 rider_helmet
+@scene izakaya night 佐藤:330 黒川:960 |
+!style 佐藤 base
+!style 黒川 mid
 !act 佐藤 stand
-N 佐藤 normal wide: 止めた運転手に、/文句を言われる日もある。
-N 佐藤 worry front >N worry: 「なんで、俺だけなんだ」/言い返したくなる夜もある。
-N 佐藤 normal close >N worry: それでも、思い出すのは/交番の、あの夜だった。
-N 佐藤 deadpan push >N deadpan: 止めた1台が、/起きなかった1件の/事故かもしれない。
+!act 黒川 stand
+!bgm calm
+N >黒川 smirk >佐藤 normal two >N deadpan: 同期の黒川は、もう/1つ上の階級だった。
+N >黒川 normal close >N deadpan: 「俺は試験に受かったぞ。/お前、まだ乗ってるのか？」
 
-# ───────── STEP 7
-@scene zk_moto_meet day 佐藤:640 | STEP7 全国大会
+# ───────── LEVEL 5
+@scene zk_home_night night 佐藤:640 | LEVEL5 巡査部長
+!style 佐藤 base
+!act 佐藤 study
+!bgm calm
+!title LEVEL 5|30歳|巡査部長
+!show doc LEVEL 5　巡査部長|昇任試験は、筆記だけではない|★基本給　25万300円から|部下を持つ、現場のまとめ役
+N 佐藤 normal wide: 30歳。家族もできた。/あなたも、試験を受けた。
+N 佐藤 happy study close >N happy: 合格。巡査部長だ。/給料も、上がる。
+N 佐藤 worry front >N worry: ところが、警察では/昇任すると、異動になる/ことが多いと言われる。
+
+@scene zk_koban day 佐藤:330 権田:970 |
+!style 佐藤 police
+!style 権田 police
+!act 佐藤 stand
+!act 権田 stand
+N >権田 smirk >佐藤 shock two >N deadpan: 「おかえり」/異動先は、交番だった。
+N 佐藤 shock close push >N deadpan: 出世したら、/バイクを、降ろされた。
+N 佐藤 worry wide >N worry: だから、乗り続けるために/わざと試験を受けない人も/いる、と言われるほどだ。
+N 佐藤 worry front >N worry: 窓の外を、後輩の白バイが/通りすぎていく。
+N >権田 normal >佐藤 normal two >N deadpan: 「お前が教えろ。/切符を切れない、若いのに」
+
+@scene zk_koban night 佐藤:640 |
+!act 佐藤 document
+N 佐藤 normal close >N deadpan: あなたは、後輩たちに/手帳の、あの1ページを/見せるようになった。
+N 佐藤 deadpan push >N deadpan: 給料の表には、のらない。/でも、これが/部下を持つということだった。
+
+# ───────── LEVEL 6
+@scene zk_moto_yard day 佐藤:330 鬼頭:970 | LEVEL6 先導をまかされる
+!style 佐藤 rider
+!style 鬼頭 rider
+!act 佐藤 stand
+!act 鬼頭 clipboard
+!bgm triumph
+!title LEVEL 6|34歳|駅伝の先導
+N 佐藤 happy wide >N happy: 3年後。あなたは、/白バイに、もどってきた。
+N >鬼頭 deadpan >佐藤 shock two >N deadpan: そして、教官だった人が言った。/「正月の先導、やってみろ」
+!show doc 先導の仕事|選手と、約20メートルの間隔|低い速度で、ぶれずに走る|★倒せば、レースが止まる
+N 佐藤 worry close >N worry: 近ければ、選手のじゃまになる。/離れすぎれば、守れない。
+
+@scene zk_ekiden day 佐藤:640 | 1月2日の朝
 !style 佐藤 rider_helmet
 !act 佐藤 stand
 !bgm tension
-!title STEP 7|7年目・29歳|白バイ日本一を決める大会
-!show doc 全国大会の種目|バランス走行|トライアル走行|不整地走行|★傾斜走行（スラローム）
-N 佐藤 worry wide >N worry: 年に1度、秋。/全国の代表が集まる、/白バイの大会がある。
-N 佐藤 normal close: 競うのは、速さだけではない。/バランス、悪路、スラローム。/操る技術だ。
-N 佐藤 worry front >N worry: ほんの指1本ぶんの/体のずれが、線をくずす。
-N 佐藤 normal push >N deadpan: パイロンに触れれば、減点。/始業前の自主練も、/めずらしくない。
+!caption 1月2日　お正月の大学駅伝
+N 佐藤 deadpan wide >N deadpan: 沿道は、旗でいっぱいだ。/20メートル後ろを、/ランナーが走っている。
+N 佐藤 worry close >N worry: 鏡で、選手を見る。/目で、沿道を見る。/飛び出しは、ないか。
+N 佐藤 shock push shake >N worry: 旗を追って、小さな子が/車道に、1歩、出た。
+!pause 0.6
+N 佐藤 worry front >N worry: 急ブレーキは、かけられない。/ふらつけば、300キロが/選手の前に倒れる。
+N 佐藤 deadpan close >N deadpan: 速度を変えず、線も変えず、/左手だけを、すっと上げた。
+N 佐藤 normal wide >N deadpan: 親が気づいて、/その子を、抱きよせた。
+N 佐藤 deadpan push >N deadpan: テレビには、何も映らない。/ゆっくり、まっすぐ。/それが、いちばん難しい。
 
-@scene zk_moto_yard day 黒川:310 佐藤:950 |
+# ───────── LEVEL 7
+@scene zk_moto_yard day 佐藤:330 白石:970 | LEVEL7 警部補・小隊長
 !style 佐藤 rider
-!style 黒川 rider
+!style 白石 rider
+!act 佐藤 clipboard
+!act 白石 stand
+!bgm mystery
+!title LEVEL 7|36歳|警部補・小隊長
+!show doc LEVEL 7　警部補|★基本給　26万円から44万4,500円|小隊をまとめる|自分で走る時間は、減っていく
+N 佐藤 normal wide: 36歳。あなたは警部補。/今度は、教える側だ。
+N >白石 normal >佐藤 normal two >N deadpan: その春の新人は、30歳。/会社をやめて、/警察官になった人だった。
+N 佐藤 normal close >N deadpan: なぜ白バイに？ と聞くと、/少し、だまってから答えた。
+N >白石 worry close push >N worry: 「高校のとき、原付で/事故をしました」
+!pause 0.6
+N >白石 sad >佐藤 shock two >N worry: 「その2時間前に、/優しいおまわりさんが、/見逃してくれたんです」
+
+@scene zk_moto_yard night 佐藤:330 白石:970 |
+!act 佐藤 stand
+!act 白石 stand
+!bgm calm
+N 佐藤 shock close >N worry: あなたは、動けなかった。
+N 佐藤 sad front >N worry: 「…その警察官を、/うらんでいますか？」
+N >白石 worry wide >N worry: 「うらんでは、いません。でも」
+!pause 0.6
+N >白石 sad close push >N deadpan: 「あの夜は、/止めて、ほしかった」
+!pause 0.8
+N 佐藤 sad bow two >N worry: あなたは、古い手帳を開いて、/あの1行を見せた。/そして、頭を、下げた。
+N >白石 shock close >N worry: 13年間、持っていたのだ。
+N >白石 happy >佐藤 worry two >N happy: 「じゃあ、教えてください。/人を、止める方法を」
+
+# ───────── LEVEL 8
+@scene zk_hq_lobby day 佐藤:640 | LEVEL8 警視・隊長
+!style 佐藤 police
+!act 佐藤 stand
+!bgm calm
+!title LEVEL 8|52歳|警視・隊長
+!show doc LEVEL 8　警視|警部補から警部へ、4年以上|警部から警視へ、6年以上|東京では、約36人に1人|★基本給　最高56万2,600円
+N 佐藤 normal wide: 警部をへて、52歳。/あなたは、隊長になった。/階級は、警視。
+N 佐藤 worry close >N worry: 東京では、警察官の/約36人に1人しか、いない。
+N 佐藤 deadpan push >N deadpan: そして、もう、/白バイには、乗らない。
+N 佐藤 worry front >N worry: 机の上には、事故の統計。/減った数字だけが、/あなたの成績表だ。
+
+@scene zk_ekiden_walk day 黒川:330 佐藤:960 | 沿道で
+!style 佐藤 police
+!style 黒川 police
 !act 黒川 stand
 !act 佐藤 stand
-N >黒川 worry >佐藤 normal two >N deadpan: 先に隊員になっていた同期が、/あなたの走りを見て言った。
-N >黒川 smirk close >N deadpan: 「お前の線は、/ぶれないな」
-N 佐藤 happy wide >N happy: 派手さはない。でも、/誰よりも、まっすぐ走れる。
-N 佐藤 shock close push >N deadpan: その冬。上司が告げた。/「正月の先導、/やってみるか」
+!bgm calm
+!caption その年の1月2日
+N >黒川 smirk >佐藤 normal two >N deadpan: 駅伝の沿道。となりに、/先に警視になった/黒川が立っていた。
+N >黒川 normal close >N deadpan: 「で、まだ乗ってるのか？」/30年、同じ質問だ。
+N 佐藤 normal push >N deadpan: あなたは、道の先を指さした。/「うん。あそこに」
 
-# ───────── STEP 8
-@scene zk_home_night night 佐藤:640 | STEP8 先頭を走る
-!style 佐藤 base
-!act 佐藤 desk
-!bgm tension
-!title STEP 8|9年目・31歳|駅伝の先導
-!show doc 先導の仕事|選手と約20メートルの間隔|低い速度で、ぶれずに走る|★鏡で後ろ、目で前と沿道
-N 佐藤 worry wide >N worry: 眠れない夜、/あなたはコースの地図を/何度もなぞった。
-N 佐藤 worry desk close >N worry: 道の段差、カーブ、/人が集まる場所。/全部、頭に入れておく。
-N 佐藤 normal push >N deadpan: 選手との間は、約20メートル。/近ければ、じゃまになる。/離れれば、守れない。
-
-@scene zk_ekiden day 佐藤:640 |
-!style 佐藤 rider_helmet
-!act 佐藤 stand
-!caption 1月2日　朝
-N 佐藤 deadpan wide >N deadpan: そして、あの道に出た。/子どものころ、/旗を振っていた道だ。
-N 佐藤 worry close >N worry: 鏡で、選手を見る。/目で、沿道を見る。/飛び出しは、ないか。
-N 佐藤 normal push >N deadpan: 速く走る訓練では、なかった。/細い台も、8の字も、/全部、この速さのためだった。
-!pause 0.6
-N 佐藤 deadpan close >N deadpan: 一番難しいのは、/ゆっくり、まっすぐ/走ることだったのだ。
-
-@scene zk_ekiden_walk day 権田:640 |
-!style 権田 police
-!act 権田 raise
+@scene zk_ekiden day 白石:640 |
+!style 白石 rider_helmet
+!act 白石 stand
 !bgm triumph
-N >権田 happy wide >N happy: 沿道に、見覚えのある顔。/交番の所長が、/黙って敬礼していた。
-
-@scene zk_ekiden day 佐藤:640 |
-!style 佐藤 rider_helmet
-!act 佐藤 stand
-N 佐藤 happy close push >N happy: その横で、小さな子が/旗を止めて、/あなたのバイクを見ていた。
+N >白石 normal wide >N happy: 先頭を走る、白バイ。/乗っていたのは、/あの日の、高校生だった。
 
 # ───────── まとめ
 @scene zk_moto_road day 佐藤:640 | まとめ
 !style 佐藤 rider_helmet
 !act 佐藤 stand
 !bgm calm
-N 佐藤 normal wide >N deadpan: 試験、学校、交番、推薦、訓練。/白いバイクにたどり着くまで、/何年もかかる。
-N 佐藤 deadpan push >N deadpan: 目立つためではない。/誰かが無事に帰るために、/先頭を走る仕事だ。
-N 佐藤 happy front >N happy: あなたなら、どのステップが/一番きついと思う？/コメントで教えてほしい。
+!show doc 8段のぼった、結果|かかった年月　30年|基本給の下限　22万1,100円|★警視の上限　56万2,600円|バイクに乗れた時間　半分もない
+N 佐藤 normal wide >N deadpan: 30年かけて、8段。/手に入れたのは、給料と肩書き。/手放したのは、白いバイク。
+N 佐藤 deadpan push >N deadpan: それでも、手帳の1ページは、/ようやく、役目を終えた。
+N 佐藤 happy front >N happy: あなたなら、出世して降りる？/それとも、断って乗り続ける？/コメントで教えてほしい。
 N 佐藤 happy bow wide >N happy: チャンネル登録も、/よろしくお願いします。

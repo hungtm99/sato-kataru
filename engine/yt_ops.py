@@ -34,6 +34,22 @@ def set_banner(png):
     return "đã đổi ảnh bìa kênh"
 
 
+def update_video(video_id, title=None, thumb=None):
+    """Đổi tiêu đề và/hoặc ảnh bìa video đã tải lên; giữ nguyên mô tả, thẻ, lịch đăng."""
+    out = []
+    if title:
+        _, _, r = U._req("GET", f"{U.API}/videos?part=snippet&id={video_id}")
+        sn = r["items"][0]["snippet"]
+        keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+        U._req("PUT", f"{U.API}/videos?part=snippet", {"id": video_id, "snippet": dict(keep, title=title)})
+        out.append("đã đổi tiêu đề")
+    if thumb:
+        U._req("POST", f"{U.UP}/thumbnails/set?videoId={video_id}&uploadType=media",
+               raw=open(os.path.join(U.ROOT, thumb), "rb").read(), headers={"Content-Type": "image/jpeg"})
+        out.append("đã đổi ảnh bìa")
+    return ", ".join(out)
+
+
 def main():
     if not os.path.exists(OPS):
         return
@@ -47,6 +63,8 @@ def main():
                 op["result"] = set_status(op["video_id"], "public")
             elif op["action"] == "schedule":
                 op["result"] = set_status(op["video_id"], "private", op["at"])
+            elif op["action"] == "update":
+                op["result"] = update_video(op["video_id"], op.get("title"), op.get("thumb"))
             elif op["action"] == "banner":
                 op["result"] = set_banner(op["file"])
             else:

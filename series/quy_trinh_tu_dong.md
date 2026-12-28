@@ -12,11 +12,22 @@
 3. GitHub Actions render, tự chỉnh âm lượng, QA, tải lên hẹn giờ. QA trượt → `hold` (Riêng tư, chờ duyệt). Có lỗi → lần chạy báo đỏ, GitHub gửi email.
 4. `stats` chạy 6:07 mỗi sáng → `series/stats/` (videos.md, latest.md: giữ chân; audience.md; niche/ ngày Chủ nhật).
 
-## Góc kể tập dài (người dùng chốt 28/12/2026)
-- Khảo sát ngách: tiêu đề kiểu "làm sao để thành…" (〇〇になるには) không có video nổi trội; "1 ngày thật / hậu trường / sau đó ra sao" thì có. Xem `series/stats/niche/`.
-- Các bước vào nghề kể bằng hồi tưởng xen giữa, tối đa 1/3 tập. Phần chính là cuộc sống sau khi vào nghề: chi tiết lạ có thật, cái giá phải trả, một ngày cụ thể có biến cố.
-- Tiêu đề: câu thoại hoặc chi tiết lạ nhất + tên nghề trong 40 ký tự đầu + 24時間/リアル/裏側/その後 (đổi luân phiên, không dùng một khung cho mọi tập). 30 giây đầu phải cho thấy đúng chi tiết đó.
-- Mẫu: `s06_shinkansen`. Không lặp cấu trúc "24 giờ" hai tập liền nhau.
+## Công thức leo cấp bậc (người dùng yêu cầu 28/12/2026, dạng chính của tập dài)
+Bằng chứng: kênh Việt Cỏ Khong Ngu (cơ động 506K, CSGT 263K, phi công 146K). Ở Nhật đã có kênh rất nhỏ thắng lớn cùng dạng: 自衛官16段 449K, 相撲番付 325K, 二等兵から元帥 271K, 警察官の階級 226K (kênh 994–3.640 người đăng ký). Chỉ học CẤU TRÚC; không chép câu, tình tiết, hình, tên series của họ.
+- **Chọn nghề**: đồng phục/quyền lực, ai cũng từng gặp hoặc từng nghi ngờ, có tiền (lương, nợ, phụ cấp) để nói. Nghề chung chung (điều dưỡng, luật sư…) yếu.
+- **Tiêu đề**: 「[bậc thấp]から[bậc cao]まで、N段のぼってみた…[con số/nghi ngờ/câu hỏi]【アニメ】」. Đổi vế sau mỗi tập; không hai tập liền dùng cùng kiểu vế sau.
+- **Bìa**: `"style":"level"` trong `engine/pack.py`: `top` = tên nghề vàng thật to, `bottom` = 1 câu ≤ 9 chữ có từ đỏ, nhân vật áp sát ống kính, `prop` (ticket/meter; vẽ thêm khi cần), `badge` 全N段. Bìa B, C nói một tình huống khác.
+- **Kịch bản 85–100 câu, 7–10 bậc**:
+  1. 10 giây đầu: MỘT lỗi/sự cố cụ thể của "bạn" (không giới thiệu nghề). Rồi mới tới thẻ tiêu đề.
+  2. Mỗi bậc: tuổi + chức danh + tiền (bảng `!show doc`, có nguồn) + một sự cố nhỏ phải chọn + cái giá mang sang bậc sau.
+  3. Một người đối chiếu (bạn cùng khóa/bạn cũ) hỏi ĐÚNG MỘT câu lặp lại ở 3 chỗ; câu trả lời cuối cùng làm người xem hả dạ.
+  4. Một vật nhỏ đi suốt tập (trang sổ, chiếc đồng hồ…).
+  5. Người kể chen 1–2 câu thật lòng, hài khô (「正直に言うと、僕なら帰っている」).
+  6. Khoảng 55–65% tập: cảnh căng nhất, có chương riêng.
+  7. Kết: trả món nợ của lỗi mở đầu, tính tổng được/mất bằng bảng, hỏi một câu khó chọn để bình luận.
+- Mỗi tập phải khác nhau ở: loại lỗi mở đầu, vật xuyên suốt, vai người đối chiếu, kiểu kết. Đây cũng là điều giữ kênh khỏi quy định "nội dung lặp khuôn".
+- Lương: ghi rõ của tỉnh/năm nào, trung bình hay khởi điểm. Điều chỉ là lời đồn: 「と言われる」.
+- Mẫu: `s05_shirobai` (nợ một lần bỏ qua), `s06_shinkansen` (nợ một phút).
 
 ## Short cắt từ tập dài: dừng trước lời giải
 - `to` là câu ngay TRƯỚC câu trả lời; đoạn cắt 25–45 giây. `cliff` = câu hỏi bỏ lửng, 2 dòng, mỗi dòng ≤ 10 chữ, hiện 3 giây cuối trên thẻ 「答えは本編で」. Câu trả lời phải có thật trong tập dài.
@@ -27,7 +38,7 @@
 2. Đếm hàng chờ tính từ hôm nay (mọi status trừ skipped/failed): đủ **3 tập dài** và **7 Short 由来** phía trước thì không viết thêm, chỉ làm bước 6.
 3. Thiếu thì viết: tối đa 1 tập dài + 4 Short mỗi lần chạy (chất lượng trước số lượng).
    - Tìm nguồn trên web TRƯỚC (cơ quan nhà nước, hiệp hội nghề, báo lớn). Mỗi con số có URL trong 【参考】. Không chắc thì viết 「と言われています」 hoặc bỏ. Không bịa số.
-   - Mẫu tập dài: `series/episodes/s05_shirobai` và `s03_uchu`. Mẫu Short: `z39`–`z45`.
+   - Mẫu tập dài: `series/episodes/s05_shirobai` và `s06_shinkansen`. Mẫu Short: `z39`–`z45`.
    - Nền mới vẽ trong `engine/backgrounds_zukan.py` (hàm `zk_…`, `@_reg`), trang phục trong `engine/chars_zukan.py`; chữ biển hiệu thêm vào `ZK_SIGN_TEXT` trong `director.py`.
    - Viết bản tiếng Việt đầy đủ `series/vi/<mã>.md` + mục trong `series/episodes_vi.json` (title_jp, title_vi, script_vi, shorts_vi).
 4. Tự kiểm: `python engine/lint.py <mã>` ĐẠT; `python engine/contact_sheet.py <mã>` rồi NHÌN ảnh; `python engine/pack.py <mã>` để xem 3 ảnh bìa (tạo output/youtube.txt tạm); ghi `series/check.json` và đẩy lên → GitHub trả cách đọc thật ở `series/check/<mã>.md` → đọc hết, sai thì thêm vào `reading` của `engine/voices.json`.

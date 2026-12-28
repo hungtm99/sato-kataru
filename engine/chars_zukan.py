@@ -106,6 +106,9 @@ def _variant(name, style):
             c[k] = list(v) if isinstance(v, list) else v
     if name == "sato" and style == "base":
         c["traits"] = ["glasses_round", "eye_bags", "loose_tie"]
+    if name == "kurokawa" and c.get("cap"):   # tóc vuốt cao đâm xuyên mũ → dùng nếp tóc thấp khi đội mũ
+        c["hair_style"] = "sato"
+        c["traits"] = [t for t in c["traits"] if t != "shine"]
     return c
 
 

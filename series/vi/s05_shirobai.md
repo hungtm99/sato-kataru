@@ -1,43 +1,34 @@
-# Hành trình 8 bước trở thành cảnh sát mô tô trắng (Shirobai)
-**Tiêu đề Nhật:** 「バイクに乗ったこともないのに？」と笑われた警察官→駅伝の先頭を走る白バイ隊員になるまで【アニメ】
-**Tiêu đề Việt:** Viên cảnh sát bị cười "chưa từng lái mô tô mà đòi…?" → người dẫn đầu đoàn chạy Ekiden đầu năm
-> Lên sóng 1/1, một ngày trước giải chạy tiếp sức đại học đầu năm (2–3/1), lúc cả Nhật nhìn thấy xe Shirobai trên TV. Toàn lời kể của Sato, xưng "bạn".
+# Leo 8 bậc cảnh sát mô tô trắng (Shirobai)
+**Tiêu đề Nhật:** 白バイ警察官の階級を8段のぼってみた…手当は1日560円、出世すると降ろされる？【アニメ】
+**Tiêu đề Việt:** Leo thử 8 bậc cảnh sát mô tô trắng… phụ cấp 560 yên/ngày, thăng chức là bị cho xuống xe?
+> Lên sóng 1/1, một ngày trước giải chạy tiếp sức đại học (2–3/1). Viết lại 28/12 theo dạng leo cấp bậc. Nhân vật và sự cố là hư cấu; lương, phụ cấp, điều kiện thăng cấp có nguồn trong mô tả.
 
 ## Mở đầu
-Sau lưng bạn 20 mét, một vận động viên đang chạy. Chiếc xe nặng khoảng 300 kg. Đổ xe là cuộc đua dừng lại.
-Vài năm trước, bạn cùng khóa cười: "Chưa lái bao giờ mà đòi Shirobai?". Đúng vậy. Bạn còn chưa có cả bằng lái.
-Mọi chuyện bắt đầu từ một ngày Tết hồi tiểu học. Bạn vẫy cờ bên đường, nhưng mắt không nhìn vận động viên mà dõi theo chiếc mô tô trắng phía trước. Bạn chưa biết đó là việc khó hơn chạy nhanh rất nhiều.
+Trước bốt, 11 giờ đêm: "Xin anh, chỉ hôm nay thôi, bỏ qua cho em". Bạn không viết giấy phạt. Hai tiếng sau, đúng chiếc xe máy nhỏ đó nằm ở hiện trường tai nạn. Vì đêm ấy mà bạn sẽ lái Shirobai. Cấp bậc cứ lên, nhưng lên quá thì bị cho xuống xe.
 
-## Bước 1: Thi cảnh sát (22 tuổi)
-Không thể nộp đơn thẳng vào Shirobai. Trước hết phải là cảnh sát: thi viết, phỏng vấn, thể lực. Một đợt thi ở Tokyo: 2.659 người dự, 935 người đỗ. Phỏng vấn, bạn nói: "Tôi muốn lái Shirobai". Giám khảo hỏi khẽ: "Nếu không được thì anh vẫn làm tiếp chứ?"
+## Bậc 1 · 22 tuổi · Học viên trường cảnh sát
+Chưa cứu được ai mà đã có lương: ở Tokyo khoảng 321.900 yên (bậc đại học, gồm phụ cấp vùng). Bạn cùng khóa Kurokawa: "Tôi sẽ thăng tiến. Còn cậu?" – "Tôi muốn lái Shirobai." – "Có bằng chưa?" – "Chưa." Kurokawa cười đến mức bị giáo viên mắng.
 
-## Bước 2: Trường cảnh sát
-Người tốt nghiệp đại học học khoảng 6 tháng, ở nội trú. Sáng điểm danh, chạy bộ; ngày học luật, judo hoặc kendo, kỹ thuật bắt giữ, sơ cứu. Bạn cùng khóa vốn mê xe: "Tôi sẽ lên Shirobai trước". Thành tích của bạn luôn ở giữa, nhưng đánh giày và chào thì cẩn thận nhất. Thứ bạn có chỉ là ký ức ngày hôm đó.
+## Bậc 2 · 23 tuổi · Cảnh sát ở bốt
+34,4% cảnh sát Tokyo ở cấp này, lương cơ bản từ 221.100 yên. Trưởng bốt: "Hiền thì tốt. Nhưng hiền với dễ dãi là hai chuyện khác nhau". Mùa đông, bạn chặn một chiếc xe hỏng đèn sau. Cô học sinh năn nỉ đừng báo bố mẹ, mai sửa ngay. Bạn chỉ ghi một dòng vào sổ rồi cho đi. 1 giờ sáng, bộ đàm báo: xe đó bị tông từ phía sau, tài xế nói "tối quá, không thấy". Người còn sống nhưng gãy chân. Bạn không bỏ được trang sổ ấy.
 
-## Bước 3: Bốt cảnh sát khu phố
-Đồ thất lạc, trẻ lạc, chỉ đường. Trưởng bốt: "Shirobai? Lo việc trước mắt đi đã". Đứa bé lạc nắm chặt tay bạn không buông. Muốn được chọn cần thành tích và cấp trên tiến cử.
-2 giờ đêm, bạn chạy tới một vụ tai nạn. Cạnh chiếc mô tô đổ, một người trẻ đang co quắp. Đêm đó lý do của bạn thay đổi: từ "muốn lái" thành "muốn không còn tai nạn".
+## Bậc 3 · 26 tuổi · Học viên lái Shirobai
+Thi bằng mô tô lớn trượt hai lần. Trưởng bốt viết thư tiến cử. Giáo viên chỉ chiếc xe đổ: "Dựng lên". Khoảng 300 kg. Người kể: "Nói thật, là tôi thì tới đây tôi về rồi". Rồi đi qua ván hẹp càng chậm càng tốt; ngã lần nào tự dựng xe lần đó.
 
-## Bước 4: Bằng lái và thư tiến cử
-Cần bằng mô tô phân khối lớn. Ngày nghỉ đi học lái, trượt hai lần, lần ba mới đỗ. Ngày không trực lại đến chỗ đàn anh đội giao thông để họ nhớ mặt nhớ tên. Một sáng, trưởng bốt đưa một tờ giấy: "Thư tiến cử của cậu đấy. Chắc tôi không viết sai chữ đâu nhỉ". Cùng ngày, bạn cùng khóa đã đi trước một bước. Dù vậy, tên bạn đã có trong danh sách ứng viên.
+## Bậc 4 · 27 tuổi · Đội cơ động giao thông
+Việc nguy hiểm thì thêm bao nhiêu tiền? Ở một tỉnh: 560 yên một ngày, chưa đủ bữa trưa. Tấm giấy phạt đầu tiên: "Sao chỉ bắt mình tôi?". Bạn suýt nói "chỉ hôm nay thôi", nhưng nhớ trang sổ, và viết. Bị ghét. Nhưng đêm đó bộ đàm không kêu. Kurokawa đã lên cấp: "Cậu vẫn còn lái xe à?"
 
-## Bước 5: Khóa huấn luyện để được chọn (26 tuổi)
-Số người được gọi rất ít. Giáo viên chỉ vào chiếc xe nằm trên đất: "Ai không dựng được xe thì không được lái". Khoảng 300 kg, chỉ dùng sức thì không nhúc nhích. Một cựu đội viên kể lúc đầu mất 2–3 phút mới dựng được. Hạ hông, đẩy bằng chân; chiều tối, chiếc xe nhẹ nhàng đứng dậy.
-Tiếp theo là đi qua tấm ván hẹp càng chậm càng tốt. Chống chân là làm lại. Càng chậm xe càng dễ đổ, bạn ngã không biết bao nhiêu lần. Rồi bài kiểm tra: trượt là về chỗ cũ. Tên bạn được gọi.
+## Bậc 5 · 30 tuổi · Trung sĩ (巡査部長)
+Đỗ kỳ thi, lương từ 250.300 yên. Nhưng thăng cấp thường kèm chuyển chỗ: bạn về lại bốt. "Thăng chức nên bị cho xuống xe." Có người cố ý không thi để được lái tiếp (lời kể trong ngành). Bạn cho lính trẻ xem trang sổ ngày nào.
 
-## Bước 6: Đội cơ động giao thông
-Chiếc xe trắng thành cộng sự. Chuyện bên lề: Shirobai ban đầu màu đỏ, năm 1936 mới sơn trắng. Khoảng 1 tháng huấn luyện tân binh, từ sáng đến tối trên xe, "thích đến mấy cũng phát ngán". Ra đường thật: đàn anh chạy trước. Lương theo cùng hệ thống với cảnh sát khác, không cao hơn.
-Có ngày bị tài xế mắng: "Sao chỉ bắt mình tôi?". Bạn nhớ lại đêm ở bốt. Một chiếc xe được dừng lại có thể là một vụ tai nạn đã không xảy ra.
+## Bậc 6 · 34 tuổi · Dẫn đầu đoàn chạy Tết
+Ba năm sau bạn trở lại. 2/1, vận động viên chạy sau lưng 20 m. Một đứa bé theo lá cờ bước xuống đường. Không được phanh gấp, không được chao xe. Bạn giữ nguyên tốc độ, chỉ giơ tay trái. Bố mẹ kéo bé lại. TV không quay được gì. Chậm và thẳng mới là khó nhất.
 
-## Bước 7: Giải toàn quốc (29 tuổi)
-Mỗi năm một lần. Không chỉ thi tốc độ mà thi kỹ thuật: thăng bằng, địa hình xấu, slalom. Người bạn cùng khóa nhìn bạn chạy: "Đường chạy của cậu không hề lệch". Mùa đông đó, cấp trên nói: "Dẫn đường dịp Tết, thử không?"
+## Bậc 7 · 36 tuổi · Tiểu đội trưởng (警部補)
+Người mới 30 tuổi, bỏ công ty để làm cảnh sát. Vì sao? "Hồi cấp 3 em bị tai nạn xe. Hai tiếng trước đó, một chú cảnh sát hiền đã bỏ qua cho em." Bạn hỏi: "Có hận người đó không?" – "Không. Nhưng đêm đó, em đã mong được chặn lại." Bạn mở cuốn sổ cũ và cúi đầu. "Vậy dạy em cách dừng người khác đi."
 
-## Bước 8: Chạy ở vị trí dẫn đầu (31 tuổi)
-Đêm không ngủ, bạn lần theo bản đồ, nhớ từng chỗ gồ, khúc cua. Cách vận động viên khoảng 20 mét: gần thì cản, xa thì không bảo vệ được.
-Rồi bạn ra đúng con đường ngày bé từng vẫy cờ. Gương nhìn vận động viên, mắt nhìn lề đường. Tấm ván hẹp, vòng số 8, tất cả là cho tốc độ này. **Khó nhất là chạy chậm và thẳng.**
-Bên đường, ông trưởng bốt lặng lẽ đưa tay chào. Cạnh đó, một đứa bé ngừng vẫy cờ, nhìn theo chiếc xe của bạn.
+## Bậc 8 · 52 tuổi · Đội trưởng (警視)
+Ở Tokyo cứ khoảng 36 cảnh sát mới có 1 người. Lương cơ bản cao nhất 562.600 yên. Và bạn không còn lái xe nữa. Bên đường đua, Kurokawa hỏi câu 30 năm trước: "Vẫn còn lái à?" Bạn chỉ về phía trước: "Ừ. Ở kia kìa." Người dẫn đầu là cô học sinh đêm ấy.
 
 ## Kết
-Không phải để nổi bật. Đây là công việc chạy ở vị trí dẫn đầu để ai đó về nhà bình an. Theo bạn, bước nào khó nhất? Mời bình luận và đăng ký.
-
-**Nguồn:** tuyển dụng cảnh sát Tokyo (TAC), cảnh sát Nara, Ehime, Nagano, Tổng cục Cảnh sát (giải toàn quốc), Young Machine, Kuruma News.
+30 năm, 8 bậc. Được: lương và chức. Mất: chiếc xe trắng. Bạn sẽ thăng chức rồi xuống xe, hay từ chối để lái tiếp? Hãy bình luận.

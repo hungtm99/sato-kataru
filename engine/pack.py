@@ -106,8 +106,100 @@ SMALL_W, SMALL_H = 168, 94   # cỡ thanh đề xuất trên điện thoại
 MIN_FONT_SMALL = 9.5      # chữ cao dưới mức này (px) ở cỡ nhỏ là khó đọc
 
 
+# ── kiểu "level" (28/12/2026): học công thức bìa của ngách "leo cấp bậc" ──
+# tên nghề vàng rất to góc trên trái + một câu ngắn trắng/đỏ + nhân vật áp sát ống kính, đạo cụ chìa về phía người xem.
+# meta: {"style":"level","job":"白バイ","taunt":"1日560円","badge":"全8段","hi":["560円"],"prop":"ticket","bgcol":["#17305f","#0a1430"],"cast":[...]}
+def _rays(c1, c2, cx, cy):
+    import math
+    g = (f'<defs><radialGradient id="lv" cx="{cx/R.W:.2f}" cy="{cy/R.H:.2f}" r="0.9"><stop offset="0" stop-color="{c1}"/>'
+         f'<stop offset="1" stop-color="{c2}"/></radialGradient></defs><rect width="{R.W}" height="{R.H}" fill="url(#lv)"/>')
+    for i in range(46):
+        a = i * 2 * math.pi / 46 + (i * 37 % 11) * 0.006
+        w = 0.012 + (i * 53 % 7) * 0.0045
+        r0 = 330 + (i * 71 % 9) * 22
+        p = [(cx + r0 * math.cos(a), cy + r0 * math.sin(a)), (cx + 1500 * math.cos(a - w), cy + 1500 * math.sin(a - w)),
+             (cx + 1500 * math.cos(a + w), cy + 1500 * math.sin(a + w))]
+        g += f'<polygon points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in p)}" fill="#fff" opacity="{0.10 + (i % 3) * 0.07:.2f}"/>'
+    return g
+
+
+def _prop(kind, x, y, label=""):
+    """Đạo cụ chìa thẳng về phía người xem (vẽ to hơn thật để có phối cảnh)."""
+    glove = "#f1f3f6"
+    st = 'stroke="#111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"'
+    if kind == "ticket":
+        lines = "".join(f'<path d="M-70,{yy} H{70 - (yy % 3) * 12}" stroke="#7d8aa3" stroke-width="7"/>' for yy in (-34, -8, 18, 44))
+        return (f'<g transform="translate({x},{y}) rotate(-12) scale(1.35)">'
+                f'<path d="M150,120 L78,92 L96,40 L176,60 Z" fill="#2f62b8" {st}/>'
+                f'<rect x="-105" y="-128" width="210" height="250" rx="10" fill="#eaf2ff" {st}/>'
+                f'<rect x="-105" y="-128" width="210" height="58" rx="10" fill="#3d78d8" {st}/>'
+                f'<text x="0" y="-84" font-size="42" font-weight="bold" text-anchor="middle" fill="#fff">{R.esc(label)}</text>{lines}'
+                f'<circle cx="58" cy="76" r="24" fill="none" stroke="#e0322f" stroke-width="8"/>'
+                f'<path d="M112,10 q-58,-14 -62,14 q0,20 34,20 q-40,4 -34,28 q6,16 36,12 q-26,8 -16,28 q14,18 62,-2 Z" fill="{glove}" {st}/></g>')
+    if kind == "meter":
+        import math
+        t = ""
+        for i in range(11):
+            a = math.radians(150 + i * 24)
+            t += f'<path d="M{118*math.cos(a):.0f},{118*math.sin(a):.0f} L{142*math.cos(a):.0f},{142*math.sin(a):.0f}" stroke="{"#ff4a3d" if i > 7 else "#fff"}" stroke-width="9"/>'
+        a = math.radians(150 + 9.4 * 24)
+        return (f'<g transform="translate({x},{y})"><circle r="172" fill="#151a26" stroke="#111" stroke-width="22"/>'
+                f'<circle r="164" fill="none" stroke="#c9d2e0" stroke-width="9"/>{t}'
+                f'<path d="M0,0 L{112*math.cos(a):.0f},{112*math.sin(a):.0f}" stroke="#ff4a3d" stroke-width="13" stroke-linecap="round"/><circle r="17" fill="#ff4a3d"/>'
+                f'<text x="0" y="92" font-size="74" font-weight="bold" text-anchor="middle" fill="#fff">{R.esc(label)}</text>'
+                f'<text x="0" y="128" font-size="30" font-weight="bold" text-anchor="middle" fill="#c9d2e0">km/h</text></g>')
+    return ""
+
+
+def _left_line(line, hi, x, y, size, fill):
+    under = over = ""
+    for t, red in _runs(line, hi):
+        a = f'x="{x:.0f}" y="{y}" font-size="{size}" font-weight="bold"'
+        under += f'<text {a} fill="#111" stroke="#111" stroke-width="{int(size*0.19)}" stroke-linejoin="round">{R.esc(t)}</text>'
+        over += f'<text {a} fill="{"#ff3b30" if red else fill}">{R.esc(t)}</text>'
+        x += _tw(t, size)
+    return under + over
+
+
+def _thumb_level(th):
+    import chars as ch
+    c1, c2 = th.get("bgcol", ["#2a56a8", "#0b1533"])
+    if th.get("bg"):
+        import backgrounds as bg
+        g = getattr(bg, th["bg"])(th.get("time", "day")) + f'<rect width="{R.W}" height="{R.H}" fill="{c2}" opacity="{th.get("dim", 0.45)}"/>'
+    else:
+        g = _rays(c1, c2, th["cast"][0][1] if th.get("cast") else 900, 330)
+    for c in th.get("cast", []):
+        name, x, face, pose, turn = c[:5]
+        fx = c[5] if len(c) > 5 else []
+        o = c[6] if len(c) > 6 else {}
+        s_ = o.get("s", th.get("scale", 2.0))
+        _, hy = ch._head(ch.CAST[name], "normal", 0, 0, False)
+        ty = th.get("head_y", 330) + o.get("dy", 0) - hy * s_
+        g += f'<g transform="translate({x},{ty:.1f}) scale({s_})">{ch.draw(name, face=face, pose=pose, turn=turn, fx=fx)}</g>'
+    pr = th.get("prop")
+    if pr:
+        g += _prop(pr[0], pr[1], pr[2], pr[3] if len(pr) > 3 else "")
+    hi = th.get("hi", []) or []
+    job, taunt = th.get("top", ""), th.get("bottom", "")
+    s1 = _fit(job, th.get("w_top", 700), th.get("size_top", 210))
+    s2 = _fit(taunt, th.get("w_bottom", 1220), th.get("size_bottom", 130))
+    LAST_MIN_FONT[0] = min(s1, s2)
+    g += _left_line(job, [], 34, 34 + int(s1 * 0.88), s1, "#ffe11a")
+    g += _left_line(taunt, hi, 34, R.H - 40, s2, "#ffffff")
+    if th.get("badge"):
+        bx, by = th.get("badge_xy", [1165, 105])
+        g += (f'<g transform="translate({bx},{by}) rotate(8)"><circle r="88" fill="#e0322f" stroke="#fff" stroke-width="10"/>'
+              f'<text x="0" y="{int(_fit(th["badge"],146,64)*0.36)}" font-size="{_fit(th["badge"],146,64)}" font-weight="bold" text-anchor="middle" fill="#fff">{R.esc(th["badge"])}</text></g>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{R.W}" height="{R.H}" viewBox="0 0 {R.W} {R.H}">{g}</svg>'
+
+
 def thumbnail(ep_dir, m, scenes, variant=""):
     th = dict(m["thumbnail"], **(m.get("thumbnail_" + variant, {}) if variant else {}))
+    if th.get("style") == "level":
+        p = os.path.join(ep_dir, "output", f"thumbnail{'_' + variant if variant else ''}.png")
+        R.svg_to_png(_thumb_level(th), p, 1.0)
+        return p
     # 1) khung hình. Cách A (nên dùng): tự dàn cảnh bằng "cast" -> mặt to, rõ, không ai che.
     #    Cách B: lấy một khung trong phim bằng "find".
     if th.get("cast"):
@@ -219,7 +311,7 @@ def pack(ep_dir):
                 f"【設定】\n子ども向け: いいえ\n改変・合成コンテンツ: {m.get('altered_content','いいえ')}\n"
                 f"カテゴリ: {m.get('category','映画とアニメ')}\n言語: 日本語\n")
     th0 = m.get("thumbnail", {})
-    if th0.get("panel") or th0.get("style") == "quote":   # 12/12: kiểu quote cũng phải dựng lại (render.py ghi đè thumbnail.png bằng kiểu cũ)
+    if th0.get("panel") or th0.get("style") in ("quote", "level"):   # 12/12: kiểu quote cũng phải dựng lại (render.py ghi đè thumbnail.png bằng kiểu cũ)
         vc = voices.cfg()
         if vc.get("engine") == "voicevox" and not voices.engine_ok():
             vc["engine"] = "openjtalk"   # thumbnail chỉ cần khung hình, giọng nháp là đủ
@@ -228,7 +320,7 @@ def pack(ep_dir):
         extra = ""
         for k in ("thumbnail", "thumbnail_b", "thumbnail_c"):
             v = m.get(k) or {}
-            extra += "".join(v.get("panel", [])) + v.get("top", "") + v.get("bottom", "")
+            extra += "".join(v.get("panel", [])) + v.get("top", "") + v.get("bottom", "") + v.get("badge", "") + "".join(map(str, (v.get("prop") or []))) + "km/h0123456789"
         R.prepare_glyphs(src + extra)
         scenes = director.parse(src, seed=os.path.basename(ep_dir).split("_")[0])
         made = []

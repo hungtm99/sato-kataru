@@ -3,7 +3,7 @@
   "series": "〇〇になるまで図鑑",
   "format": "narration",
   "title_jp": "検事になるまでの8つのステップ",
-  "title": "検事になるまでの8つのステップ【アニメ】",
+  "title": "法学部生から検事まで、8段のぼってみた…年に70人しかなれない仕事【アニメ】",
   "playlist": "佐藤くんが語る 〇〇になるまで図鑑",
   "description": "検事になるには？ 検察官への道は、予備試験（合格率3.64%）か法科大学院、司法試験、約1年の司法修習、二回試験――合格者約1,600人のうち、毎年検事になれるのは70人ほど。任官してからも、東京の地検、全国の地検、大規模庁と転々とし、5年かけてようやく一人前。その先の特捜部、法務省、検事総長までを、あなた目線のアニメでたどります。\n\n📺 佐藤くんが語る 〇〇になるまで図鑑｜語り：佐藤くん\n\n{CHAPTERS}\n\n【参考】\n・法務省「令和7年司法試験の結果」（合格者1,581人・合格率41.20%・予備試験合格者の合格率90.68%・法科大学院修了者21.91%・平均年齢26.8歳）／伊藤塾まとめ https://column.itojuku.co.jp/shihou/shihoushiken/shihoushiken-kekka/\n・法務省「令和7年司法試験（短答式試験）の結果」（合格に必要な成績を得た者2,902人） https://www.moj.go.jp/content/001444421.pdf\n・法務省「令和7年司法試験予備試験」（最終合格452人・3.64%、短答22.10%・論文17.44%・口述98.91%）／伊藤塾まとめ https://column.itojuku.co.jp/shihou/yobi/yobishiken-goukakuritsu2/\n・法務省「第78期検事任官者について」（令和8年3月26日付 68人・女性48.5%・平均26.3歳） https://www.moj.go.jp/content/001459114.pdf\n・法務省「検事の採用実績」 https://www.moj.go.jp/jinji/shomu/jinji03_00034.html\n・法務省「令和7年版 犯罪白書」（令和6年 終局処理78万2,735人・起訴23万9,070人） https://www.moj.go.jp/content/001455850.pdf\n・最高裁判所「司法修習生の修習給付金」／伊藤塾（修習約1年・基本給付金月13万5,000円・二回試験5科目5日間・第70〜76期 採用者1万178人中 不合格68人） https://column.itojuku.co.jp/shihou/hosou/shihoshushu-schedule/\n・法務省「法務総合研究所における研修」（新任検事研修 約6週間・模擬の弁解録取） https://www.moj.go.jp/keiji1/kenji_m24\n・法務省「A庁検事」（任官後5年が指導・育成期間、平成28年任官・東京・大阪・新潟の各地検で勤務） https://www.moj.go.jp/keiji1/kenji_m17\n・東洋経済オンライン「検察官の出世パターンとお金のリアル」（新任は東京地検→全国→A庁、特捜部／法務省） https://toyokeizai.net/articles/-/698225\n・明治大学社会科学研究所紀要（歴代検事総長の前職 約9割が東京高検検事長） https://meiji.repo.nii.ac.jp/record/2000715/files/shakaikagakukiyo_62_2_22.pdf\n\n※登場する人物・事務所・事件はすべて架空です。任官後の歩みは、法務省が公開している検事の経歴を参考にしています（氏名は伏せています）。\n\n{CREDITS}\n\n#佐藤くんが語る #検事 #司法試験 #予備試験 #キャリア #アニメ",
   "tags": [
@@ -32,39 +32,33 @@
   "altered_content": "いいえ（明らかに架空のアニメーション）",
   "made_for_kids": false,
   "thumbnail": {
-    "style": "quote",
-    "bg": "zk_campus",
-    "time": "night",
-    "scale": 1.8,
-    "head_y": 300,
+    "style": "level",
     "cast": [
       [
-        "kurokawa",
-        290,
-        "smirk",
-        "zk_stand|mid",
-        0.4,
-        []
-      ],
-      [
         "sato",
-        930,
-        "worry",
-        "zk_stand|rookie",
-        -0.3,
-        [
-          "sweat"
-        ]
+        880,
+        "deadpan",
+        "zk_stand|exec",
+        -0.25,
+        [],
+        {}
       ]
     ],
-    "top": "「給料なら、事務所だろ」",
-    "bottom": "→ 20人に1人の道へ",
+    "top": "検事",
+    "bottom": "起訴する？しない？",
     "hi": [
-      "20人に1人"
+      "起訴"
     ],
-    "size_top": 112,
-    "size_bottom": 128,
-    "y_top": 124
+    "badge": "全8段",
+    "scale": 2.05,
+    "head_y": 310,
+    "w_top": 640,
+    "size_top": 230,
+    "size_bottom": 145,
+    "bgcol": [
+      "#7a1f2b",
+      "#1a0508"
+    ]
   },
   "thumbnail_b": {
     "style": "quote",

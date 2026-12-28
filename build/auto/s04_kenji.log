@@ -1,0 +1,10 @@
+[2026-12-28 06:22] bước lint…
+Kiểm tra kịch bản s04_kenji: 19 cảnh, 71 câu
+=> ĐẠT (0 cảnh báo)
+[2026-12-28 06:22] bước giong…
+71 câu, 35 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s04/audio_report.md
+[2026-12-28 06:27] bước render…
+Tập: s04 | bộ chuyển hình: resvg | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 375 MB)
+  Gợi ý: tắt Chrome/Claude/ứng dụng khác để có thêm RAM -> render nhanh hơn nhiều.
+    (RAM trống chỉ còn 375 MB, chờ máy nhả RAM tối đa 180 giây... tắt bớt Chrome/ứng dụng khác sẽ nhanh hơn)

@@ -1,11 +1,21 @@
 {
- "generated": "2026-12-28 19:06",
+ "generated": "2026-12-28 19:52",
  "channel": {
-  "subs": 5,
+  "subs": 6,
   "views": 25020,
   "n": 31
  },
  "videos": [
+  {
+   "id": "CrYy7t48Yp4",
+   "title": "【由来】佐藤さんはなぜ日本一多い？名字に隠れた「藤」の正体【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-04T11:00:00Z",
+   "s": 51,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "1pPTWOzNPAk",
    "title": "宇宙飛行士の訓練、一番きついのは「宇宙の勉強」じゃない【アニメ】 #Shorts",
@@ -42,7 +52,7 @@
    "privacy": "private",
    "at": "2026-12-30T11:00:00Z",
    "s": 669,
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -62,8 +72,8 @@
    "privacy": "public",
    "at": "2026-12-28T11:00:19Z",
    "s": 47,
-   "views": 81,
-   "likes": 0,
+   "views": 516,
+   "likes": 3,
    "comments": 0
   },
   {
@@ -272,7 +282,7 @@
    "privacy": "public",
    "at": "2026-12-14T05:00:20Z",
    "s": 37,
-   "views": 266,
+   "views": 267,
    "likes": 0,
    "comments": 0
   },

@@ -51,9 +51,9 @@
     {
       "ep": "z39_satou",
       "kind": "short",
-      "status": "test",
+      "status": "tested",
       "publish_at": "2027-01-04T18:00+07:00",
-      "note": ""
+      "note": "render thử xong (không đăng); video ở tab Actions"
     },
     {
       "ep": "z40_shirobai",

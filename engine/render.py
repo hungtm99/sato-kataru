@@ -398,7 +398,7 @@ def band(mood, n):
         y[: len(tail)] += tail                        # đuôi vòng trước gối lên đầu vòng sau: nối không hẫng
         d = int(0.19 * SR)                            # vang ngắn cho đỡ khô
         y = y + 0.22 * np.roll(y, d) + 0.10 * np.roll(y, 2 * d + 311)
-        _BAND[mood] = (y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * 0.048).astype(np.float32)
+        _BAND[mood] = (y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * 0.040).astype(np.float32)
     x = _BAND[mood]
     return np.tile(x, n // len(x) + 1)[:n]
 

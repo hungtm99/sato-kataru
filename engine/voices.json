@@ -266,16 +266,16 @@
   "flow": true,
   "band": true,
   "quotes": "act",
-  "pause": 0.7,
-  "gap": 0.28,
-  "gap_quote": 0.45,
-  "gap_part": 0.14,
+  "pause": 0.8,
+  "gap": 0.38,
+  "gap_quote": 0.6,
+  "gap_part": 0.18,
   "voice": {
-   "speedScale": 0.98,
+   "speedScale": 0.95,
    "intonationScale": 1.15
   },
   "quote_voice": {
-   "speedScale": 1.04,
+   "speedScale": 1.0,
    "intonationScale": 1.35,
    "pitchScale": 0.03,
    "styles": {

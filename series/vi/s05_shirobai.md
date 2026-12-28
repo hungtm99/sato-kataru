@@ -32,3 +32,6 @@ Người mới 30 tuổi, bỏ công ty để làm cảnh sát. Vì sao? "Hồi 
 
 ## Kết
 30 năm, 8 bậc. Được: lương và chức. Mất: chiếc xe trắng. Bạn sẽ thăng chức rồi xuống xe, hay từ chối để lái tiếp? Hãy bình luận.
+
+## Lời dẫn thêm (tối 28/12)
+Đầu tập: "Lương, phụ cấp là số liệu thật. Câu chuyện của bạn là hư cấu." · Giải thích giấy phạt là "tờ giấy xanh". · Bậc 3: không phải cứ muốn là được lái. · Sau bậc 4: ai tò mò phần tiếp thì bấm thích. · Bậc 5: chữ 部長 ở đây không phải trưởng phòng, chỉ như tổ trưởng; gia đình hỏi "Chúc mừng. Mà sao trông như sắp khóc?" · Bậc 6: "Làm cảnh sát 12 năm, thứ bạn chờ là cái này." · Bậc 7: thêm họp và giấy tờ, xe nằm trong nhà để xe. · Bậc 8: càng lên càng khó, đa số dừng giữa đường. · Kết: "Hồi còn 560 yên/ngày có khi lại vui hơn."

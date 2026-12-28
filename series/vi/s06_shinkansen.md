@@ -29,3 +29,6 @@ Giờ tàu chia theo 15 giây: một phút ngày ấy, giờ cắt làm bốn m�
 
 ## Kết
 16 năm, 7 bậc. Mất: ngày lễ và chiếc ghế trống hôm ấy. Nhưng nếu ai đó ngủ yên được thì "chỉ ngồi không" cũng tốt. Bạn làm hay không làm nghề này?
+
+## Lời dẫn thêm (tối 28/12)
+Đầu tập: "Số liệu là thật, nhân vật là hư cấu." · Bậc 1: trước hôm đó bạn cũng nghĩ 1 phút chỉ là sai số. · Bậc 2: giải thích việc của trưởng tàu. · Bậc 3: bằng này chưa lái được Shinkansen, cần bằng riêng. · Bậc 5: 7,19 triệu là trung bình mọi lái tàu; xin lượt thích quanh lời hứa đám cưới. · Bậc 6: "Tôi uống 3 cốc cà phê mỗi sáng, thế là trượt rồi"; ngày đỏ trên lịch là ngày bận. · Bậc 7: vội mà gây tai nạn thì không chỉ mất 1 phút. · Kết: thứ nhận được là cú phanh không ai nhận ra và một ngày bình thường đúng giờ.

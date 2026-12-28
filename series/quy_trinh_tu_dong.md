@@ -17,7 +17,7 @@ Bằng chứng: kênh Việt Cỏ Khong Ngu (cơ động 506K, CSGT 263K, phi c�
 - **Chọn nghề**: đồng phục/quyền lực, ai cũng từng gặp hoặc từng nghi ngờ, có tiền (lương, nợ, phụ cấp) để nói. Nghề chung chung (điều dưỡng, luật sư…) yếu.
 - **Tiêu đề**: 「[bậc thấp]から[bậc cao]まで、N段のぼってみた…[con số/nghi ngờ/câu hỏi]【アニメ】」. Đổi vế sau mỗi tập; không hai tập liền dùng cùng kiểu vế sau.
 - **Bìa**: `"style":"level"` trong `engine/pack.py`: `top` = tên nghề vàng thật to, `bottom` = 1 câu ≤ 9 chữ có từ đỏ, nhân vật áp sát ống kính, `prop` (ticket/meter; vẽ thêm khi cần), `badge` 全N段. Bìa B, C nói một tình huống khác.
-- **Kịch bản 85–100 câu, 7–10 bậc**:
+- **Kịch bản 95–105 câu, 7–10 bậc**:
   1. 10 giây đầu: MỘT lỗi/sự cố cụ thể của "bạn" (không giới thiệu nghề). Rồi mới tới thẻ tiêu đề.
   2. Mỗi bậc: tuổi + chức danh + tiền (bảng `!show doc`, có nguồn) + một sự cố nhỏ phải chọn + cái giá mang sang bậc sau.
   3. Một người đối chiếu (bạn cùng khóa/bạn cũ) hỏi ĐÚNG MỘT câu lặp lại ở 3 chỗ; câu trả lời cuối cùng làm người xem hả dạ.
@@ -28,6 +28,13 @@ Bằng chứng: kênh Việt Cỏ Khong Ngu (cơ động 506K, CSGT 263K, phi c�
 - Mỗi tập phải khác nhau ở: loại lỗi mở đầu, vật xuyên suốt, vai người đối chiếu, kiểu kết. Đây cũng là điều giữ kênh khỏi quy định "nội dung lặp khuôn".
 - Lương: ghi rõ của tỉnh/năm nào, trung bình hay khởi điểm. Điều chỉ là lời đồn: 「と言われる」.
 - Mẫu: `s05_shirobai` (nợ một lần bỏ qua), `s06_shinkansen` (nợ một phút).
+
+## Giọng kể và cách dẫn (28/12/2026, học từ kênh mẫu)
+- Kênh mẫu dùng MỘT người kể: câu nối câu liền mạch (~205 chữ/phút), tự đổi giọng khi nhại lời nhân vật, xưng "bạn" với người xem.
+- Máy đã tự làm (`narration` trong `engine/voices.json`): xuống dòng phụ đề không còn thành chỗ lấy hơi; dấu phẩy sau cụm ngắn đọc liền; câu 「…」 đứng riêng được diễn giọng khác; sau câu thoại nghỉ lâu hơn; nhạc nền có hoà âm. Câu 「…」 của ai thì ghi `>Tên` người đó ĐẦU TIÊN trong dòng N.
+- Khi viết: câu nên nối nhau (だから/ところが/そして), đừng toàn cụm danh từ cụt; tối đa 2 dấu 、 mỗi câu; chỗ cần lặng thì dùng `!pause`, không dùng dấu phẩy.
+- Mỗi tập phải có: 1 câu nói rõ số liệu thật/nhân vật hư cấu (trong 30 giây đầu); giải thích ngay từ khó bằng lời thường khi nó xuất hiện (切符とは…); 2–4 câu ý kiến riêng của người kể (僕なら…); 1 lần xin 高評価 ở khoảng 40–50%, gắn với câu hỏi đang bỏ ngỏ; 1 câu nhắc "đã mất bao nhiêu năm rồi" ở giữa.
+- Đọc liền mạch làm tập ngắn đi ~15%: viết 95–105 câu để giữ ≥ 8:20.
 
 ## Short cắt từ tập dài: dừng trước lời giải
 - `to` là câu ngay TRƯỚC câu trả lời; đoạn cắt 25–45 giây. `cliff` = câu hỏi bỏ lửng, 2 dòng, mỗi dòng ≤ 10 chữ, hiện 3 giây cuối trên thẻ 「答えは本編で」. Câu trả lời phải có thật trong tập dài.

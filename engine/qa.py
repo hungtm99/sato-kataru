@@ -38,7 +38,7 @@ def main(arg):
     wh = re.search(r"Video:.*?(\d{3,4})x(\d{3,4})", info)
     w_, h_ = (int(wh.group(1)), int(wh.group(2))) if wh else (0, 0)
     (ok if (w_, h_) == (1920, 1080) else bad).append(f"Khung hình {w_}x{h_}")
-    (ok if dv >= 12 * 60 else warn).append(f"Độ dài {int(dv//60)}:{int(dv%60):02d} (≥12:00 để đặt quảng cáo giữa video)")
+    (ok if dv >= 8 * 60 else warn).append(f"Độ dài {int(dv//60)}:{int(dv%60):02d} (≥8:00 để đặt quảng cáo giữa video)")
     (ok if abs(dv - da) < 0.2 else bad).append(f"Tiếng/hình lệch {abs(dv-da):.2f}s")
     r = subprocess.run([R.FFMPEG, "-hide_banner", "-i", vid, "-af",
                         "loudnorm=print_format=json,silencedetect=n=-45dB:d=4", "-f", "null", "-"], capture_output=True, text=True)

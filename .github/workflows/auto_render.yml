@@ -51,7 +51,9 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg fonts-noto-cjk
-          pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg skia-python || pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg
+          pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg
+          pip install -q skia-python || echo "skia-python không cài được, dùng resvg (chậm hơn)"
+          python -c "import skia; print('skia OK', skia.__version__)" || true
           mkdir -p assets/fonts
           ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc assets/fonts/NotoSansCJK-Bold.ttc
           ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc assets/fonts/NotoSansCJK-Regular.ttc
@@ -88,6 +90,7 @@ jobs:
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
           TZ: Asia/Ho_Chi_Minh
+          STOP_VOICEVOX_CMD: docker stop $(docker ps -q --filter ancestor=voicevox/voicevox_engine:cpu-latest)
         run: python engine/auto_pipeline.py
 
       - name: Giữ video đã render cho lần chạy sau

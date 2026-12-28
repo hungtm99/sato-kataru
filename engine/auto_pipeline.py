@@ -99,6 +99,10 @@ def render(q, j):
         j["note"] = "VOICEVOX chưa chạy được, sẽ thử lại lần sau"; log(ep, j["note"]); return
     j["status"] = "rendering"; save(q)
     for name, script in STEPS:
+        if name == "render" and os.environ.get("STOP_VOICEVOX_CMD"):
+            # giọng đã lưu xong: tắt VOICEVOX để nhường RAM cho bước vẽ hình (máy chủ GitHub)
+            subprocess.run(os.environ["STOP_VOICEVOX_CMD"], shell=True)
+            log(ep, "đã tắt VOICEVOX để nhường RAM cho render")
         ok = run_step(ep, name, script)
         if not ok and name not in ("qa", "shorts"):     # qa/shorts lỗi thì vẫn đăng được video dài
             j["status"] = "failed"; j["note"] = f"lỗi ở bước {name} (xem build/auto/{ep}.log)"

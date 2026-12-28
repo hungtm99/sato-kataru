@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 19:52",
+ "generated": "2026-12-28 20:57",
  "channel": {
   "subs": 6,
   "views": 25020,
@@ -52,7 +52,7 @@
    "privacy": "private",
    "at": "2026-12-30T11:00:00Z",
    "s": 669,
-   "views": 2,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -62,7 +62,7 @@
    "privacy": "public",
    "at": "2026-12-28T11:11:02Z",
    "s": 474,
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -72,8 +72,8 @@
    "privacy": "public",
    "at": "2026-12-28T11:00:19Z",
    "s": 47,
-   "views": 516,
-   "likes": 3,
+   "views": 761,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -122,7 +122,7 @@
    "privacy": "public",
    "at": "2026-12-26T12:30:05Z",
    "s": 46,
-   "views": 1282,
+   "views": 1283,
    "likes": 6,
    "comments": 0
   },
@@ -292,7 +292,7 @@
    "privacy": "public",
    "at": "2026-12-13T09:00:27Z",
    "s": 714,
-   "views": 23,
+   "views": 26,
    "likes": 1,
    "comments": 0
   },
@@ -312,7 +312,7 @@
    "privacy": "public",
    "at": "2026-12-11T11:00:27Z",
    "s": 728,
-   "views": 21,
+   "views": 22,
    "likes": 0,
    "comments": 0
   },

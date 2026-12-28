@@ -1,0 +1,45 @@
+# Số liệu kênh mỗi sáng 6:07 giờ VN + khảo sát ngách sáng Chủ nhật hoặc khi đổi niche_queries.json.
+name: stats
+on:
+  schedule:
+    - cron: "7 23 * * *"
+  push:
+    paths: ["series/stats/niche_queries.json"]
+  workflow_dispatch:
+concurrency:
+  group: stats
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Đặt khoá YouTube
+        env:
+          CS: ${{ secrets.YT_CLIENT_SECRET }}
+          TK: ${{ secrets.YT_UPLOAD_TOKEN }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$CS" > secrets/client_secret.json
+          printf '%s' "$TK" > secrets/yt_upload_token.json
+      - name: Kéo số liệu
+        env:
+          TZ: Asia/Ho_Chi_Minh
+          PYTHONIOENCODING: utf-8
+        run: |
+          python engine/channel_report.py
+          if [ "${{ github.event_name }}" = "push" ] || [ "$(date +%u)" = "7" ]; then python engine/channel_report.py niche; fi
+      - name: Ghi kết quả
+        if: always()
+        run: |
+          rm -rf secrets
+          git config user.name "stats"
+          git config user.email "stats@users.noreply.github.com"
+          git add series/stats
+          git commit -qm "stats: cập nhật" || exit 0
+          git pull --rebase -q && git push -q

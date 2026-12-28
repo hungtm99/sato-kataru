@@ -1,4 +1,4 @@
-# Kênh 2026-12-28 18:28: 5 đăng ký, 25,020 lượt xem, 31 video công khai
+# Kênh 2026-12-28 18:32: 5 đăng ký, 25,020 lượt xem, 31 video công khai
 
 | Đăng | Dài | Lượt xem | Thích | Bình luận | Trạng thái | Tiêu đề | ID |
 |---|---|---|---|---|---|---|---|
@@ -43,5 +43,6 @@
 | 2026-11-30T11:00 | 0:19 | 243 | 0 | 0 | public | 3ヶ月かけた企画を、部長の前で同期に横取りされた #Shorts | G1lkQ4rLu5Y |
 | 2026-11-29T11:00 | 13:22 | 34 | 0 | 1 | public | 手柄を横取りした同期が 新人に「プロパティ」で論破される【アニメ】 | wWyzC9lMD5k |
 
-Ghi chú: Nguồn lưu lượng 2rmHgD_jimE lỗi: HTTP Error 500: Internal Server Error
-Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden
+Danh sách phát: 佐藤くんが語る 〇〇になるまで図鑑 / 本編の名場面（Short切り抜き） / 会社の雑学・由来（Short） / 佐藤くんが語る（本編）
+
+Ghi chú: Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden

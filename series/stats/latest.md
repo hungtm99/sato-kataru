@@ -1,4 +1,4 @@
-# Số liệu kênh (YouTube API), kéo lúc 2026-12-28 18:28:33, đến hết 2026-12-27
+# Số liệu kênh (YouTube API), kéo lúc 2026-12-28 18:32:46, đến hết 2026-12-27
 
 Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị lấy từ Reporting API nên có thể trễ 1–2 ngày.
 
@@ -96,6 +96,7 @@ Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị l�
 - Toàn thời gian: 1010 lượt xem, 89 phút xem, xem trung bình 16s (44.61%), +0 đăng ký
 - 28 ngày: 1010 lượt xem, 89 phút, +0 đăng ký
 - Giữ chân: 15s 38.9%, 30s 26.0%, 25% 56.1%, 50% 34.7%, 75% 26.9%
+- Nguồn: SHORTS 986, YT_SEARCH 12, YT_OTHER_PAGE 12
 
 ## 【由来】日本初のクリスマスツリーは明治の横浜？それより古い「説」があった【アニメ】  (9uQAWjadZrU, 41s, đăng 2026-12-14, public)
 - Toàn thời gian: 991 lượt xem, 202 phút xem, xem trung bình 39s (96.4%), +0 đăng ký
@@ -163,5 +164,4 @@ Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị l�
 - Nguồn: RELATED_VIDEO 7, SUBSCRIBER 2, YT_SEARCH 2, SHORTS_CONTENT_LINKS 1
 
 ## Ghi chú lỗi/thiếu
-- Nguồn lưu lượng 2rmHgD_jimE lỗi: HTTP Error 500: Internal Server Error
 - Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden

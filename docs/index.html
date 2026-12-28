@@ -150,6 +150,7 @@ const ST={
   tested:   ["Render thử xong","var(--ok)"],
   late:     ["Trễ giờ · để Riêng tư","var(--warn)"],
   failed:   ["Lỗi","var(--accent)"],
+  live:     ["Đã công khai","var(--ok)"],
   hold:     ["Giữ lại · QA chưa đạt","var(--accent)"],
   skipped:  ["Đã bỏ","var(--idle)"],
   github:   ["Chuyển GitHub","var(--idle)"],
@@ -229,7 +230,7 @@ function renderJobs(q){
     const vid = x.main_id ? `<a href="https://youtu.be/${x.main_id}" target="_blank">youtu.be/${x.main_id}</a>` : "—";
     const shorts = (x.shorts_at||[]).map((a,i)=>{const id=(x.short_ids||[])[i];return `${fmt(a)}${id?` · <a href="https://youtu.be/${id}" target="_blank">xem</a>`:""}`;}).join("<br>")||"—";
     return `<div class="card">
-      <div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
+      <div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status==="uploaded"&&new Date(x.publish_at)<Date.now()?"live":x.status)}</div>
       <div style="margin-top:6px">${titleBlock(x.ep)}</div>
       ${readBtn((VI[x.ep]||{}).script_vi,(VI[x.ep]||{}).title_vi||x.ep)}
       ${stepper(x)}
@@ -325,7 +326,7 @@ async function load(){
   try{ VI=await j(RAW+"series/episodes_vi.json"); }catch(e){ VI={}; }
   await renderRun();
   renderJobs(q); renderTimeline(q,cal); renderTodo(q); renderStats(q);
-  const ep=((q.jobs||[]).slice().reverse().find(x=>x.status!=="github")||{}).ep;
+  const ep=((q.jobs||[]).slice().reverse().find(x=>!["github","pending","approved","skipped"].includes(x.status))||{}).ep;
   if(ep){ try{ const lg=await t(RAW+`build/auto/${ep}.log`); document.getElementById("log").textContent=lg.trim().split("\n").filter(l=>l.startsWith("[")).slice(-15).join("\n")||"—"; }catch(e){ document.getElementById("log").textContent="Chưa có nhật ký (máy chủ chưa chạy xong lần nào)."; } }
   document.getElementById("upd").textContent="Cập nhật "+new Date().toLocaleTimeString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
 }

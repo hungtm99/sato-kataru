@@ -315,6 +315,8 @@ function renderTodo(q){
     else out.push([x.main_id,`${x.ep}: bật thử nghiệm A/B ảnh bìa`]);
   }
   for(const x of (q.jobs||[]).filter(x=>x.kind!=="short")) (x.short_ids||[]).forEach((id,i)=>{ if(new Date((x.shorts_at||[])[i])>lim) out.push([id,`${x.ep} Short ${i+1}: gắn “Video có liên quan” = tập này`]); });
+  const LINKED=["a8eLUGu3QtI","Su71i6tHkh8","ZZxAUQ1HgEI"]; // đã gắn trong Studio 28/12
+  for(let i=out.length-1;i>=0;i--) if(LINKED.includes(out[i][0])) out.splice(i,1);
   document.getElementById("todo").innerHTML=out.length?out.map(([id,t])=>`<a target="_blank" href="https://studio.youtube.com/video/${id}/edit">${esc(t)} ›</a>`).join(""):'<div class="empty">Không có việc nào.</div>';
 }
 

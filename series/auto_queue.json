@@ -30,6 +30,66 @@
         "2027-01-03T20:00+07:00"
       ],
       "note": ""
+    },
+    {
+      "ep": "s05_shirobai",
+      "kind": "long",
+      "status": "pending",
+      "publish_at": "2027-01-01T18:00+07:00",
+      "shorts_at": [
+        "2027-01-04T20:00+07:00",
+        "2027-01-05T20:00+07:00"
+      ],
+      "note": "nên duyệt trước 12:00 ngày 1/1"
+    },
+    {
+      "ep": "z39_satou",
+      "kind": "short",
+      "status": "pending",
+      "publish_at": "2027-01-04T18:00+07:00",
+      "note": ""
+    },
+    {
+      "ep": "z40_shirobai",
+      "kind": "short",
+      "status": "pending",
+      "publish_at": "2027-01-05T18:00+07:00",
+      "note": ""
+    },
+    {
+      "ep": "z41_nanakusa",
+      "kind": "short",
+      "status": "pending",
+      "publish_at": "2027-01-06T18:00+07:00",
+      "note": ""
+    },
+    {
+      "ep": "z42_daruma",
+      "kind": "short",
+      "status": "pending",
+      "publish_at": "2027-01-07T18:00+07:00",
+      "note": ""
+    },
+    {
+      "ep": "z43_seijin",
+      "kind": "short",
+      "status": "pending",
+      "publish_at": "2027-01-08T18:00+07:00",
+      "note": ""
+    },
+    {
+      "ep": "z44_kagamibiraki",
+      "kind": "short",
+      "status": "pending",
+      "publish_at": "2027-01-09T18:00+07:00",
+      "note": ""
+    },
+    {
+      "ep": "z45_110ban",
+      "kind": "short",
+      "status": "pending",
+      "publish_at": "2027-01-10T18:00+07:00",
+      "note": ""
     }
   ],
   "_gio_dang": "Giờ VN: tập dài và Short 由来 18:00 (20:00 Nhật); Short cắt từ tập dài 20:00 (22:00 Nhật), để hai Short không ra cùng lúc."

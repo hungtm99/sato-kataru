@@ -56,7 +56,7 @@ def banner(fname="banner.png"):
     title = ('<rect x="400" y="292" width="480" height="100" rx="22" fill="#232326"/>'
              '<text x="640" y="360" font-size="52" font-weight="bold" fill="#ffe08a" text-anchor="middle" letter-spacing="2">佐藤くんが語る</text>'
              '<rect x="490" y="404" width="300" height="40" rx="20" fill="#e0a526" stroke="#232326" stroke-width="3"/>'
-             '<text x="640" y="432" font-size="22" font-weight="bold" fill="#232326" text-anchor="middle" letter-spacing="2">ショート毎日更新</text>')
+             '<text x="640" y="432" font-size="22" font-weight="bold" fill="#232326" text-anchor="middle" letter-spacing="2">なるまで図鑑・由来</text>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{R.W}" height="{R.H}" viewBox="0 0 {R.W} {R.H}">'
            f'<defs><clipPath id="band"><rect y="258" width="1280" height="200"/></clipPath></defs>'
            f'{bgsvg}<g clip-path="url(#band)">{g}</g>{title}</svg>')

@@ -17,5 +17,49 @@
       "Ngày nộp đơn nghỉ cho ông trưởng phòng từng nói \"nói mơ thì đi ngủ mà nói\"",
       "Bài huấn luyện khổ nhất của phi hành gia không phải là học về vũ trụ"
     ]
+  },
+  "s05_shirobai": {
+    "title_jp": "「バイクに乗ったこともないのに？」と笑われた警察官→駅伝の先頭を走る白バイ隊員になるまで【アニメ】",
+    "title_vi": "Viên cảnh sát bị cười \"chưa từng lái mô tô mà đòi…?\" → người dẫn đầu đoàn chạy Ekiden đầu năm",
+    "script_vi": "series/vi/s05_shirobai.md",
+    "shorts_vi": [
+      "\"Ai không dựng được xe 300 kg thì không được lái\": bức tường đầu tiên",
+      "Chạy đầu đoàn Ekiden, khó nhất không phải là tốc độ"
+    ]
+  },
+  "z39_satou": {
+    "title_jp": "【由来】佐藤さんはなぜ日本一多い？名字に隠れた「藤」の正体【アニメ】",
+    "title_vi": "Vì sao họ Sato nhiều nhất Nhật Bản? Bí mật chữ \"藤\" trong cái tên",
+    "script_vi": "series/vi/z39.md"
+  },
+  "z40_shirobai": {
+    "title_jp": "【由来】白バイは昔、白くなかった？最初の色は真逆だった【アニメ】",
+    "title_vi": "Xe mô tô cảnh sát (Shirobai) ngày xưa không phải màu trắng? Màu đầu tiên hoàn toàn khác",
+    "script_vi": "series/vi/z40.md"
+  },
+  "z41_nanakusa": {
+    "title_jp": "【由来】七草がゆは胃を休めるため？本当は「人の日」の行事だった【アニメ】",
+    "title_vi": "Cháo thất thảo để dạ dày nghỉ ngơi? Thật ra là nghi lễ của \"Ngày con người\"",
+    "script_vi": "series/vi/z41.md"
+  },
+  "z42_daruma": {
+    "title_jp": "【由来】だるまに手足がないのはなぜ？モデルは「座り続けた人」【アニメ】",
+    "title_vi": "Vì sao Daruma không có tay chân? Nguyên mẫu là \"người ngồi mãi không đứng dậy\"",
+    "script_vi": "series/vi/z42.md"
+  },
+  "z43_seijin": {
+    "title_jp": "【由来】成人式は昔からの伝統？始まりは戦後の小さな町だった【アニメ】",
+    "title_vi": "Lễ thành nhân là truyền thống lâu đời? Bắt đầu từ một thị trấn nhỏ sau chiến tranh",
+    "script_vi": "series/vi/z43.md"
+  },
+  "z44_kagamibiraki": {
+    "title_jp": "【由来】鏡開きはなぜ「割る」と言わない？武士が避けた2つの言葉【アニメ】",
+    "title_vi": "Kagami-biraki: vì sao không nói \"đập\" bánh? Hai từ mà samurai kiêng kỵ",
+    "script_vi": "series/vi/z44.md"
+  },
+  "z45_110ban": {
+    "title_jp": "【由来】110番はなぜ「1・1・0」？最後の0に隠れた工夫【アニメ】",
+    "title_vi": "Vì sao gọi cảnh sát là 1-1-0? Mẹo nhỏ ẩn trong số 0 cuối cùng",
+    "script_vi": "series/vi/z45.md"
   }
 }

@@ -22,6 +22,18 @@ def set_status(video_id, privacy, publish_at=None):
     return f"{s.get('privacyStatus')} {s.get('publishAt', '')}".strip()
 
 
+def set_banner(png):
+    """Đổi ảnh bìa kênh (2560x1440, <6 MB). Giữ nguyên mọi thiết lập nhận diện khác."""
+    _, _, r = U._req("POST", f"{U.UP}/channelBanners/insert?uploadType=media", raw=open(os.path.join(U.ROOT, png), "rb").read(),
+                     headers={"Content-Type": "image/png"})
+    _, _, c = U._req("GET", f"{U.API}/channels?part=brandingSettings&mine=true")
+    ch = c["items"][0]
+    b = ch["brandingSettings"]
+    b.setdefault("image", {})["bannerExternalUrl"] = r["url"]
+    U._req("PUT", f"{U.API}/channels?part=brandingSettings", {"id": ch["id"], "brandingSettings": b})
+    return "đã đổi ảnh bìa kênh"
+
+
 def main():
     if not os.path.exists(OPS):
         return
@@ -35,12 +47,14 @@ def main():
                 op["result"] = set_status(op["video_id"], "public")
             elif op["action"] == "schedule":
                 op["result"] = set_status(op["video_id"], "private", op["at"])
+            elif op["action"] == "banner":
+                op["result"] = set_banner(op["file"])
             else:
                 op["result"] = "không rõ action"
             op["done"] = True
         except SystemExit as e:
             op["result"] = f"lỗi: {str(e)[:200]}"; bad += 1
-        print(op["video_id"], op["action"], "->", op["result"], flush=True)
+        print(op.get("video_id", ""), op["action"], "->", op["result"], flush=True)
         changed = True
     if changed:
         json.dump(d, open(OPS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

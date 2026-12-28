@@ -19,6 +19,8 @@ jobs:
       N: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Duyệt
         env:
           TITLE: ${{ github.event.issue.title }}

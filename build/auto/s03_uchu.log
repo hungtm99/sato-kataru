@@ -221,3 +221,86 @@ QA s03: ĐẠT — sẵn sàng đăng
 Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts  (chữ đăng: posts.txt)
 [2026-12-28 22:49] render xong
 [2026-12-28 22:50] Short: https://youtu.be/EdhEVDOvDGk, https://youtu.be/Sf-NIYyr-kQ, https://youtu.be/euOjMLcUUVQ
+[2026-12-28 23:46] bước lint…
+Kiểm tra kịch bản s03_uchu: 30 cảnh, 105 câu
+  CẢNH BÁO meta: 16 tag — tag là tín hiệu yếu, 15 là đủ; dồn từ khoá vào tiêu đề + 2 dòng đầu mô tả
+  CẢNH BÁO nhịp: câu ở giây ~9 dài ~5.8s (>5.5s) — tách bằng '/' hoặc cắt ngắn: それでも、4,127人が応募して、
+4,125人…
+  CẢNH BÁO nhịp: câu ở giây ~24 dài ~6.3s (>5.5s) — tách bằng '/' hoặc cắt ngắn: しかも、この試験。
+受かっても、宇宙へ行ける
+保…
+  CẢNH BÁO meta: chữ thumbnail lặp từ khoá tiêu đề ['宇宙飛行士'] — thumbnail phải nói điều tiêu đề không nói
+  CẢNH BÁO meta: chữ thumbnail_c lặp từ khoá tiêu đề ['会社員'] — thumbnail phải nói điều tiêu đề không nói
+=> ĐẠT (5 cảnh báo)
+[2026-12-28 23:46] bước giong…
+105 câu, 55 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s03/audio_report.md
+[2026-12-28 23:47] bước render…
+Tập: s03 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: 4 (RAM trống 5381 MB)
+  cảnh 1/30 đã dựng hình (tổng 0.2 phút)
+  cảnh 2/30 đã dựng hình (tổng 0.5 phút)
+  cảnh 3/30 đã dựng hình (tổng 0.9 phút)
+  cảnh 4/30 dùng lại hình (tổng 1.5 phút)
+  cảnh 5/30 dùng lại hình (tổng 1.8 phút)
+  cảnh 6/30 dùng lại hình (tổng 2.4 phút)
+  cảnh 7/30 dùng lại hình (tổng 2.9 phút)
+  cảnh 8/30 dùng lại hình (tổng 3.1 phút)
+  cảnh 9/30 dùng lại hình (tổng 3.2 phút)
+  cảnh 10/30 dùng lại hình (tổng 3.4 phút)
+  cảnh 11/30 dùng lại hình (tổng 3.7 phút)
+  cảnh 12/30 dùng lại hình (tổng 4.1 phút)
+  cảnh 13/30 dùng lại hình (tổng 4.5 phút)
+  cảnh 14/30 dùng lại hình (tổng 4.9 phút)
+  cảnh 15/30 dùng lại hình (tổng 5.6 phút)
+  cảnh 16/30 dùng lại hình (tổng 6.1 phút)
+  cảnh 17/30 dùng lại hình (tổng 6.6 phút)
+  cảnh 18/30 đã dựng hình (tổng 7.5 phút)
+  cảnh 19/30 dùng lại hình (tổng 7.9 phút)
+  cảnh 20/30 dùng lại hình (tổng 8.3 phút)
+  cảnh 21/30 dùng lại hình (tổng 8.5 phút)
+  cảnh 22/30 dùng lại hình (tổng 9.1 phút)
+  cảnh 23/30 đã dựng hình (tổng 9.9 phút)
+  cảnh 24/30 dùng lại hình (tổng 10.1 phút)
+  cảnh 25/30 dùng lại hình (tổng 10.3 phút)
+  cảnh 26/30 dùng lại hình (tổng 10.5 phút)
+  cảnh 27/30 dùng lại hình (tổng 10.6 phút)
+  cảnh 28/30 dùng lại hình (tổng 10.8 phút)
+  cảnh 29/30 dùng lại hình (tổng 11.1 phút)
+  cảnh 30/30 dùng lại hình (tổng 11.3 phút)
+Độ to: -14.9 LUFS, đỉnh -1.7 dBTP
+
+OK series/episodes/s03_uchu/output/s03_1080p.mp4  11.3 phút  30 cảnh (25 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/s03_uchu/output/youtube.txt + thumbnail.png
+[2026-12-28 23:51] bước am_luong…
+s03: -15.0 LUFS, đỉnh -1.7 dBTP
+s03: -14.1 LUFS, đỉnh -0.9 dBTP
+[2026-12-28 23:51] bước pack…
+Gói đăng YouTube: series/episodes/s03_uchu/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-28 23:51] bước qa…
+QA s03: ĐẠT — sẵn sàng đăng
+
+  ✓ Khung hình 1920x1080
+  ✓ Độ dài 11:17 (≥8:00 để đặt quảng cáo giữa video)
+  ✓ Tiếng/hình lệch 0.09s
+  ✓ Độ to -14.1 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -0.9 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit giọng là VOICEVOX (không phải bản nháp)
+  ✓ Credit đủ giọng
+  ✓ 13 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 44 ký tự
+  ✓ Mô tả 1373 ký tự (≤5000)
+  ✓ Tag 124 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 240 KB
+[2026-12-28 23:52] bước shorts…
+  ~ Short 1: 12s < 26s -> lùi điểm đầu, thành 30s
+  Short 1: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts/s03_s1.mp4  29.9s
+  ~ Short 2: 7s < 26s -> lùi điểm đầu, thành 29s
+  Short 2: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts/s03_s2.mp4  29.1s
+  ~ Short 3: 11s < 26s -> lùi điểm đầu, thành 30s
+  Short 3: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts/s03_s3.mp4  30.6s
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts  (chữ đăng: posts.txt)
+[2026-12-28 23:53] render xong
+[2026-12-28 23:53] video: https://youtu.be/kWBvxlZnONA (hẹn 2026-12-30T18:00+07:00)
+[2026-12-28 23:53] Short: https://youtu.be/EdhEVDOvDGk, https://youtu.be/Sf-NIYyr-kQ, https://youtu.be/uKkYHTF3DDw

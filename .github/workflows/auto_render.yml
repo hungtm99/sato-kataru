@@ -66,6 +66,16 @@ jobs:
           printf '%s' "$CS" > secrets/client_secret.json
           printf '%s' "$TK" > secrets/yt_upload_token.json
 
+      - name: Lấy lại video đã render ở lần chạy trước (nếu có)
+        if: steps.check.outputs.todo == 'yes'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            series/episodes/*/output
+            build
+          key: render-${{ github.run_id }}
+          restore-keys: render-
+
       - name: Chờ VOICEVOX sẵn sàng
         if: steps.check.outputs.todo == 'yes'
         run: |
@@ -77,6 +87,15 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python engine/auto_pipeline.py
+
+      - name: Giữ video đã render cho lần chạy sau
+        if: always() && steps.check.outputs.todo == 'yes'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            series/episodes/*/output
+            build
+          key: render-${{ github.run_id }}
 
       - name: Lưu video làm bản tải về (7 ngày)
         if: always() && steps.check.outputs.todo == 'yes'

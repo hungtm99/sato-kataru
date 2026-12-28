@@ -100,9 +100,38 @@ def render(q, j):
     j["status"] = "rendered"; j["note"] = ""; log(ep, "render xong"); save(q)
 
 
+def _has_keys():
+    sec = os.path.join(ROOT, "secrets")
+    return all(os.path.exists(os.path.join(sec, f)) and os.path.getsize(os.path.join(sec, f)) > 10
+               for f in ("client_secret.json", "yt_upload_token.json"))
+
+
+def _shift_if_late(j):
+    """Không kịp giờ thì dời sang ngày hôm sau cùng giờ (Short dời theo)."""
+    at = j.get("publish_at")
+    if not at:
+        return False
+    moved = False
+    while datetime.fromisoformat(at) < now() + timedelta(minutes=30):
+        at = (datetime.fromisoformat(at) + timedelta(days=1)).isoformat(timespec="minutes"); moved = True
+    if moved:
+        days = (datetime.fromisoformat(at) - datetime.fromisoformat(j["publish_at"])).days
+        j["publish_at"] = at
+        j["shorts_at"] = [(datetime.fromisoformat(a) + timedelta(days=days)).isoformat(timespec="minutes")
+                          for a in j.get("shorts_at", [])]
+        log(j["ep"], f"không kịp giờ cũ, dời sang {at}")
+    return moved
+
+
 def upload(q, j):
-    import yt_upload as U
     ep = j["ep"]
+    if not _has_keys():
+        j["note"] = "đã render, chờ khoá YouTube (Secrets) để đăng"; log(ep, j["note"]); save(q); return
+    import glob
+    if not glob.glob(os.path.join(ROOT, "series", "episodes", ep + "*", "output", "*_1080p.mp4")):
+        j["status"] = "approved"; j["note"] = "mất video đã render, render lại"; log(ep, j["note"]); save(q); return
+    import yt_upload as U
+    _shift_if_late(j)
     at = j.get("publish_at")
     late = (not at) or datetime.fromisoformat(at) < now() + timedelta(minutes=30)
     try:

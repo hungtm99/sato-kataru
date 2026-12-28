@@ -157,6 +157,42 @@
       "note": "người dùng xác nhận xoá hẳn 28/12 22:54",
       "done": true,
       "result": "đã xoá: 外に出られない1週間…宇宙飛行士の最終試験で、エリートの班が崩れた【アニメ】 #Shorts"
+    },
+    {
+      "video_id": "kWBvxlZnONA",
+      "action": "update",
+      "thumb": "series/channel/covers/s03_uchu.jpg",
+      "done": false
+    },
+    {
+      "video_id": "I9O0IbakbB8",
+      "action": "unschedule",
+      "note": "bản cũ s03, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "euOjMLcUUVQ",
+      "action": "unschedule",
+      "note": "bản cũ s03, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "EdhEVDOvDGk",
+      "action": "update",
+      "desc_replace": [
+        "I9O0IbakbB8",
+        "kWBvxlZnONA"
+      ],
+      "done": false
+    },
+    {
+      "video_id": "Sf-NIYyr-kQ",
+      "action": "update",
+      "desc_replace": [
+        "I9O0IbakbB8",
+        "kWBvxlZnONA"
+      ],
+      "done": false
     }
   ]
 }

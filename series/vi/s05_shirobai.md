@@ -1,6 +1,6 @@
 # Leo 8 bậc cảnh sát mô tô trắng (Shirobai)
-**Tiêu đề Nhật:** 白バイ警察官の階級を8段のぼってみた…手当は1日560円、出世すると降ろされる？【アニメ】
-**Tiêu đề Việt:** Leo thử 8 bậc cảnh sát mô tô trắng… phụ cấp 560 yên/ngày, thăng chức là bị cho xuống xe?
+**Tiêu đề Nhật:** 白バイ警察官の階級を8段のぼってみた…出世すると、バイクを降ろされる？【アニメ】
+**Tiêu đề Việt:** Leo thử 8 bậc cảnh sát mô tô trắng… thăng chức là bị cho xuống xe?
 > Lên sóng 1/1, một ngày trước giải chạy tiếp sức đại học (2–3/1). Viết lại 28/12 theo dạng leo cấp bậc. Nhân vật và sự cố là hư cấu; lương, phụ cấp, điều kiện thăng cấp có nguồn trong mô tả.
 
 ## Mở đầu

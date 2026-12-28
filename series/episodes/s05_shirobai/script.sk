@@ -26,7 +26,7 @@ N 佐藤 deadpan close >N deadpan: この夜のせいで、あなたは/白バ�
 N 佐藤 worry push >N worry: 階級は、上がっていく。/でも、上がりすぎると、/バイクを降ろされる。
 !title 佐藤くんが語る 階級図鑑|全8段|白バイ警察官
 N 佐藤 normal wide: いちばん下から、8段。/給料と、代償を見ていこう。
-N 佐藤 happy front >N deadpan: 給料や手当は、調べた本物。/あなたの物語は、作り話です。
+N 佐藤 happy front >N deadpan: 1日560円の手当も、/調べた本物の数字。/あなたの物語は、作り話です。
 
 # ───────── LEVEL 1
 @scene zk_drill_yard day 佐藤:330 黒川:960 | LEVEL1 警察学校の巡査

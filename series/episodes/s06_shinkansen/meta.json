@@ -65,7 +65,8 @@
     "bgcol": [
       "#2b7a8c",
       "#07202b"
-    ]
+    ],
+    "w_bottom": 1210
   },
   "thumbnail_b": {
     "style": "level",

@@ -160,6 +160,10 @@ def _check_extra(ep_dir, src, scenes, narr):
             warns.append(f"meta: chữ {k} lặp từ khoá tiêu đề {dup} — thumbnail phải nói điều tiêu đề không nói")
     # 1b) Short phải dừng TRƯỚC lời giải để kéo người sang tập dài (28 ngày tới 27/12: 22.000 lượt Short -> 2 lượt tập dài)
     for i, sh in enumerate(m.get("shorts") or [], 1):
+        for kk in ("from", "to"):
+            nn = lambda t: re.sub(r"[/\n|]", "", t or "")
+            if not any(nn(sh.get(kk)) and nn(sh.get(kk)) in nn(l.get("text")) for sc in scenes for l in sc["lines"]):
+                errs.append(f"meta: Short {i}: không câu nào chứa '{sh.get(kk)}' ({kk})")
         if not sh.get("cliff"):
             warns.append(f"meta: Short {i} thiếu 'cliff' (câu hỏi bỏ lửng) — 'to' phải dừng trước câu trả lời")
     # 1c) góc kể: tiêu đề chỉ có "làm sao để thành…" không có video nào nổi trội trong ngách (khảo sát 28/12)

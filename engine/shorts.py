@@ -48,9 +48,13 @@ def _timeline(ep_dir, ep):
     return rows, t0
 
 
+def _norm(t):
+    return t.replace("/", "").replace("\n", "").replace("|", "")
+
+
 def _find(rows, needle, after=0.0):
     for a, b, txt in rows:
-        if a >= after - 0.01 and needle in txt.replace("/", ""):
+        if a >= after - 0.01 and _norm(needle) in _norm(txt):
             return a, b
     sys.exit(f"Không tìm thấy câu chứa '{needle}' trong kịch bản")
 
@@ -58,8 +62,14 @@ def _find(rows, needle, after=0.0):
 MIN_S, MAX_S = 20.0, 58.0
 
 
-def _fit(rows, a, b, total, k):
+def _fit(rows, a, b, total, k, cliff=False):
     """Co/giãn đoạn cắt về 20–58 giây, luôn dừng ở ranh giới câu -> không cắt ngang lời thoại."""
+    if cliff and b - a < 26:      # có câu hỏi bỏ lửng: KHÔNG nối về sau (sẽ lộ lời giải), lùi điểm đầu về trước
+        st = [x for x, _, t in rows if x < a and t and b - x <= MAX_S]
+        ok = [x for x in st if b - x >= 26]
+        na = max(ok) if ok else (min(st) if st else a)
+        print(f"  ~ Short {k}: {b-a:.0f}s < 26s -> lùi điểm đầu, thành {b-na:.0f}s")
+        a = max(0, na - 0.1)
     if b - a > MAX_S:
         ends = [y for _, y, _ in rows if a < y <= a + MAX_S]
         nb = (max(ends) + 0.4) if ends else (a + MAX_S)
@@ -166,8 +176,8 @@ def main(arg):
     for k, s in enumerate(cfg, 1):
         a, _ = _find(rows, s["from"])
         _, b = _find(rows, s["to"], after=a)
-        a, b = max(0, a - 0.25), min(total, b + 0.4)
-        a, b = _fit(rows, a, b, total, k)
+        a, b = max(0, a - 0.25), min(total, b + (0.0 if s.get("cliff") else 0.4))
+        a, b = _fit(rows, a, b, total, k, bool(s.get("cliff")))
         png = os.path.join(out, f"_ov{k}.png")
         _overlay(png, s.get("hook", ""), "続きは本編で")
         cta_png = os.path.join(out, f"_cta{k}.png")

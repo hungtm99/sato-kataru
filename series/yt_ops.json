@@ -80,6 +80,42 @@
       "note": "dạng leo cấp bậc, người dùng yêu cầu 28/12",
       "done": true,
       "result": "đã đổi tiêu đề, đã đổi ảnh bìa"
+    },
+    {
+      "video_id": "R_ymyCjRORs",
+      "action": "unschedule",
+      "note": "s03 bản cũ: huỷ hẹn giờ, giữ Riêng tư, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "09svpAKMCW0",
+      "action": "unschedule",
+      "note": "Short cũ: huỷ hẹn giờ, giữ Riêng tư, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "r0DT4b4Lp-g",
+      "action": "unschedule",
+      "note": "Short cũ: huỷ hẹn giờ, giữ Riêng tư, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "1pPTWOzNPAk",
+      "action": "unschedule",
+      "note": "Short cũ: huỷ hẹn giờ, giữ Riêng tư, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "Ijpihpzlg0U",
+      "action": "unschedule",
+      "note": "Short 1 cắt lộ lời giải: huỷ hẹn giờ, giữ Riêng tư, chờ người dùng cho xoá",
+      "done": false
+    },
+    {
+      "video_id": "I9O0IbakbB8",
+      "action": "playlist",
+      "name": "佐藤くんが語る 〇〇になるまで図鑑",
+      "done": false
     }
   ]
 }

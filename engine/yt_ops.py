@@ -65,6 +65,8 @@ def main():
                 op["result"] = set_status(op["video_id"], "private", op["at"])
             elif op["action"] == "unschedule":          # huỷ giờ đăng, giữ Riêng tư (không xoá)
                 op["result"] = set_status(op["video_id"], "private")
+            elif op["action"] == "playlist":
+                U.add_to_playlist(op["video_id"], op["name"]); op["result"] = "đã thêm vào danh sách phát"
             elif op["action"] == "update":
                 op["result"] = update_video(op["video_id"], op.get("title"), op.get("thumb"))
             elif op["action"] == "banner":

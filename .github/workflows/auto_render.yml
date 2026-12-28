@@ -91,7 +91,9 @@ jobs:
           PYTHONUNBUFFERED: "1"
           TZ: Asia/Ho_Chi_Minh
           STOP_VOICEVOX_CMD: docker stop $(docker ps -q --filter ancestor=voicevox/voicevox_engine:cpu-latest)
-        run: python engine/auto_pipeline.py
+        run: |
+          rm -f build/auto/lock
+          python engine/auto_pipeline.py
 
       - name: Giữ video đã render cho lần chạy sau
         if: always() && steps.check.outputs.todo == 'yes'

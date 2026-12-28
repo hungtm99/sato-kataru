@@ -1,0 +1,18 @@
+{
+  "_huong_dan": "Claude ghi tập đã duyệt vào đây với status approved. pending = chờ bạn duyệt (máy bỏ qua). Trạng thái do máy cập nhật: rendering, rendered, uploaded, late, failed.",
+  "jobs": [
+    {
+      "ep": "s04_kenji",
+      "status": "test",
+      "publish_at": "2026-12-28T20:00+07:00",
+      "shorts_at": [
+        "2026-12-29T12:00+07:00",
+        "2026-12-30T12:00+07:00",
+        "2026-12-31T12:00+07:00"
+      ],
+      "main_id": null,
+      "short_ids": [],
+      "note": "render thử trên GitHub; tập hôm nay đăng từ laptop"
+    }
+  ]
+}

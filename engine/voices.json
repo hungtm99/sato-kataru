@@ -1,0 +1,246 @@
+{
+  "_ghi_chu": "engine=voicevox: dung VOICEVOX (cong 50021). Ten giong ghi o 'name'. Xem danh sach: python engine\\voices.py --list. Nghe thu: voice_test.bat. Doi sac thai: \"styles\": {\"angry\": \"ten style\"}. openjtalk chi la giong nhap du phong.",
+  "engine": "voicevox",
+  "voicevox_url": "http://127.0.0.1:50021",
+  "reading": {
+    "会社の佐藤くん": "かいしゃのさとうくん",
+    "佐藤くんが語る": "さとうくんがかたる",
+    "権田": "ゴンダ",
+    "黒川": "クロカワ",
+    "鬼頭": "キトウ",
+    "白石": "シライシ",
+    "定時": "ていじ",
+    "手柄": "てがら",
+    "黒川くん": "クロカワクン",
+    "黒川さん": "クロカワサン",
+    "黒川ーっ": "クロカワーッ",
+    "搾取": "さくしゅ",
+    "までに出せ": "までにだせ",
+    "工場に通った": "こうじょうにかよった",
+    "何でも": "なんでも",
+    "少なっ": "すくなっ",
+    "お供": "おとも",
+    "あるはら": "アルハラ",
+    "12月11日": "じゅうにがつじゅういちにち",
+    "18時半": "じゅうはちじはん",
+    "18時": "じゅうはちじ",
+    "19時": "じゅうくじ",
+    "十五年": "じゅうごねん",
+    "3件": "さんけん",
+    "一行": "いちぎょう",
+    "明後日": "あさって",
+    "5,000円": "ごせんえん",
+    "月次": "げつじ",
+    "仕訳": "しわけ",
+    "借方": "かりかた",
+    "貸方": "かしかた",
+    "但し書き": "ただしがき",
+    "出世図鑑": "しゅっせずかん",
+    "3分の1": "さんぶんのいち",
+    "長ければ": "ながければ",
+    "癖だった": "くせだった",
+    "いた会社": "いたかいしゃ",
+    "〇〇になるまで図鑑": "まるまるになるまでずかん",
+    "運盛り": "うんもり",
+    "陰と陽": "いんとよう",
+    "年神様": "としがみさま",
+    "二十四節気": "にじゅうしせっき",
+    "七十二候": "しちじゅうにこう",
+    "御年魂": "おとしだま",
+    "予知夢": "よちむ"
+  },
+  "models": {
+    "mei": "assets/voices/mei_normal.htsvoice",
+    "tohoku": {
+      "neutral": "assets/voices/tohoku-f01-neutral.htsvoice",
+      "angry": "assets/voices/tohoku-f01-angry.htsvoice",
+      "happy": "assets/voices/tohoku-f01-happy.htsvoice",
+      "sad": "assets/voices/tohoku-f01-sad.htsvoice"
+    }
+  },
+  "emotion_style": {
+    "normal": "neutral",
+    "shock": "neutral",
+    "angry": "angry",
+    "happy": "happy",
+    "smirk": "happy",
+    "sad": "sad",
+    "fake_sad": "sad",
+    "worry": "sad",
+    "deadpan": "neutral"
+  },
+  "emotion_tweak": {
+    "angry": {
+      "speed": 1.08,
+      "half_tone": 1.0,
+      "volume": 0.95,
+      "intonation": 1.15
+    },
+    "shock": {
+      "speed": 1.06,
+      "half_tone": 1.5,
+      "volume": 1.0
+    },
+    "sad": {
+      "speed": 0.9,
+      "half_tone": -0.5,
+      "volume": 0.85
+    },
+    "worry": {
+      "speed": 0.95,
+      "half_tone": 0.0,
+      "volume": 0.9
+    },
+    "fake_sad": {
+      "speed": 0.95,
+      "half_tone": 0.0,
+      "volume": 0.9
+    },
+    "smirk": {
+      "speed": 0.95,
+      "half_tone": -0.5,
+      "volume": 0.95,
+      "intonation": 0.9
+    },
+    "happy": {
+      "speed": 1.04,
+      "half_tone": 1.0,
+      "volume": 1.0
+    },
+    "whisper": {
+      "speed": 0.92,
+      "half_tone": 0.0,
+      "volume": 0.65
+    },
+    "deadpan": {
+      "speed": 0.98,
+      "half_tone": -0.5,
+      "volume": 0.95
+    }
+  },
+  "characters": {
+    "sato": {
+      "openjtalk": {
+        "model": "mei",
+        "half_tone": -9,
+        "formant": 0.82,
+        "speed": 1.0
+      },
+      "voicevox": {
+        "name": "玄野武宏",
+        "speedScale": 1.0,
+        "pitchScale": 0.03,
+        "intonationScale": 1.1,
+        "styles": {
+          "worry": "ノーマル",
+          "smirk": "ノーマル"
+        }
+      },
+      "gain": 1.12
+    },
+    "gonda": {
+      "openjtalk": {
+        "model": "tohoku",
+        "half_tone": -12,
+        "formant": 0.76,
+        "speed": 1.08
+      },
+      "voicevox": {
+        "name": "青山龍星",
+        "speedScale": 1.0,
+        "pitchScale": 0.0,
+        "intonationScale": 1.35,
+        "styles": {
+          "angry": "熱血",
+          "worry": "不機嫌",
+          "whisper": "囁き"
+        }
+      },
+      "gain": 0.9
+    },
+    "kurokawa": {
+      "openjtalk": {
+        "model": "tohoku",
+        "half_tone": -8,
+        "formant": 0.84,
+        "speed": 1.02
+      },
+      "voicevox": {
+        "name": "剣崎雌雄",
+        "speedScale": 1.0,
+        "pitchScale": 0.05,
+        "intonationScale": 1.3
+      },
+      "gain": 1.0
+    },
+    "shiraishi": {
+      "openjtalk": {
+        "model": "tohoku",
+        "half_tone": 1,
+        "formant": 1.0,
+        "speed": 1.12
+      },
+      "voicevox": {
+        "name": "冥鳴ひまり",
+        "speedScale": 1.06,
+        "pitchScale": 0.0,
+        "intonationScale": 0.85
+      },
+      "gain": 0.62
+    },
+    "kito": {
+      "openjtalk": {
+        "model": "tohoku",
+        "half_tone": -4,
+        "formant": 0.93,
+        "speed": 0.95
+      },
+      "voicevox": {
+        "name": "九州そら",
+        "speedScale": 1.08,
+        "pitchScale": -0.05,
+        "intonationScale": 1.25,
+        "styles": {
+          "angry": "ツンツン",
+          "smirk": "ノーマル",
+          "happy": "ノーマル",
+          "whisper": "ささやき"
+        }
+      },
+      "gain": 0.95
+    },
+    "N": {
+      "openjtalk": {
+        "model": "mei",
+        "half_tone": -10,
+        "formant": 0.82,
+        "speed": 0.9
+      },
+      "voicevox": {
+        "name": "玄野武宏",
+        "speedScale": 0.93,
+        "pitchScale": 0.01,
+        "intonationScale": 0.9,
+        "styles": {
+          "sad": "悲しみ",
+          "happy": "ノーマル"
+        }
+      },
+      "gain": 1.1
+    }
+  },
+  "pace": {
+    "_ghi_chu": "Nhịp video. voice_speed: tốc độ đọc chung. gap_*: giây nghỉ sau câu. Các mục còn lại: thời lượng (giây) hoặc hệ số (scale).",
+    "voice_speed": 1.04,
+    "gap_end": 0.4,
+    "gap_mid": 0.22,
+    "react": 0.9,
+    "caption": 1.1,
+    "title": 3.0,
+    "move": 0.9,
+    "se_only": 0.5,
+    "show_scale": 0.9,
+    "pause_scale": 0.75
+  },
+  "_ghi_chu_am_thanh": "2026-11-27 vòng 4 (đạo diễn âm thanh): gain theo nhân vật, angry/smirk intonation, whisper 0.65, tốc độ kito/kurokawa/gonda, tên viết katakana để không bị tách cụm"
+}

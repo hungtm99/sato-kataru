@@ -1,0 +1,8 @@
+secrets/
+build/*
+!build/auto/
+build/auto/lock
+series/episodes/*/output/
+__pycache__/
+*.pyc
+voice_test/

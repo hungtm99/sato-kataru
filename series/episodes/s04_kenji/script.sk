@@ -1,0 +1,216 @@
+# 〇〇になるまで図鑑 「検事になるまでの8つのステップ」 ※全編ナレーション（佐藤の語り）。会話なし。
+# 主人公「あなた」を佐藤が演じる。人物・事務所・事件は架空。実在の検事の名前は出さない。
+# 任官後の歩み（東京→大阪→新潟の地検→大規模庁）は、法務省が公開している、ある検事の経歴をもとにした（名前は伏せる）。
+# 数字は令和7年司法試験・令和7年予備試験・第78期検事任官（令和8年3月）・令和7年版犯罪白書など（出典は meta.json【参考】）。
+# 人物の線：黒川＝予備試験組の同期（「検事？ 給料なら事務所だろ」→ 大手事務所へ → STEP7 で弁護人として法廷で再会）
+#           鬼頭＝検察修習の指導検事（「君、検事に向いているかもね」）／研修の教官
+#           権田＝模擬取り調べで被疑者を演じる教官 → STEP8 で特捜部の部長
+#           白石＝立会事務官（あなたの相棒、いつも冷静）
+# 語りの声：「>N <表情>」= VOICEVOX の語りの感情。deadpan 決め台詞 / worry 緊張 / happy 喜び。
+
+@scene zk_courtroom day 佐藤:640 | オープニング
+!narration light
+!style 佐藤 mid
+!act 佐藤 podium
+!bgm tension
+N 佐藤 deadpan close push >N deadpan: 起訴するか、しないか。
+!caption ある法廷
+N 佐藤 normal wide >N deadpan: それを決められるのは、/原則として、/検察官だけだ。
+N 佐藤 worry close >N worry: 令和6年、検察が処理した/被疑者は、約78万人。
+N 佐藤 normal push >N deadpan: 起訴されたのは、そのうち/約3割だった。
+N 佐藤 deadpan front >N deadpan: 人の人生を左右する、/この強い権限。
+!pause 0.5
+!title 佐藤くんが語る 〇〇になるまで図鑑|8つのステップ|検事になるまで
+
+@scene zk_stairs_kenji day 佐藤:400 | 検事への階段
+!style 佐藤 base
+!act 佐藤 present
+!bgm calm
+N 佐藤 normal wide >N deadpan: でも、毎年検事になれるのは、/たった70人ほど。
+N 佐藤 worry close >N worry: 司法試験に受かった人でも、/およそ20人に1人だ。
+N 佐藤 normal push >N deadpan: そこへ、あなたが/上っていく8つの段。/ドラマとは少し違う、リアルを見ていこう。
+
+# ───────── STEP 1
+@scene zk_campus day 佐藤:330 黒川:960 | STEP1 入口は2つ
+!style 佐藤 student
+!style 黒川 student
+!act 佐藤 book
+!act 黒川 stand
+!title STEP 1|大学2年・20歳|入口を選ぶ
+!show doc 司法試験を受ける道|①法科大学院を出る（2〜3年）|②予備試験に受かる|★予備試験は誰でも受けられる
+N 佐藤 normal wide >N deadpan: 大学2年の春。/友達が就活の話をする中、/あなたは六法を開いた。
+N 佐藤 normal close: 司法試験を受けるには、/2つの道がある。
+N 佐藤 normal explain: 1つは、法科大学院。/大学を出たあと、/2年か3年、法律を学ぶ道。
+N >黒川 smirk >佐藤 worry two >N deadpan: もう1つが、予備試験。/同じゼミの秀才は、/こっちを選んだ。
+N 佐藤 shock close push >N worry: その最終合格率は、/3.64%。/100人受けて、4人も残らない。
+
+@scene zk_home_night night 佐藤:640 |
+!style 佐藤 base
+!act 佐藤 desk
+!show doc 予備試験（令和7年）|短答式　22.10%|★論文式　17.44%|口述式　98.91%|最終合格　452人
+N 佐藤 worry wide >N worry: 試験は、短答、論文、口述の3段階。/最大の壁は、論文式だ。
+N 佐藤 normal desk push >N deadpan: あなたは、法科大学院へ進むと決めた。/遠回りでも、/確実に力をつける道を。
+
+# ───────── STEP 2
+@scene zk_exam_hall day 佐藤:330 鬼頭:970 | STEP2 司法試験
+!style 佐藤 student
+!act 佐藤 study
+!act 鬼頭 clipboard
+!bgm tension
+!title STEP 2|法科大学院・24歳|司法試験
+N 佐藤 worry wide >N worry: 夏の5日間。/何時間も、ひたすら/答案を書き続ける。
+N 佐藤 worry study close: まずは短答式で、足切り。/令和7年、短答を越えたのは/2,902人。
+N >鬼頭 deadpan >佐藤 worry two: 論文式が採点されるのは、/ここを越えた人だけだ。
+
+@scene zk_home_night night 佐藤:640 |
+!style 佐藤 base
+!act 佐藤 type
+!caption 11月　合格発表
+!show doc 司法試験（令和7年）|合格者　1,581人|合格率　41.2%|★予備試験組　90.68%|法科大学院修了者　21.91%
+N 佐藤 normal wide >N deadpan: 合格率は、41.2%。/半分近く受かる…と思うだろう。
+N 佐藤 worry push >N worry: でも、予備試験組は90.68%。/法科大学院を修了した人は、/21.91%だった。
+N 佐藤 shock close push >N happy: 画面に、自分の番号を見つけた。/あなたは、しばらく/声が出なかった。
+N 佐藤 happy front >N happy: 合格者の平均年齢は、26.8歳。/20代を、条文にささげた人たちだ。
+
+# ───────── STEP 3
+@scene zk_kenji_office day 佐藤:330 鬼頭:960 | STEP3 司法修習
+!style 佐藤 rookie
+!act 佐藤 document
+!act 鬼頭 stand
+!bgm calm
+!title STEP 3|司法修習・25歳|約1年の修行
+!show doc 司法修習|期間　約1年|裁判・検察・弁護を2か月ずつ|★給付金　月13万5,000円
+N 佐藤 normal wide >N deadpan: 合格しても、まだ法律家ではない。/待っているのは、/約1年の司法修習。
+N 佐藤 normal explain: 裁判所、検察庁、法律事務所。/4つの分野を、2か月ずつ回り、/本物の事件記録に触れる。
+N 佐藤 fake_sad close >N worry: 給付金は、月13万5,000円。/エリートの卵の、/なかなか切ない月収だ。
+N >鬼頭 normal >佐藤 normal two: 検察修習の2か月。/指導役の検事が、/取り調べの記録を見せてくれた。
+!pause 0.5
+N >鬼頭 smirk close >N deadpan: 「君、検事に/向いているかもしれないね」
+
+@scene zk_campus night 佐藤:330 黒川:960 |
+!style 佐藤 rookie
+!style 黒川 mid
+!act 佐藤 stand
+!act 黒川 stand
+N >黒川 smirk arms_crossed >佐藤 worry two >N deadpan: 予備試験組の同期は、笑った。/「検事？/給料なら、事務所だろ」
+N 佐藤 deadpan close push >N deadpan: あなたは、何も言い返さなかった。/もう、心は決まっていた。
+
+# ───────── STEP 4
+@scene zk_exam_hall day 佐藤:640 | STEP4 二回試験
+!style 佐藤 rookie
+!act 佐藤 study
+!bgm tension
+!title STEP 4|修習の最後・26歳|二回試験と任官
+!show doc 二回試験|民事裁判・刑事裁判・検察|民事弁護・刑事弁護|★5日間・1日1科目
+N 佐藤 worry wide >N worry: 修習の最後に待つのが、/通称「二回試験」。
+N 佐藤 worry study close: 5日間、1日1科目。/ほぼ丸一日かけて、/答案を書く。
+N 佐藤 normal push >N deadpan: 第70期から76期まで、/採用者1万178人のうち、/不合格は68人。
+N 佐藤 shock close >N worry: ほとんどが受かる試験。/だからこそ、落ちたら…/想像したくもない。
+
+@scene zk_hq_lobby day 佐藤:330 白石:960 |
+!style 佐藤 rookie
+!style 白石 rookie
+!act 佐藤 stand
+!act 白石 stand
+!bgm triumph
+!caption 3月　任官
+!show doc 第78期 検事任官（令和8年3月）|任官者　68人|★女性　48.5%|平均年齢　26.3歳
+N 佐藤 happy wide >N happy: そして3月。/ついに、検事に任官した。
+N >白石 normal >佐藤 happy two: 同じ期の任官者は、68人。/半分近くが、女性だった。
+N 佐藤 normal close push >N deadpan: 平均年齢は、26.3歳。/ここから、/本当のスタートだ。
+
+# ───────── STEP 5
+@scene zk_interrogation day 権田:320 佐藤:960 | STEP5 新任検事
+!style 佐藤 rookie
+!act 権田 stand
+!act 佐藤 document
+!bgm tension
+!title STEP 5|1年目・26歳|新任検事
+!show doc 新任検事研修|期間　約6週間|講義・事件記録の演習|★模擬の取り調べ
+N 佐藤 normal wide >N deadpan: まずは、約6週間の研修。/模擬の取り調べでは、/教官が、本気で被疑者を演じる。
+N >権田 angry point >佐藤 shock two shake >N worry: 怒鳴り、ごまかし、黙り込む。/あなたの質問は、/何度も空回りした。
+N 佐藤 worry close +sweat >N worry: 何をどう聞くか。/それを選び抜く力が、/検事の武器になる。
+
+@scene zk_kenji_office day 佐藤:330 白石:960 |
+!style 佐藤 rookie
+!act 佐藤 document
+!act 白石 type
+!bgm calm
+!caption 1年目　東京の地検
+N 佐藤 normal wide >N deadpan: 多くの新人は、/まず東京の地検に配属される。
+N 佐藤 normal explain: 仕事は大きく2つ。/事件を調べる「捜査」と、/裁判で証明する「公判」。
+N >白石 deadpan >佐藤 normal two >N deadpan: 隣で支えるのは、立会事務官。/いわば、検事の相棒だ。
+N 佐藤 worry close push >N worry: 今は、取り調べを録音・録画する/仕組みもある。/一言一言が、記録に残る。
+N 佐藤 fake_sad wide >N deadpan: ドラマの決めゼリフより、/地道な書類との戦いが、/あなたを待っていた。
+
+# ───────── STEP 6
+@scene zk_home_night night 佐藤:640 | STEP6 全国の地検へ
+!style 佐藤 mid
+!act 佐藤 box
+!bgm calm
+!title STEP 6|2〜3年目・27歳|新任明け検事
+N 佐藤 normal wide >N deadpan: 2年目からは、/「新任明け検事」。/東京を離れ、全国の地検へ。
+N 佐藤 worry box close >N worry: 辞令ひとつで、/知らない町へ引っ越す。/これが、検事の日常だ。
+!show doc ある検事の歩み（法務省の公開情報より）|平成28年　任官|東京地検|大阪地検|★新潟地検|→ 大規模庁へ
+N 佐藤 normal push >N deadpan: ある実在の検事の経歴を、/名前は伏せて見てみよう。/任官後、東京、大阪、新潟。
+
+@scene zk_kenji_office night 佐藤:330 白石:960 |
+!style 佐藤 mid
+!act 佐藤 desk
+!act 白石 type
+N 佐藤 normal wide: 大きな庁と、小さな庁。/その両方で、/経験を積んでいく。
+N 佐藤 worry desk close >N worry: 警察から届く事件を、1件ずつ。/起訴か、不起訴かを/判断していく。
+N >白石 normal >佐藤 worry two >N worry: ある夜、あなたは、/証拠が足りない事件を前に、/遅くまで悩んだ。
+N 佐藤 deadpan close push >N deadpan: 起訴猶予、嫌疑不十分。/不起訴にも、/いくつもの理由がある。
+
+# ───────── STEP 7
+@scene zk_courtroom day 佐藤:330 黒川:960 | STEP7 A庁検事
+!style 佐藤 mid
+!style 黒川 manager
+!act 佐藤 podium
+!act 黒川 document
+!bgm tension
+!title STEP 7|4〜5年目・30歳|A庁検事
+N 佐藤 normal wide >N deadpan: 4年目と5年目は、/「A庁検事」。/東京や大阪などの大きな庁で、2年間。
+N 佐藤 worry close >N worry: 殺人や強盗致傷などの/重大事件を、主任として/担当することもある。
+N >黒川 smirk >佐藤 shock two >N worry: その日、弁護人の席にいたのは、/あの同期だった。
+N 佐藤 normal explain >N deadpan: 裁判員裁判では、/市民にも伝わる言葉で、/証拠を説明しなければならない。
+N >黒川 worry close >N deadpan: 判決のあと、同期が/ぽつりと言った。/「…やりにくい相手に、なったな」
+
+@scene zk_kenji_office day 佐藤:330 鬼頭:960 |
+!style 佐藤 mid
+!act 佐藤 box
+!act 鬼頭 stand
+N 佐藤 normal wide: 先輩が担当する、/複雑な経済事件に、/応援で入ることもある。
+N 佐藤 normal close push >N deadpan: 任官からの5年間は、/検事の「指導・育成期間」。
+N >鬼頭 happy >佐藤 happy two >N happy: ここを終えて、ようやく/一人前と見られるのだ。
+
+# ───────── STEP 8
+@scene zk_tokuso_room night 権田:320 佐藤:960 | STEP8 その先へ
+!style 佐藤 manager
+!act 権田 stand
+!act 佐藤 document
+!bgm tension
+!title STEP 8|6年目から|道が分かれる
+N 佐藤 normal wide >N deadpan: そして、道はわかれる。/捜査の力を見込まれた人は、/特捜部へ。
+N >権田 deadpan arms_crossed >佐藤 normal two >N deadpan: 政治や大企業の不正にも、/切り込む部署だ。
+N 佐藤 normal close: 事務の力に長けた人は、/法務省へ。/法律の案づくりに関わることもある。
+
+@scene zk_glass_stairs night 佐藤:640 |
+!style 佐藤 exec
+!act 佐藤 stand
+N 佐藤 normal wide >N deadpan: 将来のトップと目される人は、/法務省と検察庁の中枢を、/行き来しながら昇進していく。
+N 佐藤 normal push: その先には、各地の検事正、検事長。/そして全国の検察官のトップ、/検事総長。
+N 佐藤 deadpan close >N deadpan: 歴代の検事総長の約9割は、/直前に東京高検の/検事長を務めている。
+N 佐藤 worry wide >N worry: ただし、全員がトップに/届くわけではない。/多くの検事は、現場で事件と向き合い続ける。
+
+# ───────── まとめ
+@scene zk_stairs_kenji day 佐藤:400 | まとめ
+!style 佐藤 mid
+!act 佐藤 present
+!bgm calm
+N 佐藤 normal wide >N deadpan: 入口の予備試験は、3.64%。/合格者約1,600人のうち、/検事になるのは70人ほど。
+N 佐藤 normal close: そこから全国を転々とし、/5年かけて、/ようやく一人前。
+N 佐藤 deadpan push >N deadpan: 起訴するか、しないか。/その重さを背負える人だけが、/たどり着く場所だ。
+N 佐藤 happy front >N happy: あなたなら、どのステップが/一番きついと思う？/コメントで教えてほしい。
+N 佐藤 happy bow wide >N happy: チャンネル登録も、/よろしくお願いします。

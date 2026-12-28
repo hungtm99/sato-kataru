@@ -1,0 +1,104 @@
+# Tự render + tự đăng YouTube trên máy chủ GitHub (28/12/2026).
+# Chạy khi: Claude đẩy series/auto_queue.json (tập vừa duyệt), mỗi giờ (phòng trường hợp lỡ), hoặc bấm tay ở tab Actions.
+# Secrets cần có trong repo (Settings > Secrets and variables > Actions):
+#   YT_CLIENT_SECRET  = nội dung tệp secrets/client_secret.json
+#   YT_UPLOAD_TOKEN   = nội dung tệp secrets/yt_upload_token.json (tạo bằng: python engine/yt_upload.py auth trên laptop, làm 1 lần)
+name: auto-render
+
+on:
+  push:
+    paths: ["series/auto_queue.json"]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: auto-render
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Có việc không?
+        id: check
+        run: |
+          python3 - <<'PY'
+          import json, os
+          q = json.load(open("series/auto_queue.json", encoding="utf-8"))
+          todo = [j["ep"] for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test")]
+          print("Việc cần làm:", todo or "không có")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"todo={'yes' if todo else 'no'}\n")
+          PY
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.todo == 'yes'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cài công cụ
+        if: steps.check.outputs.todo == 'yes'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-cjk
+          pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg skia-python || pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg
+          mkdir -p assets/fonts
+          ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc assets/fonts/NotoSansCJK-Bold.ttc
+          ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc assets/fonts/NotoSansCJK-Regular.ttc
+
+      - name: Đặt khoá YouTube (không in ra log)
+        if: steps.check.outputs.todo == 'yes'
+        env:
+          CS: ${{ secrets.YT_CLIENT_SECRET }}
+          TK: ${{ secrets.YT_UPLOAD_TOKEN }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$CS" > secrets/client_secret.json
+          printf '%s' "$TK" > secrets/yt_upload_token.json
+
+      - name: Chờ VOICEVOX sẵn sàng
+        if: steps.check.outputs.todo == 'yes'
+        run: |
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 5; done
+          echo "VOICEVOX không lên"; exit 1
+
+      - name: Render + đăng
+        if: steps.check.outputs.todo == 'yes'
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python engine/auto_pipeline.py
+
+      - name: Lưu video làm bản tải về (7 ngày)
+        if: always() && steps.check.outputs.todo == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: output-${{ github.run_id }}
+          path: |
+            series/episodes/*/output/*.mp4
+            series/episodes/*/output/*.png
+            series/episodes/*/output/youtube.txt
+            series/episodes/*/output/shorts/*.mp4
+            build/auto/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Ghi trạng thái về repo
+        if: always() && steps.check.outputs.todo == 'yes'
+        run: |
+          rm -rf secrets
+          git config user.name "auto-render"
+          git config user.email "auto-render@users.noreply.github.com"
+          git add series/auto_queue.json build/auto/status.md build/auto/*.log || true
+          git commit -m "auto-render: cập nhật trạng thái" || exit 0
+          git pull --rebase -q && git push -q

@@ -288,6 +288,9 @@ def _dialogue(line, cur, st, rng):
         # Chế độ toàn lời kể: phụ đề thường, không tối màn hình; mặt/cử chỉ dành cho "diễn viên"
         # (người đầu tiên ghi bằng >Tên, nếu không có thì 佐藤, nếu không có thì người đầu tiên của cảnh).
         item["effect"] = "narration_light"
+        q = next((n for n in item["faces"] if n != "N"), None)      # câu trong 「」 thuộc về người đầu tiên ghi bằng >Tên
+        if q and q != "sato" and "「" in item["text"]:
+            item["quote_by"], item["quote_face"] = q, item["faces"][q]
         actor = next((n for n in item["faces"] if n in cur["cast"]), None) or \
             ("sato" if "sato" in cur["cast"] else next(iter(cur["cast"]), None))
         g = item.pop("gesture", None)

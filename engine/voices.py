@@ -59,6 +59,7 @@ def clean(text):
     t = re.sub(r"[「」『』]", "", t)                # ngoặc chỉ để đọc phụ đề; đưa vào TTS sẽ thành chỗ ngắt hơi lạ
     for k, v in sorted(cfg().get("reading", {}).items(), key=lambda kv: -len(kv[0])):  # từ dài khớp trước
         t = t.replace(k, v)
+    t = t.replace("\u200b", "")
     return t.replace("\n", "、").strip() or "…"
 
 
@@ -133,7 +134,7 @@ def _voicevox(text, vv, want, tweak):
     query["intonationScale"] = vv.get("intonationScale", 1.0) * tweak.get("intonation", 1.0)
     query["volumeScale"] = vv.get("volumeScale", 1.0)
     query["prePhonemeLength"], query["postPhonemeLength"] = 0.02, 0.04
-    query["pauseLengthScale"] = 0.9    # ngắt hơi ở dấu phẩy gọn hơn cho nhịp nhanh
+    query["pauseLengthScale"] = cfg().get("_pause", 0.9)    # ngắt hơi ở dấu phẩy gọn hơn cho nhịp nhanh
     query["outputSamplingRate"] = SR
     req = urllib.request.Request(f"{_url()}/synthesis?speaker={sid}", data=json.dumps(query).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
@@ -186,13 +187,70 @@ def synth(text, character, face="normal", whisper=False):
     return (x / peak * 0.8 * tweak.get("volume", 1.0) * gain).astype(np.float32)
 
 
+# ------------------------------------------------------------------ giọng kể (28/12/2026)
+_K = r"[一-鿿々]"
+
+
+def flow_text(text):
+    """Bỏ chỗ ngắt máy móc: xuống dòng của phụ đề KHÔNG phải chỗ lấy hơi; dấu phẩy sau cụm rất ngắn (切符を、/命は、) đọc liền."""
+    t = re.sub(r"(?<=%s)\n(?=%s)" % (_K, _K), "、", text)
+    t = t.replace("\n", "")
+    out, chunk = "", ""
+    for ch_ in t:
+        if ch_ == "、" and len(chunk) <= 6 and re.search(r"[はがをにもで]$", chunk) and chunk not in ("でも", "では", "で", "だが"):
+            chunk += "\u200b"          # đánh dấu đã bỏ phẩy
+            continue
+        out_c = ch_
+        chunk = "" if ch_ in "、。？！…「」" else chunk + ch_
+        out += out_c
+    return out
+
+
+def split_quotes(text):
+    """Tách câu thoại 「…」 đứng riêng ra khỏi lời kể. 「止まった」と… (trích giữa câu) thì giữ trong lời kể."""
+    parts, last = [], 0
+    for m in re.finditer(r"「([^」]*)」(?=\s*(?:$|\n|「|。))", text):
+        if len(m.group(1)) < 3:
+            continue
+        if text[last:m.start()].strip():
+            parts.append(("N", text[last:m.start()].strip()))
+        parts.append(("Q", m.group(1)))
+        last = m.end()
+    if text[last:].strip(" \n。"):
+        parts.append(("N", text[last:].strip()))
+    return parts or [("N", text)]
+
+
+def narrate(text, face="normal", quote_by=None, quote_face=None):
+    """Lời kể liền mạch + đổi giọng ở câu thoại. narration.quotes: "act" (người kể tự diễn) | "cast" (giọng của nhân vật)."""
+    c = cfg()
+    nv = c["narration"]
+    base = c["characters"]["N"]
+    segs = []
+    for kind, t in split_quotes(text):
+        t = flow_text(t)
+        if kind == "Q" and quote_by and nv.get("quotes") == "cast":
+            segs.append(synth(t, quote_by, quote_face or "normal"))
+        else:
+            old = base["voicevox"]
+            base["voicevox"] = dict(old, **nv.get("quote_voice" if kind == "Q" else "voice", {}))
+            c["_pause"] = nv.get("pause", 0.7)
+            try:
+                segs.append(synth(t, "N", (quote_face or face) if kind == "Q" else face))
+            finally:
+                base["voicevox"] = old
+                c.pop("_pause", None)
+        segs.append(np.zeros(int(SR * nv.get("gap_part", 0.14)), np.float32))
+    return np.concatenate(segs[:-1])
+
+
 VCACHE = os.path.join(ROOT, "build", "voice_cache")
 
 
 def _vkey(t, vv, want, tweak):
     import hashlib
     keep = {k: tweak.get(k) for k in ("speed", "half_tone", "intonation")}
-    raw = json.dumps([3, t, vv, want, keep], sort_keys=True, ensure_ascii=False)
+    raw = json.dumps([3, t, vv, want, keep] + ([cfg()["_pause"]] if "_pause" in cfg() else []), sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(raw.encode()).hexdigest()[:20]
 
 

@@ -26,6 +26,7 @@ N 佐藤 deadpan close >N deadpan: この夜のせいで、あなたは/白バ�
 N 佐藤 worry push >N worry: 階級は、上がっていく。/でも、上がりすぎると、/バイクを降ろされる。
 !title 佐藤くんが語る 階級図鑑|全8段|白バイ警察官
 N 佐藤 normal wide: いちばん下から、8段。/給料と、代償を見ていこう。
+N 佐藤 happy front >N deadpan: 給料や手当は、調べた本物。/あなたの物語は、作り話です。
 
 # ───────── LEVEL 1
 @scene zk_drill_yard day 佐藤:330 黒川:960 | LEVEL1 警察学校の巡査
@@ -64,6 +65,7 @@ N 佐藤 normal push >N deadpan: そのときは、意味が/わからなかっ�
 !caption その年の冬
 N 佐藤 normal wide >N deadpan: 夜11時。原付を止めた。/後ろのライトが、切れている。
 N >白石 sad close >N worry: 高校生だった。/「親に、言わないで。/明日、直しますから」
+N 佐藤 normal wide >N deadpan: 切符とは、違反を知らせる/あの青い紙のことだ。/切られれば、お金もかかる。
 N 佐藤 worry close >N worry: 本当は、切符を切る場面だ。/でも、泣きそうな顔だった。
 N 佐藤 happy bow two >N deadpan: 手帳に1行だけ書いて、言った。/「気をつけて、帰ってね」
 !pause 0.7
@@ -89,6 +91,7 @@ N 佐藤 deadpan front >N deadpan: 優しいのと、甘いのは、ちがう。
 !title LEVEL 3|26歳|白バイの訓練生
 !show doc LEVEL 3　ここまでの条件|大型二輪の免許|日ごろの勤務の実績|★上司や先輩の推薦
 N 佐藤 normal wide: 大型二輪の試験に、二度落ちた。/推薦状は、交番の所長が/書いてくれた。
+N 佐藤 normal push >N deadpan: 白バイは、希望すれば/誰でも乗れるわけではない。/ここからが、ふるい落としだ。
 N >鬼頭 deadpan >佐藤 worry two >N deadpan: 教官が指さしたのは、/地面に倒された、1台のバイク。/「起こせ」
 
 @scene zk_moto_fall day 佐藤:640 |
@@ -130,6 +133,7 @@ N 佐藤 worry front >N worry: 「なんで、俺だけなんだ」/「もっと
 N 佐藤 worry close >N worry: 一瞬、迷った。/「今日だけ」と言えば、/この場は、丸くおさまる。
 N 佐藤 deadpan push >N deadpan: 胸のポケットには、/手帳の、あの1ページ。/あなたは、切符を切った。
 N 佐藤 normal wide >N deadpan: 嫌われた。でも、その夜、/無線は、鳴らなかった。
+N 佐藤 happy front >N happy: ここまで見て、少しでも/続きが気になった人は、/高評価を押してもらえると嬉しい。
 
 @scene izakaya night 佐藤:330 黒川:960 |
 !style 佐藤 base
@@ -149,6 +153,7 @@ N >黒川 normal close >N deadpan: 「俺は試験に受かったぞ。/お前�
 !show doc LEVEL 5　巡査部長|昇任試験は、筆記だけではない|★基本給　25万300円から|部下を持つ、現場のまとめ役
 N 佐藤 normal wide: 30歳。家族もできた。/あなたも、試験を受けた。
 N 佐藤 happy study close >N happy: 合格。巡査部長だ。/給料も、上がる。
+N 佐藤 normal wide >N deadpan: ちなみに「部長」とつくが、/会社の部長とは別物だ。/警察署では、主任にあたる。
 N 佐藤 worry front >N worry: ところが、警察では/昇任すると、異動になる/ことが多いと言われる。
 
 @scene zk_koban day 佐藤:330 権田:970 |
@@ -158,6 +163,7 @@ N 佐藤 worry front >N worry: ところが、警察では/昇任すると、異
 !act 権田 stand
 N >権田 smirk >佐藤 shock two >N deadpan: 「おかえり」/異動先は、交番だった。
 N 佐藤 shock close push >N deadpan: 出世したら、/バイクを、降ろされた。
+N 佐藤 sad front >N worry: その夜、家族に言われた。/「おめでとう。でも、/なんで泣きそうなの？」
 N 佐藤 worry wide >N worry: だから、乗り続けるために/わざと試験を受けない人も/いる、と言われるほどだ。
 N 佐藤 worry front >N worry: 窓の外を、後輩の白バイが/通りすぎていく。
 N >権田 normal >佐藤 normal two >N deadpan: 「お前が教えろ。/切符を切れない、若いのに」
@@ -176,6 +182,7 @@ N 佐藤 deadpan push >N deadpan: 給料の表には、のらない。/でも、
 !bgm triumph
 !title LEVEL 6|34歳|駅伝の先導
 N 佐藤 happy wide >N happy: 3年後。あなたは、/白バイに、もどってきた。
+N 佐藤 normal push >N deadpan: 警察官になって、12年。/階級も給料も上がった。/でも、待っていたのはこれだ。
 N >鬼頭 deadpan >佐藤 shock two >N deadpan: そして、教官だった人が言った。/「正月の先導、やってみろ」
 !show doc 先導の仕事|選手と、約20メートルの間隔|低い速度で、ぶれずに走る|★倒せば、レースが止まる
 N 佐藤 worry close >N worry: 近ければ、選手のじゃまになる。/離れすぎれば、守れない。
@@ -204,6 +211,7 @@ N 佐藤 deadpan push >N deadpan: テレビには、何も映らない。/ゆっ
 !title LEVEL 7|36歳|警部補・小隊長
 !show doc LEVEL 7　警部補|★基本給　26万円から44万4,500円|小隊をまとめる|自分で走る時間は、減っていく
 N 佐藤 normal wide: 36歳。あなたは警部補。/今度は、教える側だ。
+N 佐藤 worry close >N worry: 警察署なら、係長の階級だ。/会議と書類が増えて、/バイクは車庫で待っている。
 N >白石 normal >佐藤 normal two >N deadpan: その春の新人は、30歳。/会社をやめて、/警察官になった人だった。
 N 佐藤 normal close >N deadpan: なぜ白バイに？ と聞くと、/少し、だまってから答えた。
 N >白石 worry close push >N worry: 「高校のとき、原付で/事故をしました」
@@ -233,6 +241,7 @@ N >白石 happy >佐藤 worry two >N happy: 「じゃあ、教えてください
 !show doc LEVEL 8　警視|警部補から警部へ、4年以上|警部から警視へ、6年以上|東京では、約36人に1人|★基本給　最高56万2,600円
 N 佐藤 normal wide: 警部をへて、52歳。/あなたは、隊長になった。/階級は、警視。
 N 佐藤 worry close >N worry: 東京では、警察官の/約36人に1人しか、いない。
+N 佐藤 normal wide >N deadpan: のぼるほど、必要な年数も/試験の壁も、高くなる。/たいていの人は、途中で止まる。
 N 佐藤 deadpan push >N deadpan: そして、もう、/白バイには、乗らない。
 N 佐藤 worry front >N worry: 机の上には、事故の統計。/減った数字だけが、/あなたの成績表だ。
 
@@ -260,6 +269,7 @@ N >白石 normal wide >N happy: 先頭を走る、白バイ。/乗っていた�
 !bgm calm
 !show doc 8段のぼった、結果|かかった年月　30年|基本給の下限　22万1,100円|★警視の上限　56万2,600円|バイクに乗れた時間　半分もない
 N 佐藤 normal wide >N deadpan: 30年かけて、8段。/手に入れたのは、給料と肩書き。/手放したのは、白いバイク。
+N 佐藤 fake_sad close >N deadpan: 1日560円だったころのほうが、/楽しかったかもしれないと、/僕は少し思ってしまう。
 N 佐藤 deadpan push >N deadpan: それでも、手帳の1ページは、/ようやく、役目を終えた。
 N 佐藤 happy front >N happy: あなたなら、出世して降りる？/それとも、断って乗り続ける？/コメントで教えてほしい。
 N 佐藤 happy bow wide >N happy: チャンネル登録も、/よろしくお願いします。

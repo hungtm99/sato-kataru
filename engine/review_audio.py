@@ -58,7 +58,10 @@ def main(ep_arg):
                 continue
             ch = director.ALIASES.get(spk, spk) if hasattr(director, "ALIASES") else spk
             face = (ln.get("faces") or {}).get(spk, "normal")
-            x = voices.synth(text, spk, face, bool(ln.get("whisper")))
+            if ln.get("effect") == "narration_light" and voices.cfg().get("narration", {}).get("flow"):
+                x = voices.narrate(text, face, ln.get("quote_by"), ln.get("quote_face"))
+            else:
+                x = voices.synth(text, spk, face, bool(ln.get("whisper")))
             dur = len(x) / voices.SR
             kana = _kana(text, spk, face) if live else ""
             t = voices.clean(text)

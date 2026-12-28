@@ -324,6 +324,85 @@ def bgm(mood, n):
     return np.zeros(n, np.float32)
 
 
+_BAND = {}
+
+
+def band(mood, n):
+    """Nhạc nền cho tập kể chuyện (28/12/2026): vòng 8 ô nhịp có hoà âm, bass, gõ nhẹ — tự soạn, tự tổng hợp (không vướng bản quyền)."""
+    if mood in (None, "none", "silence"):
+        return np.zeros(n, np.float32)
+    P = {  # nhịp độ, hợp âm (nốt MIDI, 1 hợp âm/ô), kiểu rải, trống
+        "calm": (82, [(48, 55, 59, 64), (45, 55, 60, 64), (41, 57, 60, 64), (43, 53, 59, 62)], "arp", 0.35),
+        "tension": (104, [(45, 57, 60, 64), (45, 57, 60, 65), (41, 57, 60, 65), (40, 56, 59, 64)], "ost", 0.8),
+        "mystery": (74, [(38, 57, 62, 65), (46, 58, 62, 65), (43, 58, 62, 67), (45, 57, 61, 67)], "bell", 0.15),
+        "sad": (66, [(45, 57, 60, 64), (41, 57, 60, 65), (48, 55, 60, 64), (43, 55, 59, 62)], "arp", 0.0),
+        "triumph": (100, [(48, 55, 60, 64), (43, 55, 59, 62), (45, 57, 60, 64), (41, 57, 60, 65)], "arp", 0.9),
+        "comedy": (112, [(48, 55, 60, 64), (45, 57, 60, 64), (50, 57, 60, 65), (43, 55, 59, 65)], "pizz", 0.6),
+    }.get(mood)
+    if P is None:
+        return bgm(mood, n)
+    if mood not in _BAND:
+        bpm, chords, kind, dr = P
+        beat = 60.0 / bpm
+        N = int(beat * 32 * SR)                       # 8 ô x 4 phách
+        y = np.zeros(N + SR * 3, np.float32)
+        hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+
+        def put(at, sig):
+            i = int(at * SR)
+            y[i:i + len(sig)] += sig[: len(y) - i]
+
+        def ep(m, d, a, k=3.0, bright=0.35):         # piano điện: cơ bản + bội âm tắt nhanh
+            t = np.arange(int(d * SR)) / SR
+            f = hz(m)
+            w = np.sin(2*np.pi*f*t) + bright*np.sin(2*np.pi*2*f*t)*np.exp(-t*5) + 0.5*bright*np.sin(2*np.pi*4*f*t)*np.exp(-t*11)
+            return (a * w * np.exp(-t*k) * np.minimum(1, t / 0.006) * np.minimum(1, (d - t) / 0.03)).astype(np.float32)
+
+        rng = np.random.default_rng(3)
+        for bar in range(8):
+            c = chords[bar % 4]
+            b0 = bar * 4 * beat
+            up = c[1:]
+            for q in ((0, 2) if kind != "ost" else (0, 1, 2, 3)):                                     # bass
+                put(b0 + q * beat, ep(c[0], beat * (1.9 if kind != "ost" else 0.8), 0.30, 1.6, 0.25))
+            if kind == "arp":
+                pat = [0, 1, 2, 1, 0, 2, 1, 2] if bar % 2 == 0 else [2, 1, 0, 1, 2, 1, 0, 1]
+                for k_, z in enumerate(pat):
+                    put(b0 + k_ * beat / 2, ep(up[z] + (12 if (bar >= 4 and k_ in (0, 4)) else 0), 1.6, 0.15 if k_ % 2 else 0.19, 2.6))
+                for m in up:
+                    put(b0, ep(m, beat * 3.8, 0.06, 0.9, 0.15))
+            elif kind == "ost":
+                for k_ in range(8):
+                    put(b0 + k_ * beat / 2, ep(up[0 if k_ % 3 else 2], 0.35, 0.13, 9, 0.5))
+                for m in up:
+                    put(b0, ep(m, beat * 3.8, 0.06, 0.7, 0.1))
+            elif kind == "bell":
+                for q, z in ((0, 2), (1.5, 1), (2.5, 0)):
+                    put(b0 + q * beat, ep(up[z] + 12, 2.6, 0.12, 1.8, 0.6))
+                for m in up:
+                    put(b0, ep(m, beat * 3.9, 0.07, 0.6, 0.08))
+            else:
+                for q, z in ((0, 0), (0.5, 1), (1.5, 2), (2, 1), (3, 2), (3.5, 0)):
+                    put(b0 + q * beat, ep(up[z] + 12, 0.3, 0.16, 14, 0.5))
+            if dr:
+                for q in range(4):
+                    if q % 2 == 0:
+                        t = np.arange(int(0.22 * SR)) / SR
+                        put(b0 + q * beat, (0.34 * dr * np.sin(2*np.pi*(46*t + 5*(1-np.exp(-t*30)))) * np.exp(-t*17)).astype(np.float32))
+                    for h in (0, 0.5):
+                        t = np.arange(int(0.05 * SR)) / SR
+                        nz = np.diff(rng.normal(0, 1, len(t) + 1))
+                        put(b0 + (q + h) * beat, (0.022 * dr * (1.0 if h else 0.6) * nz * np.exp(-t*90)).astype(np.float32))
+        tail = y[N:].copy()
+        y = y[:N]
+        y[: len(tail)] += tail                        # đuôi vòng trước gối lên đầu vòng sau: nối không hẫng
+        d = int(0.19 * SR)                            # vang ngắn cho đỡ khô
+        y = y + 0.22 * np.roll(y, d) + 0.10 * np.roll(y, 2 * d + 311)
+        _BAND[mood] = (y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * 0.048).astype(np.float32)
+    x = _BAND[mood]
+    return np.tile(x, n // len(x) + 1)[:n]
+
+
 # ================================================================ dòng thời gian
 def build_timeline(script):
     lines, t, events = [], 0.0, []
@@ -332,11 +411,18 @@ def build_timeline(script):
         item = dict(ln)
         if ln.get("text") and ln.get("speaker"):
             face = ln.get("faces", {}).get(ln["speaker"], "normal")
-            v = voices.synth(ln["text"], ln["speaker"], face, ln.get("whisper", False))
+            light = ln.get("effect") == "narration_light" and voices.cfg().get("narration", {}).get("flow")
+            if light:
+                v = voices.narrate(ln["text"], face, ln.get("quote_by"), ln.get("quote_face"))
+            else:
+                v = voices.synth(ln["text"], ln["speaker"], face, ln.get("whisper", False))
             if ln.get("phone"):
                 v = _phone_filter(v)
             item["voice"] = v
             gap = pace.get("gap_end", 0.7) if ln["text"].rstrip().endswith(("…", "。", "？", "！")) else pace.get("gap_mid", 0.5)
+            if light:      # nhịp kể: câu nối câu nhanh; sau câu thoại hoặc dấu "…" thì để ngấm lâu hơn
+                nv = voices.cfg()["narration"]
+                gap = nv.get("gap_quote", 0.45) if ln["text"].rstrip().endswith(("」", "…", "？")) else nv.get("gap", 0.28)
             hit = any(n in ("desk_slam", "impact") for n in ln.get("se_list", []) + [ln.get("se")])
             voff = 0.35 if hit else 0.12          # đập bàn / impact: để tiếng động vang xong rồi mới nói
             item["voff"] = voff
@@ -387,9 +473,10 @@ def mix_audio(lines, total, events, out_wav):
             cur, start = m, ln["start"]
     segs.append((cur, start, total + 1))
     fade = int(SR * 0.6)
+    use_band = voices.cfg().get("narration", {}).get("band") and any(l.get("effect") == "narration_light" for l in lines)
     for mood, a, b in segs:
         i, j = int(a * SR), min(n, int(b * SR) + fade)
-        x = bgm(mood, j - i).astype(np.float32)
+        x = (band(mood, j - i) if use_band else bgm(mood, j - i)).astype(np.float32)
         env = np.ones(j - i, np.float32)
         k = min(fade, len(env) // 2)
         if k:

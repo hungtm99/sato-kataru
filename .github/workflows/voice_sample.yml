@@ -1,0 +1,39 @@
+# Mẫu nghe thử giọng kể khi Claude đẩy series/voice_sample.json.
+name: voice-sample
+on:
+  push:
+    paths: ["series/voice_sample.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voice-sample
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-cjk
+          pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg
+          mkdir -p assets/fonts
+          ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc assets/fonts/NotoSansCJK-Bold.ttc
+          ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc assets/fonts/NotoSansCJK-Regular.ttc
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 5; done
+          PYTHONIOENCODING=utf-8 python engine/voice_sample.py
+      - if: always()
+        run: |
+          git config user.name "voice-sample"
+          git config user.email "check@users.noreply.github.com"
+          git add series/voice_sample && git commit -qm "voice-sample" || exit 0
+          git pull --rebase -q && git push -q

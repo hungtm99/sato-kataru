@@ -137,7 +137,7 @@ N 佐藤 normal wide >N deadpan: 嫌われた。でも、その夜、/無線は�
 !act 佐藤 stand
 !act 黒川 stand
 !bgm calm
-N >黒川 smirk >佐藤 normal two >N deadpan: 同期の黒川は、もう/1つ上の階級だった。
+N >黒川 smirk >佐藤 normal two >N deadpan: 同期の黒川は、先に/昇任していた。
 N >黒川 normal close >N deadpan: 「俺は試験に受かったぞ。/お前、まだ乗ってるのか？」
 
 # ───────── LEVEL 5

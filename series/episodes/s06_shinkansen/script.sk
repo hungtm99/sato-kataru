@@ -33,7 +33,7 @@ N 佐藤 normal wide: いちばん下から、7段。/先頭の席まで、の�
 !title LEVEL 1|22歳|駅の仕事
 !show doc LEVEL 1　駅の仕事|改札・ホーム・案内|始発の前から、終電のあとまで|★運転席は、まだ見るだけ
 N 佐藤 normal wide: 入社しても、運転はできない。/最初は、駅で働くのが一般的だ。
-N 佐藤 happy front >N happy: 道案内、忘れ物、具合の悪い人。/1日中、誰かに呼ばれる。
+N 佐藤 happy front >N happy: 道案内、忘れ物、具合の悪い人。/朝から晩まで、/誰かに呼ばれる。
 N 佐藤 worry wide >N worry: 終電のあとに寝て、/始発の前に起きる。/夢の運転席は、まだ遠い。
 N 佐藤 worry close >N worry: ある日、列車が/たった1分、遅れて着いた。
 
@@ -89,7 +89,7 @@ N >権田 angry close >N deadpan: 「客は、お前の顔を見ない。/だが
 !pause 0.6
 N 佐藤 sad front >N worry: 思い出したのは、あの通路。/赤ちゃんを抱いて、/立っていた人の足もとだった。
 N 佐藤 normal push >N deadpan: その日から、あなたは/「止まった」と気づかれない/ブレーキを、目指した。
-N 佐藤 worry wide >N worry: 雨の日、満員の日、空の日。/同じブレーキは、/1回も、なかった。
+N 佐藤 worry wide >N worry: 雨の日、満員の日。/同じブレーキは、/1回も、なかった。
 N >権田 normal >佐藤 normal two >N deadpan: 半年後。指導役は、停車しても/気づかずに、前を見ていた。/「…今、止まったのか？」
 
 # ───────── LEVEL 5

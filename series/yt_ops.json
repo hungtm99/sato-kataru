@@ -5,28 +5,32 @@
       "video_id": "rH431EQbJBs",
       "action": "publish_now",
       "note": "s04_kenji tập dài — người dùng yêu cầu đăng ngay 28/12 18:07",
-      "done": false
+      "done": true,
+      "result": "public"
     },
     {
       "video_id": "a8eLUGu3QtI",
       "action": "schedule",
       "at": "2026-12-29T18:00+07:00",
       "note": "s04 Short 1",
-      "done": false
+      "done": true,
+      "result": "private 2026-12-29T11:00:00Z"
     },
     {
       "video_id": "Su71i6tHkh8",
       "action": "schedule",
       "at": "2026-12-30T18:00+07:00",
       "note": "s04 Short 2",
-      "done": false
+      "done": true,
+      "result": "private 2026-12-30T11:00:00Z"
     },
     {
       "video_id": "ZZxAUQ1HgEI",
       "action": "schedule",
       "at": "2026-12-31T18:00+07:00",
       "note": "s04 Short 3",
-      "done": false
+      "done": true,
+      "result": "private 2026-12-31T11:00:00Z"
     }
   ]
 }

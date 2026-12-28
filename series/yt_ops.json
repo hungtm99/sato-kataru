@@ -240,6 +240,30 @@
       "note": "bản cũ s04 (đang công khai) → Riêng tư, đã có bản thay, chờ người dùng cho xoá",
       "done": true,
       "result": "private"
+    },
+    {
+      "video_id": "rH431EQbJBs",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá 29/12 00:45",
+      "done": false
+    },
+    {
+      "video_id": "a8eLUGu3QtI",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá 29/12 00:45",
+      "done": false
+    },
+    {
+      "video_id": "Su71i6tHkh8",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá 29/12 00:45",
+      "done": false
+    },
+    {
+      "video_id": "ZZxAUQ1HgEI",
+      "action": "delete",
+      "note": "người dùng xác nhận xoá 29/12 00:45",
+      "done": false
     }
   ]
 }

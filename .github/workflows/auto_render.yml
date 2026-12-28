@@ -45,7 +45,6 @@ jobs:
         if: steps.check.outputs.todo == 'yes'
         with:
           python-version: "3.12"
-          cache: pip
 
       - name: Cài công cụ
         if: steps.check.outputs.todo == 'yes'

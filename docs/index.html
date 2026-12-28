@@ -76,6 +76,18 @@
   .empty{color:var(--muted);text-align:center;padding:18px}
   .err{color:var(--accent);font-size:13px}
   footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+  .vi{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+  .read{font-size:12px;padding:4px 10px;margin-top:6px}
+  .modal{position:fixed;inset:0;background:rgba(10,10,14,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+  .modal.open{display:flex}
+  .sheet{background:var(--card);width:100%;max-width:760px;max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+  @media(min-width:700px){.modal{align-items:center}.sheet{border-radius:18px;max-height:84vh}}
+  .sheet .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px}
+  .sheet .bd{overflow:auto;padding:6px 20px 28px;font-size:15px}
+  .bd h1{font-size:18px;margin:14px 0 4px} .bd h2{font-size:14px;text-transform:none;letter-spacing:0;color:var(--accent);margin:20px 0 6px}
+  .bd p{margin:6px 0} .bd ul{margin:6px 0;padding-left:18px} .bd li{margin:4px 0}
+  .bd blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:0;font-size:14px}
+  .bd hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </style>
 </head>
 <body>
@@ -106,6 +118,9 @@
   <footer>Tự làm mới mỗi phút · Dữ liệu từ repo hungtm99/sato-kataru · <a href="https://github.com/hungtm99/sato-kataru/actions" target="_blank">Mở tab Actions</a></footer>
 </div>
 
+<div id="modal" class="modal" onclick="if(event.target===this)closeM()">
+  <div class="sheet"><div class="hd"><b id="mt">Kịch bản</b><button onclick="closeM()">Đóng</button></div><div id="mb" class="bd"></div></div>
+</div>
 <script>
 const OWNER="hungtm99", REPO="sato-kataru";
 const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
@@ -137,6 +152,35 @@ function dur(a,b){const m=Math.round(((b?new Date(b):new Date())-new Date(a))/60
 async function j(url){const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json();}
 async function t(url){const r=await fetch(url+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.text();}
 
+let VI={};
+function md(src){
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+  let out="",inList=false;
+  for(const raw of src.split("\n")){
+    const l=raw.trimEnd();
+    if(/^- /.test(l)){ if(!inList){out+="<ul>";inList=true;} out+=`<li>${inl(l.slice(2))}</li>`; continue; }
+    if(inList){out+="</ul>";inList=false;}
+    if(!l) continue;
+    if(l.startsWith("## ")) out+=`<h2>${inl(l.slice(3))}</h2>`;
+    else if(l.startsWith("# ")) out+=`<h1>${inl(l.slice(2))}</h1>`;
+    else if(l.startsWith("> ")) out+=`<blockquote>${inl(l.slice(2))}</blockquote>`;
+    else if(l==="---") out+="<hr>";
+    else out+=`<p>${inl(l)}</p>`;
+  }
+  return out+(inList?"</ul>":"");
+}
+async function openScript(path,title){
+  document.getElementById("mt").textContent=title||"Kịch bản";
+  document.getElementById("mb").innerHTML='<p class="muted">Đang tải…</p>';
+  document.getElementById("modal").classList.add("open"); document.body.style.overflow="hidden";
+  try{ document.getElementById("mb").innerHTML=md(await t(RAW+path)); }
+  catch(e){ document.getElementById("mb").innerHTML=`<p class="err">Chưa có kịch bản tiếng Việt (${esc(e.message)}).</p>`; }
+}
+function closeM(){document.getElementById("modal").classList.remove("open");document.body.style.overflow="";}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM();});
+const readBtn=(path,title)=>path?`<button class="read" onclick='openScript(${JSON.stringify(path)},${JSON.stringify(title)})'>Đọc kịch bản tiếng Việt</button>`:"";
+function titleBlock(ep){const v=VI[ep]||{};return `${v.title_jp?`<span class="jpt">${esc(v.title_jp)}</span>`:""}${v.title_vi?`<span class="vi">${esc(v.title_vi)}</span>`:""}`;}
+
 function stage(s){ // vị trí trên thanh 4 bước
   return {pending:0,approved:1,test:1,rendering:1,rendered:2,tested:2,uploaded:3,late:2,failed:-1}[s] ?? 0;
 }
@@ -159,13 +203,17 @@ function renderJobs(q){
   const need=jobs.filter(x=>x.status==="pending");
   document.getElementById("need").innerHTML = need.length
     ? need.map(x=>`<div class="card"><div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
-        <div class="muted" style="margin-top:6px">Mở chat với Claude và trả lời "duyệt ${esc(x.ep)}". ${esc(x.note||"")}</div></div>`).join("")
+        <div style="margin-top:6px">${titleBlock(x.ep)}</div>
+        <div class="muted" style="margin-top:6px">Mở chat với Claude và trả lời "duyệt ${esc(x.ep)}". ${esc(x.note||"")}</div>
+        ${readBtn((VI[x.ep]||{}).script_vi,(VI[x.ep]||{}).title_vi||x.ep)}</div>`).join("")
     : `<div class="card empty">Không có tập nào đang chờ bạn duyệt 🎉</div>`;
   document.getElementById("jobs").innerHTML = jobs.length ? jobs.map(x=>{
     const vid = x.main_id ? `<a href="https://youtu.be/${x.main_id}" target="_blank">youtu.be/${x.main_id}</a>` : "—";
     const shorts = (x.shorts_at||[]).map((a,i)=>{const id=(x.short_ids||[])[i];return `${fmt(a)}${id?` · <a href="https://youtu.be/${id}" target="_blank">xem</a>`:""}`;}).join("<br>")||"—";
     return `<div class="card">
       <div class="row"><span class="title">${esc(x.ep)}</span>${pill(x.status)}</div>
+      <div style="margin-top:6px">${titleBlock(x.ep)}</div>
+      ${readBtn((VI[x.ep]||{}).script_vi,(VI[x.ep]||{}).title_vi||x.ep)}
       ${stepper(x)}
       <dl class="kv">
         <dt>Công khai</dt><dd>${x.publish_at?`${fmt(x.publish_at,{weekday:"short"})} <span class="muted count">(${rel(x.publish_at)})</span>`:"—"}</dd>
@@ -179,10 +227,11 @@ function renderTimeline(q,cal){
   const now=Date.now(), end=now+14*864e5, start=now-2*864e5, ev=[];
   for(const x of q.jobs||[]){
     if(["github"].includes(x.status)) continue;
-    if(x.publish_at) ev.push({at:x.publish_at,kind:"Tập dài",title:x.ep,long:true,id:x.main_id,st:x.status});
-    (x.shorts_at||[]).forEach((a,i)=>ev.push({at:a,kind:"Short",title:`${x.ep} · s${i+1}`,id:(x.short_ids||[])[i],st:x.status}));
+    const v=VI[x.ep]||{};
+    if(x.publish_at) ev.push({at:x.publish_at,kind:"Tập dài",title:v.title_jp||x.ep,vi:v.title_vi,script:v.script_vi,long:true,id:x.main_id,st:x.status});
+    (x.shorts_at||[]).forEach((a,i)=>ev.push({at:a,kind:"Short",title:`${x.ep} · s${i+1}`,vi:(v.shorts_vi||[])[i],script:v.script_vi,id:(x.short_ids||[])[i],st:x.status}));
   }
-  for(const c of (cal&&cal.items)||[]) ev.push({at:c.at,kind:c.kind,title:c.title,id:c.video_id,st:c.status});
+  for(const c of (cal&&cal.items)||[]) ev.push({at:c.at,kind:c.kind,title:c.title,vi:c.title_vi,script:c.script_vi,id:c.video_id,st:c.status});
   const list=ev.filter(e=>{const tt=new Date(e.at);return tt>=start&&tt<=end;}).sort((a,b)=>new Date(a.at)-new Date(b.at));
   const today=dayKey(now);
   document.getElementById("tl").innerHTML = list.length ? list.map(e=>{
@@ -191,7 +240,7 @@ function renderTimeline(q,cal){
     const h=tt.toLocaleTimeString("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
     const ok = e.id ? `<a href="https://youtu.be/${e.id}" target="_blank">${past?"Đã lên":"Đã hẹn"}</a>` : `<span class="muted">${e.long?(ST[e.st]||[e.st])[0]:"chưa tải"}</span>`;
     return `<li class="${past?"past":""} ${isToday?"today":""}"><div class="when"><b>${isToday?"Hôm nay":d}</b>${h}</div>
-      <div><span class="tag ${e.long?"long":""}">${esc(e.kind)}</span><span class="jpt">${esc(e.title)}</span></div><div>${ok}</div></li>`;}).join("")
+      <div><span class="tag ${e.long?"long":""}">${esc(e.kind)}</span><span class="jpt">${esc(e.title)}</span>${e.vi?`<span class="vi">${esc(e.vi)}</span>`:""}${readBtn(e.script,e.vi||e.title)}</div><div>${ok}</div></li>`;}).join("")
     : `<li class="empty">Không có lịch trong 14 ngày tới.</li>`;
 }
 
@@ -230,6 +279,7 @@ async function load(){
   let q={jobs:[]}, cal=null;
   try{ q=await j(RAW+"series/auto_queue.json"); }catch(e){ document.getElementById("jobs").innerHTML=`<div class="card err">Không đọc được hàng đợi (${esc(e.message)}).</div>`; }
   try{ cal=await j(RAW+"series/content_calendar.json"); }catch(e){}
+  try{ VI=await j(RAW+"series/episodes_vi.json"); }catch(e){ VI={}; }
   await renderRun();
   renderJobs(q); renderTimeline(q,cal);
   const ep=((q.jobs||[]).slice().reverse().find(x=>x.status!=="github")||{}).ep;

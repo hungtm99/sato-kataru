@@ -1,0 +1,435 @@
+{
+ "code": "s04_kenji",
+ "kind": "Tập dài",
+ "title_jp": "検事になるまでの8つのステップ【アニメ】",
+ "title_vi": "8 bước để trở thành công tố viên (kiểm sát viên) ở Nhật",
+ "summary_vi": "Hành trình của “bạn” từ sinh viên năm 2 đến công tố viên: thi dự bị hoặc cao học luật → kỳ thi tư pháp → 1 năm tu nghiệp → kỳ thi lần hai và bổ nhiệm → năm đầu ở Tokyo → luân chuyển các tỉnh → công tố viên viện lớn → rẽ sang Ban Điều tra Đặc biệt/Bộ Tư pháp/Tổng Công tố trưởng. Số liệu thật năm 2024–2026, nhân vật hư cấu.",
+ "lines": [
+  {
+   "who": "Lời dẫn",
+   "jp": "起訴するか、しないか。",
+   "chap": "オープニング",
+   "vi": "Khởi tố hay không khởi tố."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "それを決められるのは、原則として、検察官だけだ。",
+   "chap": "オープニング",
+   "vi": "Người được quyết định việc đó, về nguyên tắc, chỉ có công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "令和6年、検察が処理した被疑者は、約78万人。",
+   "chap": "オープニング",
+   "vi": "Năm 2024, viện kiểm sát xử lý khoảng 780.000 nghi phạm."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "起訴されたのは、そのうち約3割だった。",
+   "chap": "オープニング",
+   "vi": "Trong số đó, chỉ khoảng 30% bị khởi tố."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "人の人生を左右する、この強い権限。",
+   "chap": "オープニング",
+   "vi": "Một quyền lực đủ mạnh để định đoạt cuộc đời người khác."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "でも、毎年検事になれるのは、たった70人ほど。",
+   "chap": "検事への階段",
+   "vi": "Thế nhưng mỗi năm, chỉ khoảng 70 người được trở thành công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "司法試験に受かった人でも、およそ20人に1人だ。",
+   "chap": "検事への階段",
+   "vi": "Kể cả người đã đỗ kỳ thi tư pháp, cũng chỉ khoảng 1/20."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "そこへ、あなたが上っていく8つの段。ドラマとは少し違う、リアルを見ていこう。",
+   "chap": "検事への階段",
+   "vi": "Tám bậc thang mà bạn sắp leo. Hãy xem sự thật, khác với phim truyền hình một chút."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "大学2年の春。友達が就活の話をする中、あなたは六法を開いた。",
+   "chap": "STEP1 入口は2つ",
+   "vi": "Mùa xuân năm hai đại học. Trong khi bạn bè bàn chuyện xin việc, bạn mở cuốn Bộ luật."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "司法試験を受けるには、2つの道がある。",
+   "chap": "STEP1 入口は2つ",
+   "vi": "Muốn dự thi tư pháp, có hai con đường."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "1つは、法科大学院。大学を出たあと、2年か3年、法律を学ぶ道。",
+   "chap": "STEP1 入口は2つ",
+   "vi": "Một là trường cao học luật: học luật thêm 2–3 năm sau khi tốt nghiệp đại học."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "もう1つが、予備試験。同じゼミの秀才は、こっちを選んだ。",
+   "chap": "STEP1 入口は2つ",
+   "vi": "Hai là kỳ thi dự bị. Anh bạn giỏi nhất nhóm chọn con đường này."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "その最終合格率は、3.64%。100人受けて、4人も残らない。",
+   "chap": "STEP1 入口は2つ",
+   "vi": "Tỷ lệ đỗ chung cuộc chỉ 3,64%. 100 người thi, chưa tới 4 người trụ lại."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "試験は、短答、論文、口述の3段階。最大の壁は、論文式だ。",
+   "chap": "STEP1 入口は2つ",
+   "vi": "Kỳ thi gồm 3 vòng: trắc nghiệm, tự luận, vấn đáp. Bức tường lớn nhất là vòng tự luận."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "あなたは、法科大学院へ進むと決めた。遠回りでも、確実に力をつける道を。",
+   "chap": "STEP1 入口は2つ",
+   "vi": "Bạn quyết định vào cao học luật — đi đường vòng nhưng chắc chắn tích lũy được thực lực."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "夏の5日間。何時間も、ひたすら答案を書き続ける。",
+   "chap": "STEP2 司法試験",
+   "vi": "Năm ngày giữa mùa hè. Hàng giờ liền, chỉ cắm cúi viết bài."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "まずは短答式で、足切り。令和7年、短答を越えたのは2,902人。",
+   "chap": "STEP2 司法試験",
+   "vi": "Đầu tiên là vòng trắc nghiệm để loại bớt. Năm 2025, có 2.902 người vượt qua."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "論文式が採点されるのは、ここを越えた人だけだ。",
+   "chap": "STEP2 司法試験",
+   "vi": "Chỉ những người qua được vòng này mới được chấm bài tự luận."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "合格率は、41.2%。半分近く受かる…と思うだろう。",
+   "chap": "STEP2 司法試験",
+   "vi": "Tỷ lệ đỗ là 41,2%. Bạn sẽ nghĩ: gần một nửa đỗ cơ à…"
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "でも、予備試験組は90.68%。法科大学院を修了した人は、21.91%だった。",
+   "chap": "STEP2 司法試験",
+   "vi": "Nhưng nhóm thi dự bị đỗ 90,68%, còn người tốt nghiệp cao học luật chỉ 21,91%."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "画面に、自分の番号を見つけた。あなたは、しばらく声が出なかった。",
+   "chap": "STEP2 司法試験",
+   "vi": "Bạn thấy số báo danh của mình trên màn hình. Một lúc lâu không nói nên lời."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "合格者の平均年齢は、26.8歳。20代を、条文にささげた人たちだ。",
+   "chap": "STEP2 司法試験",
+   "vi": "Tuổi trung bình của người đỗ là 26,8 — những người đã dành cả tuổi 20 cho các điều luật."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "合格しても、まだ法律家ではない。待っているのは、約1年の司法修習。",
+   "chap": "STEP3 司法修習",
+   "vi": "Đỗ rồi vẫn chưa phải luật gia. Phía trước là khoảng 1 năm tu nghiệp tư pháp."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "裁判所、検察庁、法律事務所。4つの分野を、2か月ずつ回り、本物の事件記録に触れる。",
+   "chap": "STEP3 司法修習",
+   "vi": "Tòa án, viện kiểm sát, văn phòng luật — luân chuyển 4 mảng, mỗi mảng 2 tháng, tiếp xúc hồ sơ vụ án thật."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "給付金は、月13万5,000円。エリートの卵の、なかなか切ない月収だ。",
+   "chap": "STEP3 司法修習",
+   "vi": "Trợ cấp mỗi tháng 135.000 yên — mức \"lương\" khá chạnh lòng của những \"trứng tinh hoa\"."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "検察修習の2か月。指導役の検事が、取り調べの記録を見せてくれた。",
+   "chap": "STEP3 司法修習",
+   "vi": "Hai tháng thực tập ở viện kiểm sát. Công tố viên hướng dẫn cho bạn xem biên bản hỏi cung."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "「君、検事に向いているかもしれないね」",
+   "chap": "STEP3 司法修習",
+   "vi": "\"Có lẽ cậu hợp làm công tố viên đấy.\""
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "予備試験組の同期は、笑った。「検事？給料なら、事務所だろ」",
+   "chap": "STEP3 司法修習",
+   "vi": "Bạn cùng khóa đi đường thi dự bị bật cười: \"Công tố viên á? Muốn lương cao thì vào văn phòng luật chứ.\""
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "あなたは、何も言い返さなかった。もう、心は決まっていた。",
+   "chap": "STEP3 司法修習",
+   "vi": "Bạn không cãi lại câu nào. Bạn đã quyết rồi."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "修習の最後に待つのが、通称「二回試験」。",
+   "chap": "STEP4 二回試験",
+   "vi": "Cuối khóa tu nghiệp là kỳ thi thường gọi là \"nikai shiken\" (kỳ thi lần hai)."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "5日間、1日1科目。ほぼ丸一日かけて、答案を書く。",
+   "chap": "STEP4 二回試験",
+   "vi": "5 ngày, mỗi ngày một môn, viết bài gần như trọn ngày."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "第70期から76期まで、採用者1万178人のうち、不合格は68人。",
+   "chap": "STEP4 二回試験",
+   "vi": "Từ khóa 70 đến 76, trong 10.178 người, chỉ 68 người trượt."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "ほとんどが受かる試験。だからこそ、落ちたら…想像したくもない。",
+   "chap": "STEP4 二回試験",
+   "vi": "Kỳ thi gần như ai cũng đỗ — chính vì thế, nếu trượt thì… không dám nghĩ tới."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "そして3月。ついに、検事に任官した。",
+   "chap": "STEP4 二回試験",
+   "vi": "Rồi tháng Ba. Cuối cùng bạn được bổ nhiệm làm công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "同じ期の任官者は、68人。半分近くが、女性だった。",
+   "chap": "STEP4 二回試験",
+   "vi": "Khóa của bạn có 68 người được bổ nhiệm, gần một nửa là nữ."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "平均年齢は、26.3歳。ここから、本当のスタートだ。",
+   "chap": "STEP4 二回試験",
+   "vi": "Tuổi trung bình 26,3. Từ đây mới là khởi đầu thật sự."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "まずは、約6週間の研修。模擬の取り調べでは、教官が、本気で被疑者を演じる。",
+   "chap": "STEP5 新任検事",
+   "vi": "Đầu tiên là khóa đào tạo khoảng 6 tuần. Trong buổi hỏi cung thử, giảng viên nhập vai nghi phạm thật sự."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "怒鳴り、ごまかし、黙り込む。あなたの質問は、何度も空回りした。",
+   "chap": "STEP5 新任検事",
+   "vi": "Quát tháo, chối quanh, im lặng. Câu hỏi của bạn liên tục bị lạc nhịp."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "何をどう聞くか。それを選び抜く力が、検事の武器になる。",
+   "chap": "STEP5 新任検事",
+   "vi": "Hỏi gì, hỏi thế nào — năng lực chọn lọc ấy là vũ khí của công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "多くの新人は、まず東京の地検に配属される。",
+   "chap": "STEP5 新任検事",
+   "vi": "Phần lớn người mới được phân về viện kiểm sát quận ở Tokyo trước."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "仕事は大きく2つ。事件を調べる「捜査」と、裁判で証明する「公判」。",
+   "chap": "STEP5 新任検事",
+   "vi": "Công việc có hai mảng lớn: \"điều tra\" vụ án và \"công tố\" chứng minh tại tòa."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "隣で支えるのは、立会事務官。いわば、検事の相棒だ。",
+   "chap": "STEP5 新任検事",
+   "vi": "Người hỗ trợ bên cạnh là thư ký công tố — có thể gọi là \"cộng sự\" của công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "今は、取り調べを録音・録画する仕組みもある。一言一言が、記録に残る。",
+   "chap": "STEP5 新任検事",
+   "vi": "Ngày nay có cả cơ chế ghi âm, ghi hình buổi hỏi cung. Từng lời nói đều được lưu lại."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "ドラマの決めゼリフより、地道な書類との戦いが、あなたを待っていた。",
+   "chap": "STEP5 新任検事",
+   "vi": "Thay cho những câu thoại \"chất\" như phim, chờ bạn là cuộc chiến bền bỉ với giấy tờ."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "2年目からは、「新任明け検事」。東京を離れ、全国の地検へ。",
+   "chap": "STEP6 全国の地検へ",
+   "vi": "Từ năm thứ hai là \"công tố viên hết thời kỳ tân nhiệm\": rời Tokyo, về các viện địa phương."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "辞令ひとつで、知らない町へ引っ越す。これが、検事の日常だ。",
+   "chap": "STEP6 全国の地検へ",
+   "vi": "Chỉ một quyết định điều động là chuyển đến thành phố lạ — đó là nhịp sống thường ngày của công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "ある実在の検事の経歴を、名前は伏せて見てみよう。任官後、東京、大阪、新潟。",
+   "chap": "STEP6 全国の地検へ",
+   "vi": "Hãy xem quá trình công tác của một công tố viên có thật (giấu tên): sau bổ nhiệm, Tokyo → Osaka → Niigata."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "大きな庁と、小さな庁。その両方で、経験を積んでいく。",
+   "chap": "STEP6 全国の地検へ",
+   "vi": "Viện lớn và viện nhỏ — tích lũy kinh nghiệm ở cả hai."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "警察から届く事件を、1件ずつ。起訴か、不起訴かを判断していく。",
+   "chap": "STEP6 全国の地検へ",
+   "vi": "Từng vụ án cảnh sát chuyển sang, bạn lần lượt quyết định khởi tố hay không."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "ある夜、あなたは、証拠が足りない事件を前に、遅くまで悩んだ。",
+   "chap": "STEP6 全国の地検へ",
+   "vi": "Một đêm, bạn trăn trở đến khuya trước một vụ án thiếu chứng cứ."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "起訴猶予、嫌疑不十分。不起訴にも、いくつもの理由がある。",
+   "chap": "STEP6 全国の地検へ",
+   "vi": "Tạm đình chỉ khởi tố, không đủ căn cứ nghi vấn… quyết định không khởi tố cũng có nhiều lý do."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "4年目と5年目は、「A庁検事」。東京や大阪などの大きな庁で、2年間。",
+   "chap": "STEP7 A庁検事",
+   "vi": "Năm thứ 4 và 5 là \"công tố viên A-chō\": 2 năm ở các viện lớn như Tokyo, Osaka."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "殺人や強盗致傷などの重大事件を、主任として担当することもある。",
+   "chap": "STEP7 A庁検事",
+   "vi": "Có khi được giao làm chủ trì những vụ trọng án như giết người, cướp gây thương tích."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "その日、弁護人の席にいたのは、あの同期だった。",
+   "chap": "STEP7 A庁検事",
+   "vi": "Hôm ấy, người ngồi ở ghế luật sư bào chữa chính là anh bạn cùng khóa năm nào."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "裁判員裁判では、市民にも伝わる言葉で、証拠を説明しなければならない。",
+   "chap": "STEP7 A庁検事",
+   "vi": "Trong phiên tòa có bồi thẩm nhân dân, phải giải thích chứng cứ bằng lời mà người dân cũng hiểu."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "判決のあと、同期がぽつりと言った。「…やりにくい相手に、なったな」",
+   "chap": "STEP7 A庁検事",
+   "vi": "Sau khi tuyên án, anh bạn lẩm bẩm: \"…Cậu thành đối thủ khó chơi rồi đấy.\""
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "先輩が担当する、複雑な経済事件に、応援で入ることもある。",
+   "chap": "STEP7 A庁検事",
+   "vi": "Có khi được điều sang hỗ trợ những vụ án kinh tế phức tạp do đàn anh phụ trách."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "任官からの5年間は、検事の「指導・育成期間」。",
+   "chap": "STEP7 A庁検事",
+   "vi": "5 năm kể từ khi bổ nhiệm là \"giai đoạn hướng dẫn – đào tạo\" của công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "ここを終えて、ようやく一人前と見られるのだ。",
+   "chap": "STEP7 A庁検事",
+   "vi": "Qua giai đoạn này, bạn mới được xem là người trưởng thành trong nghề."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "そして、道はわかれる。捜査の力を見込まれた人は、特捜部へ。",
+   "chap": "STEP8 その先へ",
+   "vi": "Rồi con đường rẽ nhánh. Ai được đánh giá cao về năng lực điều tra sẽ về Ban Điều tra Đặc biệt (Tokuso-bu)."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "政治や大企業の不正にも、切り込む部署だ。",
+   "chap": "STEP8 その先へ",
+   "vi": "Đơn vị dám chạm vào cả sai phạm của giới chính trị và các tập đoàn lớn."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "事務の力に長けた人は、法務省へ。法律の案づくりに関わることもある。",
+   "chap": "STEP8 その先へ",
+   "vi": "Ai giỏi công tác hành chính sẽ về Bộ Tư pháp, có khi tham gia soạn thảo luật."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "将来のトップと目される人は、法務省と検察庁の中枢を、行き来しながら昇進していく。",
+   "chap": "STEP8 その先へ",
+   "vi": "Người được kỳ vọng thành lãnh đạo tương lai sẽ luân chuyển giữa trung tâm Bộ Tư pháp và viện kiểm sát để thăng tiến."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "その先には、各地の検事正、検事長。そして全国の検察官のトップ、検事総長。",
+   "chap": "STEP8 その先へ",
+   "vi": "Xa hơn là Viện trưởng viện địa phương, Viện trưởng viện cấp cao… và người đứng đầu toàn ngành: Tổng Công tố trưởng."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "歴代の検事総長の約9割は、直前に東京高検の検事長を務めている。",
+   "chap": "STEP8 その先へ",
+   "vi": "Khoảng 90% các Tổng Công tố trưởng từng giữ chức Viện trưởng Viện kiểm sát cấp cao Tokyo ngay trước đó."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "ただし、全員がトップに届くわけではない。多くの検事は、現場で事件と向き合い続ける。",
+   "chap": "STEP8 その先へ",
+   "vi": "Nhưng không phải ai cũng chạm tới đỉnh. Phần lớn công tố viên tiếp tục đối mặt với vụ án ở tuyến đầu."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "入口の予備試験は、3.64%。合格者約1,600人のうち、検事になるのは70人ほど。",
+   "chap": "まとめ",
+   "vi": "Cửa vào — kỳ thi dự bị — chỉ 3,64%. Trong khoảng 1.600 người đỗ, chỉ chừng 70 người thành công tố viên."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "そこから全国を転々とし、5年かけて、ようやく一人前。",
+   "chap": "まとめ",
+   "vi": "Rồi luân chuyển khắp cả nước, mất 5 năm mới được xem là vững nghề."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "起訴するか、しないか。その重さを背負える人だけが、たどり着く場所だ。",
+   "chap": "まとめ",
+   "vi": "Khởi tố hay không khởi tố. Chỉ những ai gánh nổi sức nặng ấy mới đến được nơi này."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "あなたなら、どのステップが一番きついと思う？コメントで教えてほしい。",
+   "chap": "まとめ",
+   "vi": "Còn bạn, bước nào là khó nhất? Hãy bình luận cho mình biết nhé."
+  },
+  {
+   "who": "Lời dẫn",
+   "jp": "チャンネル登録も、よろしくお願いします。",
+   "chap": "まとめ",
+   "vi": "Và nhớ đăng ký kênh nhé."
+  }
+ ]
+}

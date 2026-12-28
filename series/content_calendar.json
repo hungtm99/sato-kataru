@@ -7,7 +7,9 @@
       "code": "z30",
       "title": "【由来】門松",
       "video_id": "JeLUpmO2xb0",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z30",
+      "title_vi": "Nhân vật chính của Kadomatsu không phải là tre? Ý nghĩa thật ẩn trong cái tên"
     },
     {
       "at": "2026-12-27T18:00+07:00",
@@ -15,7 +17,10 @@
       "code": "z31",
       "title": "【由来】福袋",
       "video_id": "9YMzHmszLrI",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z31",
+      "title_vi": "Túi may mắn là hàng tồn bán tháo? Thứ tiệm vải thời Edo nhét vào túi",
+      "script_vi": "series/vi/z31.md"
     },
     {
       "at": "2026-12-28T18:00+07:00",
@@ -23,7 +28,10 @@
       "code": "z32",
       "title": "【由来】おせち",
       "video_id": "iZnJbv_w680",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z32",
+      "title_vi": "Osechi có thật là \"món ăn ngày Tết\"? Hình dáng xưa còn lại trong cái tên",
+      "script_vi": "series/vi/z32.md"
     },
     {
       "at": "2026-12-29T18:00+07:00",
@@ -31,7 +39,10 @@
       "code": "z33",
       "title": "【由来】お屠蘇",
       "video_id": "z5hCRTQg1Dc",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z33",
+      "title_vi": "Otoso chỉ là rượu sake thường? Lý do thật sự uống vào mùng 1",
+      "script_vi": "series/vi/z33.md"
     },
     {
       "at": "2026-12-30T18:00+07:00",
@@ -39,7 +50,10 @@
       "code": "z34",
       "title": "【由来】除夜の鐘",
       "video_id": "xF90UZEPF98",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z34",
+      "title_vi": "108 tiếng chuông giao thừa là số phiền não? Còn có \"thuyết khác\"",
+      "script_vi": "series/vi/z34.md"
     },
     {
       "at": "2026-12-31T18:00+07:00",
@@ -47,7 +61,10 @@
       "code": "z35",
       "title": "【由来】大晦日",
       "video_id": "CRZprMi7z5s",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z35",
+      "title_vi": "Đêm giao thừa vẫn là năm cũ? Câu trả lời của người Nhật xưa",
+      "script_vi": "series/vi/z35.md"
     },
     {
       "at": "2027-01-01T18:00+07:00",
@@ -55,7 +72,10 @@
       "code": "z36",
       "title": "【由来】初詣",
       "video_id": "fS5kILKkoc0",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z36",
+      "title_vi": "Đi lễ đầu năm là truyền thống hàng trăm năm? \"Khởi đầu\" mới bất ngờ",
+      "script_vi": "series/vi/z36.md"
     },
     {
       "at": "2027-01-02T18:00+07:00",
@@ -63,7 +83,10 @@
       "code": "z37",
       "title": "【由来】初夢",
       "video_id": "02ws0YPZiE4",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z37",
+      "title_vi": "Giấc mơ đầu năm là mơ đêm giao thừa? Ngày xưa hoàn toàn khác",
+      "script_vi": "series/vi/z37.md"
     },
     {
       "at": "2027-01-03T18:00+07:00",
@@ -71,7 +94,10 @@
       "code": "z38",
       "title": "【由来】お年玉",
       "video_id": "02IlQNFKFuk",
-      "status": "scheduled"
+      "status": "scheduled",
+      "doc": "z38",
+      "title_vi": "Lì xì từ xưa đã là tiền? Thứ người ta vốn phát cho nhau",
+      "script_vi": "series/vi/z38.md"
     }
   ]
 }

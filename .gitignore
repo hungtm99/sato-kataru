@@ -6,3 +6,4 @@ series/episodes/*/output/
 __pycache__/
 *.pyc
 voice_test/
+assets/fonts/

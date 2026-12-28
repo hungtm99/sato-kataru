@@ -51,9 +51,9 @@
     {
       "ep": "z39_satou",
       "kind": "short",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-04T18:00+07:00",
-      "note": "đã render thử tốt"
+      "note": ""
     },
     {
       "ep": "z40_shirobai",

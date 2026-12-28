@@ -3,16 +3,20 @@
   "jobs": [
     {
       "ep": "s04_kenji",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2026-12-28T20:00+07:00",
       "shorts_at": [
         "2026-12-29T12:00+07:00",
         "2026-12-30T12:00+07:00",
         "2026-12-31T12:00+07:00"
       ],
-      "main_id": null,
-      "short_ids": [],
-      "note": "chạy lại sau khi sửa lỗi máy chủ; không kịp thì tự dời sang hôm sau"
+      "main_id": "rH431EQbJBs",
+      "short_ids": [
+        "a8eLUGu3QtI",
+        "Su71i6tHkh8",
+        "ZZxAUQ1HgEI"
+      ],
+      "note": ""
     }
   ]
 }

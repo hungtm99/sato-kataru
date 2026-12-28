@@ -87,3 +87,63 @@ Kiểm tra kịch bản s04_kenji: 19 cảnh, 71 câu
 
 [2026-12-28 15:58:41] render.py dừng với mã 3, không phải do hết RAM -> không chạy lại.
 [2026-12-28 15:58] lỗi ở bước render (xem build/auto/s04_kenji.log)
+[2026-12-28 16:01] bước lint…
+Kiểm tra kịch bản s04_kenji: 19 cảnh, 71 câu
+=> ĐẠT (0 cảnh báo)
+[2026-12-28 16:01] bước giong…
+71 câu, 35 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s04/audio_report.md
+[2026-12-28 16:01] bước render…
+Tập: s04 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: 4 (RAM trống 6847 MB)
+  cảnh 1/19 dùng lại hình (tổng 0.4 phút)
+  cảnh 2/19 dùng lại hình (tổng 0.6 phút)
+  cảnh 3/19 dùng lại hình (tổng 1.2 phút)
+  cảnh 4/19 dùng lại hình (tổng 1.6 phút)
+  cảnh 5/19 dùng lại hình (tổng 1.9 phút)
+  cảnh 6/19 dùng lại hình (tổng 2.5 phút)
+  cảnh 7/19 dùng lại hình (tổng 3.1 phút)
+  cảnh 8/19 dùng lại hình (tổng 3.3 phút)
+  cảnh 9/19 dùng lại hình (tổng 3.8 phút)
+  cảnh 10/19 dùng lại hình (tổng 4.1 phút)
+  cảnh 11/19 dùng lại hình (tổng 4.6 phút)
+  cảnh 12/19 dùng lại hình (tổng 5.1 phút)
+  cảnh 13/19 dùng lại hình (tổng 5.5 phút)
+  cảnh 14/19 dùng lại hình (tổng 5.9 phút)
+  cảnh 15/19 dùng lại hình (tổng 6.4 phút)
+  cảnh 16/19 dùng lại hình (tổng 6.7 phút)
+  cảnh 17/19 dùng lại hình (tổng 7.0 phút)
+  cảnh 18/19 dùng lại hình (tổng 7.4 phút)
+  cảnh 19/19 đã dựng hình (tổng 7.9 phút)
+Độ to: -15.3 LUFS, đỉnh -1.6 dBTP
+
+OK series/episodes/s04_kenji/output/s04_1080p.mp4  7.9 phút  19 cảnh (18 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/s04_kenji/output/youtube.txt + thumbnail.png
+[2026-12-28 16:04] bước pack…
+Gói đăng YouTube: series/episodes/s04_kenji/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-28 16:04] bước qa…
+QA s04: CHƯA ĐẠT
+
+  ✗ Độ to -15.3 LUFS (chuẩn -14 ±1)
+  ! Độ dài 7:53 (≥12:00 để đặt quảng cáo giữa video)
+  ✓ Khung hình 1920x1080
+  ✓ Tiếng/hình lệch 0.08s
+  ✓ Đỉnh -1.6 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit giọng là VOICEVOX (không phải bản nháp)
+  ✓ Credit đủ giọng
+  ✓ 11 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 20 ký tự
+  ✓ Mô tả 1662 ký tự (≤5000)
+  ✓ Tag 99 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 138 KB
+[2026-12-28 16:04] bước shorts…
+  Short 1: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts/s04_s1.mp4  48.1s
+  ~ Short 2: 19s < 20s -> nối thêm câu, thành 24s
+  Short 2: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts/s04_s2.mp4  23.5s
+  ~ Short 3: 17s < 20s -> nối thêm câu, thành 22s
+  Short 3: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts/s04_s3.mp4  21.8s
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts  (chữ đăng: posts.txt)
+[2026-12-28 16:06] render xong
+[2026-12-28 16:06] video dài: https://youtu.be/rH431EQbJBs (hẹn 2026-12-28T20:00+07:00)
+[2026-12-28 16:06] Short: https://youtu.be/a8eLUGu3QtI, https://youtu.be/Su71i6tHkh8, https://youtu.be/ZZxAUQ1HgEI

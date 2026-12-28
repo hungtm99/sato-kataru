@@ -55,6 +55,12 @@
       "note": "tách khỏi Short 由来 18:00",
       "done": true,
       "result": "private 2026-12-31T13:00:00Z"
+    },
+    {
+      "action": "banner",
+      "file": "series/channel/banner.png",
+      "note": "đổi tên kênh 28/12",
+      "done": false
     }
   ]
 }

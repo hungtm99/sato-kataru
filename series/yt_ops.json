@@ -203,13 +203,15 @@
       "video_id": "I9O0IbakbB8",
       "action": "delete",
       "note": "người dùng xác nhận xoá 28/12 23:59",
-      "done": false
+      "done": true,
+      "result": "đã xoá: 会社員から宇宙飛行士まで、10段のぼってみた…4,127人が挑んだ仕事、月給はいくら？【アニメ】"
     },
     {
       "video_id": "euOjMLcUUVQ",
       "action": "delete",
       "note": "người dùng xác nhận xoá 28/12 23:59",
-      "done": false
+      "done": true,
+      "result": "đã xoá: 会社をやめて宇宙飛行士へ。給料はいくら？【アニメ】 #Shorts"
     }
   ]
 }

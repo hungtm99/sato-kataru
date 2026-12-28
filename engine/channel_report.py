@@ -36,6 +36,42 @@ def public_numbers():
     return {"subs": int(st.get("subscriberCount", 0)), "views": int(st.get("viewCount", 0)), "n": int(st.get("videoCount", 0))}, vids
 
 
+def geo(vids):
+    """Người xem ở nước nào, Short và tập dài riêng (nếu ít người Nhật thì tiêu đề/mô tả/chủ đề đang lệch khán giả)."""
+    from datetime import date, timedelta
+    end = (date.today() - timedelta(days=1)).isoformat()
+    L = ["# Người xem theo nước và nhóm video", ""]
+    pub = [v for v in vids if v["privacy"] == "public"]
+    for name, grp in (("Tập dài", [v for v in pub if v["s"] > 180]), ("Short", [v for v in pub if v["s"] <= 180])):
+        for v in ([None] + grp if name == "Tập dài" else [None] + grp[:12]):
+            ids = v["id"] if v else ",".join(x["id"] for x in grp[:200])
+            try:
+                r = Y._rows(Y._ana({"startDate": "2026-11-01", "endDate": end, "metrics": "views,averageViewPercentage",
+                                    "dimensions": "country", "filters": f"video=={ids}", "sort": "-views", "maxResults": 8}))
+                tot = sum(x["views"] for x in r) or 1
+                L.append(f"- {name} {'(tất cả)' if not v else v['title'][:30]}: " + ", ".join(
+                    f"{x['country']} {x['views']} ({x['views']*100//tot}%, xem {x['averageViewPercentage']:.0f}%)" for x in r))
+            except BaseException as e:
+                L.append(f"- {name}: lỗi {str(e)[:120]}")
+    for dim in ("ageGroup,gender", "deviceType"):
+        try:
+            m = "viewerPercentage" if "age" in dim else "views"
+            r = Y._rows(Y._ana({"startDate": "2026-11-01", "endDate": end, "metrics": m, "dimensions": dim}))
+            L.append(f"- {dim}: " + ", ".join(" ".join(str(z) for z in x.values()) for x in r))
+        except BaseException as e:
+            L.append(f"- {dim}: lỗi {str(e)[:120]}")
+    for m in ("videoThumbnailImpressions,videoThumbnailImpressionsClickRate",):      # CTR qua Analytics API
+        try:
+            r = Y._rows(Y._ana({"startDate": "2026-11-01", "endDate": end, "metrics": m, "dimensions": "video",
+                                "sort": "-videoThumbnailImpressions", "maxResults": 50}))
+            t = {v["id"]: v["title"] for v in vids}
+            L.append("\n## Hiển thị ảnh bìa và CTR")
+            L += [f"- {x['videoThumbnailImpressions']} hiển thị, CTR {x['videoThumbnailImpressionsClickRate']}: {t.get(x['video'], x['video'])[:44]}" for x in r]
+        except BaseException as e:
+            L.append(f"- CTR: lỗi {str(e)[:200]}")
+    open(os.path.join(OUT, "audience.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     ch, vids = public_numbers()
@@ -47,6 +83,7 @@ def main():
         note = "\n".join(ana.get("notes", []))
     except BaseException as e:
         note = f"Analytics chưa đọc được: {str(e)[:300]}"
+    geo(vids)
     now = time.strftime("%Y-%m-%d %H:%M")
     L = [f"# Kênh {now}: {ch['subs']} đăng ký, {ch['views']:,} lượt xem, {ch['n']} video công khai", "",
          "| Đăng | Dài | Lượt xem | Thích | Bình luận | Trạng thái | Tiêu đề | ID |", "|---|---|---|---|---|---|---|---|"]

@@ -162,19 +162,22 @@
       "video_id": "kWBvxlZnONA",
       "action": "update",
       "thumb": "series/channel/covers/s03_uchu.jpg",
-      "done": false
+      "done": true,
+      "result": "đã đổi ảnh bìa"
     },
     {
       "video_id": "I9O0IbakbB8",
       "action": "unschedule",
       "note": "bản cũ s03, chờ người dùng cho xoá",
-      "done": false
+      "done": true,
+      "result": "private"
     },
     {
       "video_id": "euOjMLcUUVQ",
       "action": "unschedule",
       "note": "bản cũ s03, chờ người dùng cho xoá",
-      "done": false
+      "done": true,
+      "result": "private"
     },
     {
       "video_id": "EdhEVDOvDGk",
@@ -183,7 +186,8 @@
         "I9O0IbakbB8",
         "kWBvxlZnONA"
       ],
-      "done": false
+      "done": true,
+      "result": "đã thay 1 chỗ trong mô tả"
     },
     {
       "video_id": "Sf-NIYyr-kQ",
@@ -192,7 +196,8 @@
         "I9O0IbakbB8",
         "kWBvxlZnONA"
       ],
-      "done": false
+      "done": true,
+      "result": "đã thay 1 chỗ trong mô tả"
     }
   ]
 }

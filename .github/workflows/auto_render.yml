@@ -36,7 +36,7 @@ jobs:
           python3 - <<'PY'
           import json, os
           q = json.load(open("series/auto_queue.json", encoding="utf-8"))
-          todo = [j["ep"] for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test")]
+          todo = [j["ep"] for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test", "rendering")]
           print("Việc cần làm:", todo or "không có")
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"todo={'yes' if todo else 'no'}\n")
           PY
@@ -86,6 +86,7 @@ jobs:
         if: steps.check.outputs.todo == 'yes'
         env:
           PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: "1"
           TZ: Asia/Ho_Chi_Minh
         run: python engine/auto_pipeline.py
 

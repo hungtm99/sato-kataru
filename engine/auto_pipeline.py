@@ -33,7 +33,7 @@ def now():
 def log(ep, msg):
     os.makedirs(OUT, exist_ok=True)
     line = f"[{datetime.now():%Y-%m-%d %H:%M}] {msg}"
-    print(line)
+    print(line, flush=True)
     with open(os.path.join(OUT, f"{ep}.log"), "a", encoding="utf-8") as f:
         f.write(line + "\n")
 
@@ -82,8 +82,14 @@ def start_voicevox():
 def run_step(ep, name, script):
     log(ep, f"bước {name}…")
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    env["PYTHONUNBUFFERED"] = "1"
     with open(os.path.join(OUT, f"{ep}.log"), "a", encoding="utf-8") as f:
-        p = subprocess.run([PY] + script + [ep], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env=env)
+        p = subprocess.Popen([PY, "-u"] + script + [ep], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             env=env, text=True, encoding="utf-8", errors="replace", bufsize=1)
+        for line in p.stdout:          # ghi song song ra nhật ký và màn hình (xem trực tiếp ở tab Actions)
+            f.write(line); f.flush()
+            print("    " + line.rstrip(), flush=True)
+        p.wait()
     return p.returncode == 0
 
 
@@ -153,6 +159,9 @@ def upload(q, j):
 
 def main():
     q = load()
+    for j in q["jobs"]:                      # lần chạy trước bị dừng giữa chừng -> làm lại
+        if j.get("status") == "rendering":
+            j["status"] = "approved"
     todo = [j for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test")]
     if not todo:
         return

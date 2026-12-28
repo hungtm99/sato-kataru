@@ -3,7 +3,7 @@
 
     python engine\\yt_upload.py auth                      cấp quyền MỘT LẦN (mở trình duyệt)
     python engine\\yt_upload.py main s04_kenji --at 2026-12-31T18:00+07:00     video dài, hẹn giờ
-    python engine\\yt_upload.py shorts s04_kenji --main-id <ID> --at 2027-01-03T12:00+07:00
+    python engine\\yt_upload.py shorts s04_kenji --main-id <ID> --at 2027-01-03T18:00+07:00
     thêm --dry-run để chỉ in ra nội dung sẽ gửi, không tải lên.
 
 - Dùng lại khoá secrets\\client_secret.json của yt_stats.py, nhưng lưu mã quyền RIÊNG ở secrets\\yt_upload_token.json

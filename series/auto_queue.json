@@ -4,11 +4,11 @@
     {
       "ep": "s04_kenji",
       "status": "uploaded",
-      "publish_at": "2026-12-28T20:00+07:00",
+      "publish_at": "2026-12-28T18:10+07:00",
       "shorts_at": [
-        "2026-12-29T12:00+07:00",
-        "2026-12-30T12:00+07:00",
-        "2026-12-31T12:00+07:00"
+        "2026-12-29T18:00+07:00",
+        "2026-12-30T18:00+07:00",
+        "2026-12-31T18:00+07:00"
       ],
       "main_id": "rH431EQbJBs",
       "short_ids": [
@@ -16,7 +16,8 @@
         "Su71i6tHkh8",
         "ZZxAUQ1HgEI"
       ],
-      "note": ""
+      "note": "đăng ngay 28/12 theo yêu cầu; Short dời sang 18:00"
     }
-  ]
+  ],
+  "_gio_dang": "Giờ đăng mặc định từ 28/12/2026: 18:00 giờ Việt Nam cho cả tập dài và Short."
 }

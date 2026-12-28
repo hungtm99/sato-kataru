@@ -1,0 +1,40 @@
+# Đổi giờ đăng / công khai ngay video đã tải lên (chạy khi Claude đẩy series/yt_ops.json).
+name: yt-ops
+on:
+  push:
+    paths: ["series/yt_ops.json"]
+  workflow_dispatch:
+concurrency:
+  group: yt-ops
+permissions:
+  contents: write
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Đặt khoá YouTube
+        env:
+          CS: ${{ secrets.YT_CLIENT_SECRET }}
+          TK: ${{ secrets.YT_UPLOAD_TOKEN }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$CS" > secrets/client_secret.json
+          printf '%s' "$TK" > secrets/yt_upload_token.json
+      - name: Thực hiện
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python engine/yt_ops.py
+      - name: Ghi kết quả
+        if: always()
+        run: |
+          rm -rf secrets
+          git config user.name "yt-ops"
+          git config user.email "yt-ops@users.noreply.github.com"
+          git add series/yt_ops.json
+          git commit -m "yt-ops: kết quả" || exit 0
+          git pull --rebase -q && git push -q

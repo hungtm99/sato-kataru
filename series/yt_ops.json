@@ -1,0 +1,32 @@
+{
+  "_huong_dan": "Claude ghi việc vào đây; GitHub Actions (yt-ops) thực hiện bằng YouTube API rồi ghi done/result.",
+  "ops": [
+    {
+      "video_id": "rH431EQbJBs",
+      "action": "publish_now",
+      "note": "s04_kenji tập dài — người dùng yêu cầu đăng ngay 28/12 18:07",
+      "done": false
+    },
+    {
+      "video_id": "a8eLUGu3QtI",
+      "action": "schedule",
+      "at": "2026-12-29T18:00+07:00",
+      "note": "s04 Short 1",
+      "done": false
+    },
+    {
+      "video_id": "Su71i6tHkh8",
+      "action": "schedule",
+      "at": "2026-12-30T18:00+07:00",
+      "note": "s04 Short 2",
+      "done": false
+    },
+    {
+      "video_id": "ZZxAUQ1HgEI",
+      "action": "schedule",
+      "at": "2026-12-31T18:00+07:00",
+      "note": "s04 Short 3",
+      "done": false
+    }
+  ]
+}

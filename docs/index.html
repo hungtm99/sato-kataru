@@ -57,6 +57,7 @@
   .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-top:8px}
   .kv dt{color:var(--muted)} .kv dd{margin:0}
   .count{font-variant-numeric:tabular-nums;font-weight:600}
+  @media(max-width:560px){.tl li{grid-template-columns:84px 1fr}.tl li>div:last-child{grid-column:2}}
   /* run steps */
   .rsteps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
   .rsteps li{display:flex;align-items:center;gap:10px;font-size:14px}

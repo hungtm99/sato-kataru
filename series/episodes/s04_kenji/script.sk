@@ -41,7 +41,7 @@ N 佐藤 fake_sad close >N deadpan: 六法とは、法律を集めた本。/枕�
 N >黒川 smirk >佐藤 worry two >N deadpan: 同じゼミの黒川は、/天才だった。
 N 佐藤 shock close >N worry: 100人受けて、4人も残らない/予備試験に、あっさり受かる。
 N 佐藤 fake_sad front >N deadpan: あなたは、落ちた。/大学院で、遠回りする道を選ぶ。
-N 佐藤 normal push >N deadpan: 差は、ここで2年開いた。/でも、この遠回りが、あとで/あなたを助けることになる。
+N 佐藤 normal push >N deadpan: 差は、ここで2年ついた。/でも、この遠回りが、あとで/あなたを助けることになる。
 
 # ───────── LEVEL 2
 @scene zk_exam_hall day 佐藤:640 | LEVEL2 司法試験
@@ -53,7 +53,7 @@ N 佐藤 normal push >N deadpan: 差は、ここで2年開いた。/でも、こ
 N 佐藤 worry wide >N worry: 夏の5日間、/ひたすら答案を書き続ける。
 N 佐藤 normal study close: 全体の合格率は、41.2%。/半分近く受かる…と思うだろう。
 N 佐藤 worry push >N worry: でも、大学院を出た人だけなら、/21.91%。5人に1人だ。
-N 佐藤 worry front >N worry: 合格者の平均は、26.8歳。/友達が会社で昇進するころ、/あなたは、まだ受験生だ。
+N 佐藤 worry wide >N worry: 合格者の平均は、26.8歳。/友達が会社で昇進するころ、/あなたは、まだ受験生だ。
 N 佐藤 happy front >N happy: 画面に、自分の番号があった。/あなたは、しばらく/声が出なかった。
 
 # ───────── LEVEL 3
@@ -143,11 +143,11 @@ N 佐藤 deadpan push >N deadpan: 23時40分。あなたは、/釈放の書類�
 !bgm calm
 !show doc 不起訴とは|罪を証明する証拠が足りない　嫌疑不十分|罪は認められるが、見送る　起訴猶予|★あとで証拠が出れば、捜査は再開できる
 N 佐藤 normal wide >N deadpan: 理由は「嫌疑不十分」。/疑いはあるが、/証明できない、という意味だ。
-N 佐藤 normal close >N deadpan: 被害を受けた人は、この判断を/おかしいと申し立てることもできる。/それほど、重い決定だ。
+N 佐藤 normal wide >N deadpan: 被害を受けた人は、この判断を/おかしいと申し立てることもできる。/それほど、重い決定だ。
 N 佐藤 worry close >N worry: 電話が鳴りやまない。/「なぜ、犯人を逃がした」
 N 佐藤 sad push >N worry: そして、あの手紙が届いた。/「父は、もう店に立てません。/どうしてですか」
 !pause 0.7
-N 佐藤 sad front >N worry: 返事を書いては、捨てた。/あなたは、その手紙を、/机のいちばん上にしまった。
+N 佐藤 sad front >N worry: 返事を書いては、捨てた。/あなたは、その手紙を、/引き出しの手前にしまった。
 N >白石 normal >佐藤 worry two >N deadpan: 白石が、お茶を置いて言った。/「私も、あの道で/見えませんでした」
 
 # ───────── LEVEL 6
@@ -240,7 +240,7 @@ N 佐藤 normal front >N deadpan: 今夜12時が期限の事件は、/明日も�
 !bgm calm
 N >黒川 smirk >佐藤 normal two >N deadpan: 「お前、もったいないな。/結局、いくらもらってる？」
 N 佐藤 normal close >N deadpan: あなたは、答えるかわりに、/1枚のはがきを見せた。
-N 佐藤 happy push >N happy: 「父の店を、また開けました。/いつか、食べに来てください」
+N 佐藤 happy push >N happy: 「父の店を、また開けました。/いつか、たべに来てください」
 !pause 0.7
 N >黒川 normal close >N deadpan: 黒川は、しばらく黙って、/焼き鳥を、全部くれた。
 

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 18:26",
+ "generated": "2026-12-28 18:28",
  "channel": {
   "subs": 5,
   "views": 25020,
@@ -232,7 +232,7 @@
    "privacy": "public",
    "at": "2026-12-14T05:00:20Z",
    "s": 37,
-   "views": 267,
+   "views": 266,
    "likes": 0,
    "comments": 0
   },
@@ -407,5 +407,5 @@
    "comments": 1
   }
  ],
- "note": "Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden"
+ "note": "Nguồn lưu lượng 2rmHgD_jimE lỗi: HTTP Error 500: Internal Server Error\nReporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden"
 }

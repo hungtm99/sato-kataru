@@ -1,4 +1,4 @@
-# Kênh 2026-12-28 18:26: 5 đăng ký, 25,020 lượt xem, 31 video công khai
+# Kênh 2026-12-28 18:28: 5 đăng ký, 25,020 lượt xem, 31 video công khai
 
 | Đăng | Dài | Lượt xem | Thích | Bình luận | Trạng thái | Tiêu đề | ID |
 |---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@
 | 2026-12-15T11:00 | 0:44 | 613 | 1 | 0 | public | 【由来】年賀はがきにくじが付いたのはなぜ？始まりは77年前のある「1人」【アニメ】 | 2dX5mPdNCWc |
 | 2026-12-15T05:00 | 0:36 | 1010 | 0 | 0 | public | 恩人が始めた赤字事業を閉じた部長が、半年後ひとりで泣いた理由【アニメ】 | 2rmHgD_jimE |
 | 2026-12-14T11:00 | 0:41 | 991 | 1 | 0 | public | 【由来】日本初のクリスマスツリーは明治の横浜？それより古い「説」があった【アニメ】 | 9uQAWjadZrU |
-| 2026-12-14T05:00 | 0:37 | 267 | 0 | 0 | public | 「チームの人数を減らせ」リーマン・ショックで課長が出した答え【アニメ】 | IoFflFGamVM |
+| 2026-12-14T05:00 | 0:37 | 266 | 0 | 0 | public | 「チームの人数を減らせ」リーマン・ショックで課長が出した答え【アニメ】 | IoFflFGamVM |
 | 2026-12-13T09:00 | 11:54 | 23 | 1 | 0 | public | 「お祈りします」ばかりの氷河期新卒→社長になるまでの全9レベル【アニメ】 | LkeluQca3Wo |
 | 2026-12-12T11:00 | 0:41 | 1019 | 3 | 0 | public | 【由来】お辞儀は深いほど誠意？始まりは真逆の意味だった【アニメ】 | 4f4MtvM3IBc |
 | 2026-12-11T11:00 | 12:08 | 21 | 0 | 0 | public | 定時ぴったりに帰る新人を「静かな退職」と決めつけた部長→翌朝、彼女の机は空っぽだった…【アニメ】 | hWrSNiGKGsI |
@@ -43,4 +43,5 @@
 | 2026-11-30T11:00 | 0:19 | 243 | 0 | 0 | public | 3ヶ月かけた企画を、部長の前で同期に横取りされた #Shorts | G1lkQ4rLu5Y |
 | 2026-11-29T11:00 | 13:22 | 34 | 0 | 1 | public | 手柄を横取りした同期が 新人に「プロパティ」で論破される【アニメ】 | wWyzC9lMD5k |
 
-Ghi chú: Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden
+Ghi chú: Nguồn lưu lượng 2rmHgD_jimE lỗi: HTTP Error 500: Internal Server Error
+Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden

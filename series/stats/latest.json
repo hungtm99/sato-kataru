@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 18:26:27",
+ "generated": "2026-12-28 18:28:33",
  "range_end": "2026-12-27",
  "videos": [
   {
@@ -6576,11 +6576,6 @@
    "published": "2026-12-15",
    "duration_s": 36,
    "privacy": "public",
-   "traffic": {
-    "SHORTS": 986,
-    "YT_SEARCH": 12,
-    "YT_OTHER_PAGE": 12
-   },
    "curve": [
     [
      0.01,
@@ -11387,6 +11382,7 @@
   }
  ],
  "notes": [
+  "Nguồn lưu lượng 2rmHgD_jimE lỗi: HTTP Error 500: Internal Server Error",
   "Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden"
  ]
 }

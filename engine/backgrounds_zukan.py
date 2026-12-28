@@ -7,6 +7,7 @@ công sở; director.py tự gắn dấu vân tay của file này vào các cả
 Chữ dùng trong biển hiệu phải có trong danh sách ZK_SIGN_TEXT của director.py (để có nét chữ).
 """
 import random
+import re
 from functools import lru_cache
 
 import backgrounds as _b
@@ -1569,6 +1570,156 @@ def zk_drill_yard(time="day"):
              '<path d="M-200,540 Q640,470 1480,540" stroke="#ffffff" stroke-width="7" fill="none"/>')
     for x in range(180, 1140, 62):
         p.append(f'<path d="M{x-14},462 L{x-14},424 Q{x},412 {x+14},424 L{x+14},462 Z" fill="#3c5a94" stroke="{INK}" stroke-width="3"/><circle cx="{x}" cy="404" r="12" fill="#f6d3b5" stroke="{INK}" stroke-width="3"/><path d="M{x-12},402 A12,12 0 0 1 {x+12},402 Z" fill="#26262b"/><path d="M{x-7},462 L{x-7},482 M{x+7},462 L{x+7},482" stroke="#26262b" stroke-width="7"/>')
+    return "".join(p)
+
+
+# ================================================================== s06_shinkansen (28/12/2026)
+def _train(x, y, k=1.0):
+    """Tàu cao tốc trắng sọc xanh chung chung, mũi dài, không logo/số hiệu. (x,y) = đầu mũi ở mặt ray."""
+    return (f'<g transform="translate({x},{y}) scale({k})">'
+            f'<path d="M0,-34 Q-60,-96 -210,-150 Q-280,-176 -360,-178 L-1500,-178 L-1500,-12 L-40,-12 Q-6,-16 0,-34 Z" fill="#fbfcfd" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M-250,-166 Q-190,-150 -150,-118 L-250,-118 Q-276,-118 -276,-140 Z" fill="#27323f" stroke="{INK}" stroke-width="5"/>'
+            '<path d="M-34,-62 Q-120,-78 -300,-78 L-1500,-78" stroke="#2f62b8" stroke-width="15" fill="none"/>'
+            '<path d="M-100,-54 L-1500,-54" stroke="#2f62b8" stroke-width="5"/>'
+            + "".join(f'<rect x="{-440-i*92}" y="-146" width="58" height="42" rx="9" fill="#33475e" stroke="{INK}" stroke-width="4"/>' for i in range(11))
+            + f'<rect x="-376" y="-150" width="42" height="126" rx="5" fill="none" stroke="#8d96a1" stroke-width="5"/>'
+            f'<ellipse cx="-74" cy="-60" rx="26" ry="9" fill="#fff6c9" stroke="{INK}" stroke-width="4" transform="rotate(24 -74 -60)"/></g>')
+
+
+@_reg
+def zk_rail_platform(time="day"):
+    n = time != "day"
+    p = ['<defs>' + _grad("zk_sky_rp", "#0f1a3a" if n else "#8cc4ee", "#33477a" if n else "#eaf5fc") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_rp)"/>',
+         _skyline(-200, 1480, 330, 811, n, 160),
+         '<path d="M-200,0 L1480,0 L1480,70 L-200,96 Z" fill="#dfe3e8"/><path d="M-200,96 L1480,70" stroke="#8d96a1" stroke-width="8"/>'
+         + "".join(f'<rect x="{x}" y="30" width="150" height="14" rx="6" fill="#fffbe0" stroke="#aeb5bf" stroke-width="2"/>' for x in range(-160, 1480, 260))]
+    p.append(_train(1210, 470, 1.35))
+    p.append('<rect x="-200" y="470" width="1680" height="450" fill="#c9ccd1"/><path d="M-200,474 L1480,474" stroke="#ffffff" stroke-width="12"/>'
+             '<path d="M-200,506 L1480,506" stroke="#f1c40f" stroke-width="18"/>'
+             + "".join(f'<path d="M{x},530 L{x-120},720" stroke="#b7bbc2" stroke-width="3"/>' for x in range(-100, 1700, 130)))
+    for x in (150, 1130):
+        p.append(f'<rect x="{x-13}" y="60" width="26" height="446" fill="#eef0f3" stroke="#8d96a1" stroke-width="4"/>')
+    p.append(f'<rect x="470" y="96" width="340" height="70" rx="5" fill="#1d2430" stroke="{INK}" stroke-width="5"/>' + _txt(640, 142, "のぼり 東京", 34, "#ffb347"))
+    p.append(_night(time, 0.15))
+    return "".join(p)
+
+
+def _cab(view, night=False):
+    """Buồng lái nhìn từ phía sau kính: kính trước rộng, bàn điều khiển để ở tiền cảnh."""
+    return ''.join(('<defs>', _grad("zk_wall_cab", "#59616d", "#3b424d"), '</defs>',
+        f'<rect {FULL} fill="url(#zk_wall_cab)"/>',
+        f'<svg x="150" y="50" width="980" height="390" viewBox="150 50 980 390">{view}</svg>',
+        f'<path d="M150,440 Q170,70 330,50 L950,50 Q1110,70 1130,440 Z" fill="none" stroke="#22272f" stroke-width="26"/>',
+        '<path d="M640,50 L640,440" stroke="#22272f" stroke-width="12" opacity="0"/>',
+        f'<rect x="-40" y="120" width="150" height="230" rx="10" fill="#6a7380" stroke="{INK}" stroke-width="4"/><rect x="1170" y="120" width="150" height="230" rx="10" fill="#6a7380" stroke="{INK}" stroke-width="4"/>',
+        ''.join(f'<circle cx="{x}" cy="{y}" r="11" fill="{c}" stroke="{INK}" stroke-width="3"/>' for x, y, c in ((10, 160, "#e53935"), (60, 160, "#f1c40f"), (10, 210, "#2ecc71"), (60, 210, "#5dade2"), (1215, 160, "#2ecc71"), (1265, 160, "#5dade2"), (1215, 210, "#f1c40f"), (1265, 210, "#e53935")))))
+
+
+def _track(sky0, sky1, ground, extra="", seed=5):
+    r = random.Random(seed)
+    return ('<defs>' + _grad("zk_sky_tk" + str(seed), sky0, sky1) + '</defs>'
+            f'<rect x="100" y="0" width="1080" height="300" fill="url(#zk_sky_tk{seed})"/>{extra}'
+            f'<rect x="100" y="270" width="1080" height="200" fill="{ground}"/>'
+            '<path d="M600,270 L680,270 L980,470 L300,470 Z" fill="#8f8a80"/>'
+            + "".join(f'<path d="M{640-(20+k*k*3.2):.0f},{274+k*k*1.75:.0f} L{640+(20+k*k*3.2):.0f},{274+k*k*1.75:.0f}" stroke="#6b6458" stroke-width="{1.5+k*0.9:.1f}"/>' for k in range(1, 11))
+            + '<path d="M626,270 L470,470 M654,270 L810,470" stroke="#dfe3e8" stroke-width="8"/>'
+            + "".join(f'<path d="M{640+s_*(70+k*k*9)},{276+k*k*4} L{640+s_*(70+k*k*9)},{200-k*k*9}" stroke="#7d8692" stroke-width="{2+k*1.6:.1f}"/>' for k in range(0, 6) for s_ in (-1, 1)))
+
+
+@_reg
+def zk_cab(time="day"):
+    if time != "day":
+        lights = "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="#ffe9a8"/>' for x, y in ((200, 240), (260, 252), (340, 236), (430, 258), (520, 248), (760, 252), (850, 240), (930, 256), (1010, 238), (1080, 250)))
+        return _cab(_track("#0b1430", "#2a3a66", "#1b2430", lights, 6)) + _night(time, 0.1)
+    mt = ('<path d="M200,270 L420,130 L470,150 L520,132 L760,270 Z" fill="#7f9cc0"/><path d="M372,160 L420,130 L470,150 L520,132 L556,152 L524,170 L490,158 L456,176 L420,158 Z" fill="#fff"/>')
+    return _cab(_track("#5aa9ea", "#e3f2fc", "#8fb878", mt, 5))
+
+
+@_reg
+def zk_cab_fg(time="day"):
+    """Bàn điều khiển thấp + chỗ đặt đồng hồ bỏ túi + cần ga/phanh."""
+    return (f'<path d="M-200,585 Q640,520 1480,585 L1480,920 L-200,920 Z" fill="#2c323c" stroke="{INK}" stroke-width="6"/>'
+            '<path d="M-200,597 Q640,532 1480,597" stroke="#59616d" stroke-width="7" fill="none"/>'
+            f'<g transform="translate(250,520)"><rect x="-120" y="-66" width="240" height="96" rx="10" fill="#10151d" stroke="{INK}" stroke-width="5"/>' + _txt(0, 0, "285 km/h", 40, "#7be0a0") + '</g>'
+            f'<g transform="translate(1030,522)"><circle r="54" fill="#e9dfc4" stroke="{INK}" stroke-width="7"/><circle r="42" fill="#fff"/>'
+            + "".join(f'<rect x="-2" y="-40" width="4" height="9" fill="{INK}" transform="rotate({a})"/>' for a in range(0, 360, 30))
+            + f'<path d="M0,0 L0,-28" stroke="{INK}" stroke-width="5"/><path d="M0,0 L20,10" stroke="{INK}" stroke-width="6"/><circle cy="-62" r="9" fill="none" stroke="{INK}" stroke-width="6"/></g>')
+
+
+@_reg
+def zk_cab_snow(time="day"):
+    r = random.Random(12)
+    fl = "".join(f'<circle cx="{r.randint(160,1120)}" cy="{r.randint(55,435)}" r="{r.choice((3,4,5,7))}" fill="#fff" opacity="0.9"/>' for _ in range(150))
+    mt = '<path d="M100,270 L330,190 L560,250 L800,180 L1180,270 Z" fill="#c9d3de"/>'
+    return _cab(_track("#9aa7b8", "#dfe6ee", "#f1f5f9", mt, 7) + fl)
+
+
+@_reg
+def zk_cab_snow_fg(time="day"):
+    return zk_cab_fg(time).replace("285 km/h", "減速中")
+
+
+@_reg
+def zk_crew_bed(time="night"):
+    """Phòng ngủ nghỉ của tổ lái: giường đơn với túi khí đang phồng dưới lưng, đồng hồ điện tử 3:50."""
+    n = time != "day"
+    p = [f'<rect {FULL} fill="{"#2b3550" if n else "#d9d3c5"}"/>',
+         f'<rect x="60" y="70" width="230" height="190" fill="{"#0e1730" if n else "#a9d3ef"}" stroke="#6b737e" stroke-width="9"/>' + ('<circle cx="230" cy="120" r="20" fill="#f6ecc0"/>' if n else ''),
+         f'<rect x="980" y="110" width="210" height="96" rx="10" fill="#10151d" stroke="{INK}" stroke-width="6"/>' + _txt(1085, 178, "3:50", 58, "#ff6a4d"),
+         f'<rect x="-200" y="470" width="1680" height="450" fill="{"#3b3346" if n else "#b79c78"}"/>',
+         f'<rect x="250" y="400" width="780" height="150" rx="16" fill="#8a6b4c" stroke="{INK}" stroke-width="6"/>',
+         f'<path d="M262,410 Q300,372 420,374 Q560,372 640,318 Q720,372 880,376 Q1000,378 1016,412 Z" fill="#f4f6f8" stroke="{INK}" stroke-width="5"/>',
+         f'<rect x="280" y="352" width="150" height="46" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/>',
+         f'<path d="M470,404 Q640,330 990,404 L1016,470 L470,470 Z" fill="#5a86c8" stroke="{INK}" stroke-width="5"/>',
+         f'<path d="M1030,520 Q1090,520 1096,560" stroke="{INK}" stroke-width="11" fill="none"/><rect x="1066" y="552" width="86" height="58" rx="8" fill="#c9ced6" stroke="{INK}" stroke-width="5"/>',
+         "".join(f'<path d="M{x},300 q14,-20 0,-40 q-14,-20 0,-40" stroke="#ffe14d" stroke-width="7" fill="none" stroke-linecap="round"/>' for x in (545, 735))]
+    p.append(_night(time, 0.1))
+    return "".join(p)
+
+
+@_reg
+def zk_crew_room(time="night"):
+    """Cùng phòng, buổi tối: túi khí chưa phồng, đồng hồ 21:40."""
+    a = zk_crew_bed(time).replace(">3:50<", ">21:40<")
+    a = a.replace("Q300,372 420,374 Q560,372 640,318 Q720,372 880,376", "Q300,376 420,378 Q560,380 640,380 Q720,380 880,380").replace("Q640,330 990,404", "Q640,392 990,404")
+    return re.sub(r'<path d="M(?:545|735),300[^>]*/>', "", a)
+
+
+@_reg
+def zk_rail_office(time="day"):
+    """Phòng điểm danh trước ca: bảng ca trực, quầy, đồng hồ chuẩn, máy đo cồn."""
+    n = time != "day"
+    p = [f'<rect {FULL} fill="{"#dfe4ea" if not n else "#b8c0cd"}"/>',
+         f'<rect x="80" y="70" width="430" height="230" fill="#ffffff" stroke="#7d8692" stroke-width="7"/>' + _txt(295, 108, "乗務行路表", 27, "#24477f")
+         + "".join(f'<path d="M96,{y} L494,{y}" stroke="#c3cad3" stroke-width="3"/>' for y in range(128, 300, 28))
+         + "".join(f'<rect x="{x}" y="{y}" width="{w}" height="14" rx="4" fill="{c}"/>' for x, y, w, c in ((130, 135, 150, "#5a86c8"), (220, 163, 190, "#e08a4a"), (120, 191, 110, "#5a86c8"), (290, 219, 170, "#5fae7a"), (160, 247, 220, "#e08a4a"))),
+         f'<circle cx="800" cy="150" r="74" fill="#ffffff" stroke="{INK}" stroke-width="8"/>'
+         + "".join(f'<rect x="797" y="84" width="6" height="14" fill="{INK}" transform="rotate({a} 800 150)"/>' for a in range(0, 360, 30))
+         + f'<path d="M800,150 L800,104" stroke="{INK}" stroke-width="7"/><path d="M800,150 L834,166" stroke="{INK}" stroke-width="8"/><path d="M800,150 L770,110" stroke="#e53935" stroke-width="3"/>'
+         + _txt(800, 262, "標準時計", 24, "#4a4f58"),
+         f'<rect x="980" y="80" width="220" height="150" fill="#24477f" stroke="{INK}" stroke-width="5"/>' + _txt(1090, 142, "安全", 44, "#ffffff") + _txt(1090, 198, "第一", 44, "#ffffff"),
+         '<rect x="-200" y="430" width="1680" height="490" fill="#a8adb5"/>'
+         f'<rect x="420" y="350" width="440" height="120" fill="#c8b48e" stroke="{INK}" stroke-width="5"/><rect x="405" y="334" width="470" height="24" fill="#e6d6b4" stroke="{INK}" stroke-width="5"/>'
+         f'<rect x="560" y="284" width="70" height="50" rx="7" fill="#2b2f3a" stroke="{INK}" stroke-width="4"/><path d="M630,300 L668,286" stroke="{INK}" stroke-width="7"/>']
+    p.append(_night(time, 0.12))
+    return "".join(p)
+
+
+@_reg
+def zk_rail_aisle(time="day"):
+    """Khoang khách: hàng ghế xanh hai bên, lối đi giữa."""
+    p = [f'<rect {FULL} fill="#eef0f3"/>', '<path d="M-200,0 L1480,0 L820,170 L460,170 Z" fill="#ffffff" stroke="#c9ced6" stroke-width="4"/>',
+         '<path d="M560,0 L720,0 L670,170 L610,170 Z" fill="#fffbe0"/>',
+         f'<rect x="540" y="170" width="200" height="240" fill="#d5dae1" stroke="#8d96a1" stroke-width="5"/><rect x="600" y="196" width="80" height="214" fill="#aab3bf" stroke="#6b737e" stroke-width="4"/>'
+         f'<rect x="560" y="140" width="160" height="28" rx="4" fill="#1d2430"/>' + _txt(640, 162, "まもなく 東京", 20, "#ffb347")]
+    for s_ in (-1, 1):
+        for k in range(5):
+            x = 640 + s_ * (130 + k * k * 24 + k * 34); w = 80 + k * 36; h = 110 + k * 46; y = 290 + k * 16
+            p.insert(4, '') if False else None
+            p.append(f'<rect x="{x if s_ > 0 else x-w:.0f}" y="{y}" width="{w}" height="{h}" rx="{14+k*3}" fill="#4f7fb5" stroke="{INK}" stroke-width="4"/>'
+                     f'<rect x="{(x if s_ > 0 else x-w)+w*0.18:.0f}" y="{y-4}" width="{w*0.64:.0f}" height="{h*0.3:.0f}" rx="8" fill="#ffffff" stroke="{INK}" stroke-width="3"/>')
+    p.append('<path d="M600,410 L680,410 L880,720 L400,720 Z" fill="#8f97a3"/>')
+    p.append(_night(time, 0.15))
     return "".join(p)
 
 

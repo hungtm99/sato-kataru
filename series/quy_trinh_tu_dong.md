@@ -12,6 +12,16 @@
 3. GitHub Actions render, tự chỉnh âm lượng, QA, tải lên hẹn giờ. QA trượt → `hold` (Riêng tư, chờ duyệt). Có lỗi → lần chạy báo đỏ, GitHub gửi email.
 4. `stats` chạy 6:07 mỗi sáng → `series/stats/` (videos.md, latest.md: giữ chân; audience.md; niche/ ngày Chủ nhật).
 
+## Góc kể tập dài (người dùng chốt 28/12/2026)
+- Khảo sát ngách: tiêu đề kiểu "làm sao để thành…" (〇〇になるには) không có video nổi trội; "1 ngày thật / hậu trường / sau đó ra sao" thì có. Xem `series/stats/niche/`.
+- Các bước vào nghề kể bằng hồi tưởng xen giữa, tối đa 1/3 tập. Phần chính là cuộc sống sau khi vào nghề: chi tiết lạ có thật, cái giá phải trả, một ngày cụ thể có biến cố.
+- Tiêu đề: câu thoại hoặc chi tiết lạ nhất + tên nghề trong 40 ký tự đầu + 24時間/リアル/裏側/その後 (đổi luân phiên, không dùng một khung cho mọi tập). 30 giây đầu phải cho thấy đúng chi tiết đó.
+- Mẫu: `s06_shinkansen`. Không lặp cấu trúc "24 giờ" hai tập liền nhau.
+
+## Short cắt từ tập dài: dừng trước lời giải
+- `to` là câu ngay TRƯỚC câu trả lời; đoạn cắt 25–45 giây. `cliff` = câu hỏi bỏ lửng, 2 dòng, mỗi dòng ≤ 10 chữ, hiện 3 giây cuối trên thẻ 「答えは本編で」. Câu trả lời phải có thật trong tập dài.
+- Sau khi tải lên: gắn "Video có liên quan" bằng tay trong Studio (mục Việc tay trên web).
+
 ## Mỗi lần tác vụ viết kịch bản chạy
 1. `git pull`. Đọc: tệp này, `series/bible.md`, `series/chuan_san_xuat.md`, `series/stats/latest.md` + `videos.md`, `series/topics.json`, `series/auto_queue.json`.
 2. Đếm hàng chờ tính từ hôm nay (mọi status trừ skipped/failed): đủ **3 tập dài** và **7 Short 由来** phía trước thì không viết thêm, chỉ làm bước 6.

@@ -1,12 +1,64 @@
 {
  "_huong_dan": "Danh sách đề tài tập dài, làm từ trên xuống. Tác vụ viết kịch bản lấy đề tài đầu tiên chưa 'done'. Bạn muốn đổi thứ tự/đề tài thì nhắn Claude.",
  "long": [
-  {"date": "2027-01-03", "slug": "s06_shinkansen", "jp": "新幹線の運転士になるまで", "vi": "Lái tàu Shinkansen", "vi_sao": "3/1 là cao điểm người Nhật đi tàu về sau Tết"},
-  {"date": "2027-01-05", "slug": "s07_shobo", "jp": "ハイパーレスキュー隊員になるまで", "vi": "Lính cứu hộ đặc biệt của cứu hỏa", "vi_sao": "đầu tháng 1 có lễ ra quân cứu hỏa 出初式 khắp nước"},
-  {"date": "2027-01-07", "slug": "s08_shogi", "jp": "将棋のプロ棋士になるまで", "vi": "Kỳ thủ shogi chuyên nghiệp", "vi_sao": "tháng 1 có trận tranh danh hiệu lớn; giới hạn 26 tuổi rất kịch tính"},
-  {"date": "2027-01-09", "slug": "s09_kansei", "jp": "航空管制官になるまで", "vi": "Kiểm soát viên không lưu", "vi_sao": "nghề ít người biết, nhiều người tò mò"},
-  {"date": "2027-01-11", "slug": "s10_tokkyutai", "jp": "海の特殊救難隊員になるまで", "vi": "Đội cứu nạn đặc biệt trên biển", "vi_sao": "tỷ lệ chọn rất thấp, nhiều cảnh hành động"},
-  {"date": "2027-01-13", "slug": "s11_miyadaiku", "jp": "宮大工になるまで", "vi": "Thợ mộc đền chùa", "vi_sao": "nghề truyền thống, khán giả 35–54 tuổi quan tâm"},
-  {"date": "2027-01-15", "slug": "s12_jockey", "jp": "騎手になるまで", "vi": "Nài ngựa đua", "vi_sao": "trường đào tạo nội trú khắc nghiệt; không nói chuyện cá cược"}
- ]
+  {
+   "date": "2027-01-03",
+   "slug": "s06_shinkansen",
+   "jp": "新幹線の運転士になるまで",
+   "vi": "Lái tàu Shinkansen",
+   "vi_sao": "3/1 là cao điểm người Nhật đi tàu về sau Tết",
+   "goc_ke": "24 giờ của lái tàu Shinkansen: chăn tự phồng gọi dậy, sống theo từng 15 giây",
+   "done": true,
+   "ghi_chu": "đã viết, chờ duyệt"
+  },
+  {
+   "date": "2027-01-05",
+   "slug": "s07_shobo",
+   "jp": "ハイパーレスキュー隊員になるまで",
+   "vi": "Lính cứu hộ đặc biệt của cứu hỏa",
+   "vi_sao": "đầu tháng 1 có lễ ra quân cứu hỏa 出初式 khắp nước",
+   "goc_ke": "24 giờ của lính cứu hộ đặc biệt: đang ăn, đang tắm, chuông reo là chạy"
+  },
+  {
+   "date": "2027-01-07",
+   "slug": "s08_shogi",
+   "jp": "将棋のプロ棋士になるまで",
+   "vi": "Kỳ thủ shogi chuyên nghiệp",
+   "vi_sao": "tháng 1 có trận tranh danh hiệu lớn; giới hạn 26 tuổi rất kịch tính",
+   "goc_ke": "Cuộc sống của người đã dành cả tuổi trẻ cho shogi rồi chạm mốc 26 tuổi"
+  },
+  {
+   "date": "2027-01-09",
+   "slug": "s09_kansei",
+   "jp": "航空管制官になるまで",
+   "vi": "Kiểm soát viên không lưu",
+   "vi_sao": "nghề ít người biết, nhiều người tò mò",
+   "goc_ke": "Trong phòng tối canh bầu trời: vì sao kiểm soát viên không lưu chỉ được làm từng ca ngắn"
+  },
+  {
+   "date": "2027-01-11",
+   "slug": "s10_tokkyutai",
+   "jp": "海の特殊救難隊員になるまで",
+   "vi": "Đội cứu nạn đặc biệt trên biển",
+   "vi_sao": "tỷ lệ chọn rất thấp, nhiều cảnh hành động",
+   "goc_ke": "Người nhảy xuống biển lúc mọi tàu quay về: đời thật của đội cứu nạn biển"
+  },
+  {
+   "date": "2027-01-13",
+   "slug": "s11_miyadaiku",
+   "jp": "宮大工になるまで",
+   "vi": "Thợ mộc đền chùa",
+   "vi_sao": "nghề truyền thống, khán giả 35–54 tuổi quan tâm",
+   "goc_ke": "Thợ mộc xây thứ mà 300 năm sau mới có người kiểm tra"
+  },
+  {
+   "date": "2027-01-15",
+   "slug": "s12_jockey",
+   "jp": "騎手になるまで",
+   "vi": "Nài ngựa đua",
+   "vi_sao": "trường đào tạo nội trú khắc nghiệt; không nói chuyện cá cược",
+   "goc_ke": "Đời thật của nài ngựa: cân nặng, 3 giờ sáng và một lần ngã"
+  }
+ ],
+ "_goc_ke": "Từ 28/12/2026: vẫn có các bước vào nghề, nhưng tiêu đề, ảnh bìa và 30 giây đầu xoáy vào CUỘC SỐNG SAU KHI VÀO NGHỀ (1 ngày thật, luật lạ, hậu trường, cái giá phải trả, cái kết). Mẫu: s06_shinkansen."
 }

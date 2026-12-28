@@ -49,6 +49,17 @@
       "note": "nên duyệt trước 12:00 ngày 1/1"
     },
     {
+      "ep": "s06_shinkansen",
+      "kind": "long",
+      "status": "pending",
+      "publish_at": "2027-01-03T18:00+07:00",
+      "shorts_at": [
+        "2027-01-06T20:00+07:00",
+        "2027-01-07T20:00+07:00"
+      ],
+      "note": "nên duyệt trước 12:00 ngày 3/1"
+    },
+    {
       "ep": "z39_satou",
       "kind": "short",
       "status": "uploaded",

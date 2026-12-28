@@ -158,6 +158,13 @@ def _check_extra(ep_dir, src, scenes, narr):
         dup = sorted(w for w in keys if w in tt)
         if dup:
             warns.append(f"meta: chữ {k} lặp từ khoá tiêu đề {dup} — thumbnail phải nói điều tiêu đề không nói")
+    # 1b) Short phải dừng TRƯỚC lời giải để kéo người sang tập dài (28 ngày tới 27/12: 22.000 lượt Short -> 2 lượt tập dài)
+    for i, sh in enumerate(m.get("shorts") or [], 1):
+        if not sh.get("cliff"):
+            warns.append(f"meta: Short {i} thiếu 'cliff' (câu hỏi bỏ lửng) — 'to' phải dừng trước câu trả lời")
+    # 1c) góc kể: tiêu đề chỉ có "làm sao để thành…" không có video nào nổi trội trong ngách (khảo sát 28/12)
+    if narr and re.search(r"になるには|になるまでの\d+つのステップ", m.get("title", "")) and not re.search(r"「|→|…|リアル|24時間|裏側", m.get("title", "")):
+        warns.append("meta: tiêu đề chỉ nói các bước — thêm cuộc sống thật/hậu trường/cái kết")
     # 2) tên thương hiệu thật: thoại/chữ trên màn hình, tiêu đề, thumbnail, mô tả (trừ phần 【参考】), chữ vẽ trên nền
     body = "\n".join(l.split(":", 1)[1] if ":" in l and not l.lstrip().startswith(("#", "@")) else
                      (l if l.lstrip().startswith("!") else "") for l in src.splitlines())

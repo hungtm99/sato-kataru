@@ -49,6 +49,7 @@ import random
 #   試験中 選抜試験 会場 面接会場 3月 Привет А Б В Г Д 今月の売上 打ち上げ 生中継"  (s03_uchu)
 #   法廷 録画中 捜査会議  (s04_kenji)
 #   訓練コース 交番 管内地図 今月の目標 警察学校 全国大会  (s05_shirobai)
+#   のぼり 東京 285 km/h 減速中 3:50 21:40 乗務行路表 標準時計 安全 第一 まもなく 東京  (s06_shinkansen)
 
 
 ZK_ACTS = {"stand", "book", "study", "desk", "type", "document", "box", "clipboard", "bag",

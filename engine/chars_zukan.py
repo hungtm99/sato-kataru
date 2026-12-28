@@ -48,6 +48,10 @@ STYLES = {
                          "glove": "#cfd5dd", "boot": "#c3cad3", "helmet": True},
     # s05_shirobai (28/12/2026): đồng phục xanh đậm chung chung + mũ; áo đi mô tô xanh + mũ bảo hiểm trắng (không phù hiệu thật)
     "police": {"suit": "#27365a", "trouser": "#1f2a47", "traits": ["glasses_round"], "outfit": "police", "cap": True},
+    # s06_shinkansen: đồng phục tàu xám xanh + mũ băng đỏ (không logo hãng)
+    "railman": {"suit": "#4a5f86", "trouser": "#3a4a69", "traits": ["glasses_round"], "outfit": "police", "cap": True,
+                "cap_col": "#4a5f86", "band": "#8e2f2f", "pocket": "#5a7099"},
+    "railman_nocap": {"suit": "#4a5f86", "trouser": "#3a4a69", "traits": ["glasses_round"], "outfit": "police", "pocket": "#5a7099"},
     "rider": {"suit": "#2f62b8", "trouser": "#233a66", "traits": ["glasses_round"], "outfit": "rider",
               "glove": "#f1f3f6", "boot": "#1b1b1f"},
     "rider_helmet": {"suit": "#2f62b8", "trouser": "#233a66", "traits": ["glasses_round"], "outfit": "rider",
@@ -159,8 +163,8 @@ def _outfit_front(kind, c, sh, hip):
                 f'<path d="M-24,{sh+2} L-42,{sh+28} L0,{sh+66} L42,{sh+28} L24,{sh+2}" fill="none" stroke="{INK}" stroke-width="3.5"/>'
                 f'<path d="M0,{sh+66} L0,{hip}" stroke="#141c31" stroke-width="4"/>'
                 + "".join(f'<circle cx="0" cy="{y}" r="4.5" fill="#d9b44a" stroke="{INK}" stroke-width="1.5"/>' for y in range(sh+80, hip-16, 26))
-                + f'<rect x="-52" y="{sh+58}" width="32" height="26" rx="3" fill="#30426c" stroke="{INK}" stroke-width="3"/>'
-                f'<rect x="20" y="{sh+58}" width="32" height="26" rx="3" fill="#30426c" stroke="{INK}" stroke-width="3"/>'
+                + f'<rect x="-52" y="{sh+58}" width="32" height="26" rx="3" fill="{c.get("pocket", "#30426c")}" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="20" y="{sh+58}" width="32" height="26" rx="3" fill="{c.get("pocket", "#30426c")}" stroke="{INK}" stroke-width="3"/>'
                 f'<rect x="-56" y="{hip-14}" width="112" height="14" fill="#15151a" stroke="{INK}" stroke-width="3"/>'
                 f'<rect x="-10" y="{hip-16}" width="20" height="18" rx="2" fill="#c9ced6" stroke="{INK}" stroke-width="2.5"/>')
     if kind == "rider":
@@ -224,8 +228,8 @@ def _police_cap(c, hy):
     rx, ry = c["head"]
     y = hy - ry * 0.52
     return (f'<path d="M{-rx-8},{y:.0f} Q{-rx-20},{y-58:.0f} -30,{y-64:.0f} Q0,{y-76:.0f} 30,{y-64:.0f} Q{rx+20},{y-58:.0f} {rx+8},{y:.0f} Z" '
-            f'fill="#27365a" stroke="{INK}" stroke-width="5"/>'
-            f'<path d="M{-rx-6},{y-14:.0f} Q0,{y-2:.0f} {rx+6},{y-14:.0f} L{rx+4},{y+8:.0f} Q0,{y+20:.0f} {-rx-4},{y+8:.0f} Z" fill="#141c31" stroke="{INK}" stroke-width="4"/>'
+            f'fill="{c.get("cap_col", "#27365a")}" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M{-rx-6},{y-14:.0f} Q0,{y-2:.0f} {rx+6},{y-14:.0f} L{rx+4},{y+8:.0f} Q0,{y+20:.0f} {-rx-4},{y+8:.0f} Z" fill="{c.get("band", "#141c31")}" stroke="{INK}" stroke-width="4"/>'
             f'<path d="M{-rx*0.78:.0f},{y+10:.0f} Q0,{y+44:.0f} {rx*0.78:.0f},{y+10:.0f} Q0,{y+22:.0f} {-rx*0.78:.0f},{y+10:.0f} Z" fill="#0f0f13" stroke="{INK}" stroke-width="4"/>'
             f'<circle cx="0" cy="{y-30:.0f}" r="11" fill="#e3bb4b" stroke="{INK}" stroke-width="3"/>')
 

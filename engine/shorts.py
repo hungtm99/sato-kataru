@@ -5,6 +5,7 @@
 meta.json -> "shorts": [
   {"from": "câu thoại bắt đầu (một đoạn chữ)", "to": "câu thoại kết thúc",
    "hook": "chữ to phía trên|dòng 2",          # 2 dòng, mỗi dòng ≤ 9 chữ
+   "cliff": "câu hỏi bỏ lửng|dòng 2",        # hiện 3 giây cuối; "to" phải dừng TRƯỚC câu trả lời
    "title": "tiêu đề Shorts (≤ 40 chữ, tự thêm #Shorts)",
    "x": "nội dung bài X (≤ 100 chữ, link tự thêm)"}
 ]
@@ -110,20 +111,26 @@ def _overlay(png, hook, sub):
     surf.makeImageSnapshot().save(png, skia.kPNG)
 
 
-CTA_S = 2.6   # thẻ kêu gọi hiện trong số giây cuối của mỗi Short
+CTA_S = 3.0   # thẻ kêu gọi hiện trong số giây cuối của mỗi Short
 
 
-def _overlay_cta(png):
-    """Thẻ kêu gọi cuối Short: nền mờ + 'xem bản đầy đủ' to, chỉ tới tên kênh (28/12: link trong bình luận/mô tả Short KHÔNG bấm được, tên kênh thì bấm được)."""
+def _overlay_cta(png, cliff=""):
+    """Thẻ cuối Short: câu hỏi CHƯA có lời giải (meta "cliff", tối đa 2 dòng ngăn bằng |) + chỉ tới tên kênh.
+    (28/12: link trong bình luận/mô tả Short KHÔNG bấm được, tên kênh và "Video có liên quan" thì bấm được)"""
     import skia
-    t = (f'<rect x="0" y="{VID_Y}" width="{SW}" height="608" fill="#000" fill-opacity="0.62"/>'
-         f'<rect x="120" y="{VID_Y+120}" width="840" height="150" rx="75" fill="#d62d20"/>'
-         f'<path d="M250 {VID_Y+160} L250 {VID_Y+230} L312 {VID_Y+195} Z" fill="#fff"/>'
-         f'<text x="640" y="{VID_Y+223}" font-size="66" font-weight="bold" text-anchor="middle" fill="#fff">本編はチャンネルで</text>'
-         f'<text x="540" y="{VID_Y+370}" font-size="54" font-weight="bold" text-anchor="middle" fill="#111" stroke="#111" stroke-width="10">@kaisha_no_sato をタップ</text>'
-         f'<text x="540" y="{VID_Y+370}" font-size="54" font-weight="bold" text-anchor="middle" fill="#ffe14d">@kaisha_no_sato をタップ</text>'
-         f'<text x="540" y="{VID_Y+470}" font-size="46" font-weight="bold" text-anchor="middle" fill="#111" stroke="#111" stroke-width="9">チャンネル登録もぜひ</text>'
-         f'<text x="540" y="{VID_Y+470}" font-size="46" font-weight="bold" text-anchor="middle" fill="#fff">チャンネル登録もぜひ</text>')
+    def tx(y, size, s_, fill, sw=10):
+        a_ = f'x="540" y="{y}" font-size="{size}" font-weight="bold" text-anchor="middle"'
+        return (f'<text {a_} fill="#111" stroke="#111" stroke-width="{sw}">{R.esc(s_)}</text><text {a_} fill="{fill}">{R.esc(s_)}</text>')
+    L = [x for x in cliff.split("|") if x][:2] or ["この続きは？"]
+    size = min(92, int(960 / max(len(x) for x in L)))
+    t = f'<rect x="0" y="{VID_Y}" width="{SW}" height="608" fill="#000" fill-opacity="0.72"/>'
+    y = VID_Y + (150 if len(L) == 2 else 200)
+    for x in L:
+        t += tx(y, size, x, "#ffe14d", 14); y += int(size * 1.3)
+    t += (f'<rect x="120" y="{VID_Y+330}" width="840" height="130" rx="65" fill="#d62d20"/>'
+          f'<path d="M190 {VID_Y+363} L190 {VID_Y+427} L246 {VID_Y+395} Z" fill="#fff"/>'
+          f'<text x="585" y="{VID_Y+417}" font-size="62" font-weight="bold" text-anchor="middle" fill="#fff">答えは本編で</text>'
+          + tx(VID_Y + 540, 46, "@kaisha_no_sato をタップ", "#ffffff", 9))
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{SW}" height="{SH}" viewBox="0 0 {SW} {SH}">{t}</svg>'
     svg = R._TEXT_RE.sub(R._text_to_path, svg)
     dom = skia.SVGDOM.MakeFromStream(skia.MemoryStream(skia.Data.MakeWithCopy(svg.encode())))
@@ -151,7 +158,7 @@ def main(arg):
     out = os.path.join(ep_dir, "output", "shorts")
     os.makedirs(out, exist_ok=True)
     rows, total = _timeline(ep_dir, ep)
-    R.prepare_glyphs("".join(s.get("hook", "") for s in cfg) + "続きは本編で佐藤くんが語る本編はチャンネルで@kaisha_no_satoをタップチャンネル登録もぜひ")
+    R.prepare_glyphs("".join(s.get("hook", "") + s.get("cliff", "") for s in cfg) + "この続きは？答えは本編で続きは本編で佐藤くんが語る本編はチャンネルで@kaisha_no_satoをタップチャンネル登録もぜひ")
     ep_title = m.get("title", "")
     posts = [f"# Shorts + X — {ep}  (tập chính: {ep_title})\n",
              "Cách đăng Shorts: YouTube Studio > Tạo > Tải video lên (điện thoại hoặc máy tính), dán tiêu đề + mô tả,\n"
@@ -164,7 +171,7 @@ def main(arg):
         png = os.path.join(out, f"_ov{k}.png")
         _overlay(png, s.get("hook", ""), "続きは本編で")
         cta_png = os.path.join(out, f"_cta{k}.png")
-        _overlay_cta(cta_png)
+        _overlay_cta(cta_png, s.get("cliff", ""))
         t_cta = max(0.0, (b - a) - CTA_S)
         mp4 = os.path.join(out, f"{ep}_s{k}.mp4")
         fc = (f"[0:v]split[a][b];[a]crop=iw:ih*0.68:0:0,scale=-2:{SH},crop={SW}:{SH},boxblur=30:2,eq=brightness=-0.3[bg];"   # nền mờ lấy phần trên khung: không lộ phụ đề nhoè

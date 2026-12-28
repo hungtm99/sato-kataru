@@ -23,8 +23,8 @@
     "title_vi": "Viên cảnh sát bị cười \"chưa từng lái mô tô mà đòi…?\" → người dẫn đầu đoàn chạy Ekiden đầu năm",
     "script_vi": "series/vi/s05_shirobai.md",
     "shorts_vi": [
-      "\"Ai không dựng được xe 300 kg thì không được lái\": bức tường đầu tiên",
-      "Chạy đầu đoàn Ekiden, khó nhất không phải là tốc độ"
+      "Xe 300 kg đổ xuống: bạn có dựng nổi không?",
+      "Dẫn đầu đoàn chạy: khó nhất không phải là tốc độ?"
     ]
   },
   "z39_satou": {
@@ -61,5 +61,14 @@
     "title_jp": "【由来】110番はなぜ「1・1・0」？最後の0に隠れた工夫【アニメ】",
     "title_vi": "Vì sao gọi cảnh sát là 1-1-0? Mẹo nhỏ ẩn trong số 0 cuối cùng",
     "script_vi": "series/vi/z45.md"
+  },
+  "s06_shinkansen": {
+    "title_jp": "「布団が、勝手にふくらむ」新幹線の運転士の24時間…15秒単位で生きる男のリアル【アニメ】",
+    "title_vi": "\"Tấm chăn tự phồng lên\": 24 giờ của lái tàu Shinkansen… đời thật của người sống theo từng 15 giây",
+    "script_vi": "series/vi/s06_shinkansen.md",
+    "shorts_vi": [
+      "Chạy 285 km/h và tính toán không ngừng. Đang lái mà đau bụng thì sao?",
+      "\"Cậu lái à? Xin lỗi, tớ…\": câu nói của bạn thuở nhỏ khi xuống tàu"
+    ]
   }
 }

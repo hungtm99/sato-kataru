@@ -1,0 +1,216 @@
+# 〇〇になるまで図鑑 「新幹線の運転士の24時間」 ※全編ナレーション（佐藤の語り）。会話なし。
+# 新しい切り口（28/12/2026）：「なり方」より「なったあとの生活」。24時間を追いながら、そこまでの道のりを回想ではさむ。
+# 主人公「あなた」を佐藤が演じる。人物・会社は架空。鉄道会社名・車両名・実在の運転士の名前は出さない。
+# 数字は meta.json【参考】。「ある実在の運転士」＝平成5年入社→駅・車掌・在来線運転士→平成12年に新幹線（名前は伏せる）。
+# 人物の線：権田＝指導役のベテラン運転士（「客は、お前の顔を見ない。だが、ブレーキは全員が覚えてる」）
+#           黒川＝幼なじみ（結婚式に来てほしい → 行けない → 正月の列車に乗っていた）
+#           白石＝車掌　鬼頭＝点呼の担当／指令
+# 宙づりの問い：完璧な日ほど、誰にも気づかれない。それでも、なぜ続けるのか。→ 最後の「…寝てた」で答え。
+
+@scene zk_crew_bed night 佐藤:640 | オープニング
+!narration light
+!style 佐藤 base
+!act 佐藤 stand
+!bgm mystery
+N 佐藤 shock close push >N deadpan: 午前3時50分。布団が、/ひとりでに、ふくらみ始めた。
+N 佐藤 worry wide >N worry: 音は、しない。/背中だけが、ぐいっと/持ち上げられる。
+N 佐藤 deadpan push >N deadpan: 新幹線の運転士は、/寝坊が、許されない。
+
+@scene zk_cab day 佐藤:640 |
+!style 佐藤 railman
+!act 佐藤 stand
+!bgm tension
+N 佐藤 normal wide >N deadpan: 時速285キロ。/背中には、1,300人分の座席。
+N 佐藤 worry close >N worry: そして、この仕事には/少し変わった決まりがある。
+N 佐藤 deadpan front >N deadpan: 完璧にできた日ほど、/誰にも、気づかれない。
+!title 佐藤くんが語る 〇〇になるまで図鑑|24時間のリアル|新幹線の運転士
+
+# ───────── 午前11時30分
+@scene zk_rail_office day 佐藤:330 鬼頭:970 | 11:30 出勤と点呼
+!style 佐藤 railman
+!style 鬼頭 railman_nocap
+!act 佐藤 stand
+!act 鬼頭 clipboard
+!bgm calm
+!title 午前11時30分|1日目|出勤と点呼
+!show doc ある運転士の勤務|昼前に出勤|東京から新大阪へ運転|★そのまま大阪に泊まる|翌朝、東京へ戻る
+N 佐藤 normal wide: 1日目の、昼前。/あなたの24時間が始まる。
+N 佐藤 normal close: 出勤の時刻は、毎日ちがう。/乗る列車に合わせて、/分単位で決まるのだ。
+N >鬼頭 deadpan >佐藤 normal two >N deadpan: まず、アルコールの検査。/そして、体調の確認。
+N 佐藤 worry front >N worry: 前の日の夕食から、/もう仕事は始まっている。
+N 佐藤 normal document push >N deadpan: 次に、懐中時計を合わせる。/職場の正確な時計と、/秒まで、ぴったりと。
+
+@scene zk_rail_office day 佐藤:640 |
+!act 佐藤 document
+N 佐藤 normal wide: 運転台には、この時計を/置くための場所がある。
+N 佐藤 shock close >N deadpan: なぜ、そこまで秒にこだわるのか。/理由は、時刻表にある。
+!show doc 運転士の時刻表|お客さんの時刻表　分の単位|★運転士の時刻表　15秒の単位|発車・到着だけでなく|通過する時刻も決まっている
+N 佐藤 worry push >N worry: 東海道の新幹線では、発車も通過も、/15秒の単位で決まっている。
+
+# ───────── 回想1
+@scene zk_rail_platform day 佐藤:330 黒川:960 | ここまでの道のり（1）
+!style 佐藤 student
+!style 黒川 student
+!act 佐藤 stand
+!act 黒川 stand
+!bgm calm
+!caption 10年前
+N 佐藤 happy wide >N happy: 10年前。あなたは、/ホームの端で列車を見ていた。
+N >黒川 smirk >佐藤 worry two >N deadpan: 「運転士？ 毎日、/座ってるだけだろ」/幼なじみは、そう笑った。
+N 佐藤 normal push >N deadpan: でも、入社してすぐ/運転できるわけではない。
+
+@scene zk_rail_aisle day 佐藤:640 |
+!style 佐藤 railman
+!act 佐藤 stand
+!show doc 運転席までの道（一例）|駅の仕事|車掌の仕事|社内の選考と、養成所|★国の運転免許（新幹線は専用）
+N 佐藤 normal wide: 多くの場合、最初は駅。/次に、車掌。
+N 佐藤 fake_sad front >N deadpan: 運転席は、まだ遠い。/毎日、いちばん後ろの車両から、/先頭を見ていた。
+N 佐藤 worry close >N worry: 赤ちゃんを抱いた人。/つえをついた人。/揺れる通路を、毎日歩いた。
+N 佐藤 normal front >N deadpan: この景色が、あとで/あなたのブレーキを変えることになる。
+
+# ───────── 午後
+@scene zk_cab day 佐藤:640 | 14:00 時速285キロの計算
+!style 佐藤 railman
+!act 佐藤 stand
+!bgm tension
+!title 午後2時|1日目|東京を出発
+N 佐藤 deadpan wide >N deadpan: 午後。東京を発車。/運転室には、基本、あなた1人。
+N 佐藤 worry close >N worry: 最高速度は、時速285キロ。/1秒で、約80メートル進む。
+N 佐藤 normal push >N deadpan: では、運転士は/何をしているのか。/実は、ずっと計算をしている。
+!show doc 頭の中の計算（例）|次の駅まで　残り19キロ|通過の時刻まで　あと4分|★必要な速さ　時速285キロ|速すぎても、遅すぎても、だめ
+N 佐藤 worry front >N worry: 残り19キロで、あと4分。/必要な速さは、時速285キロ。/もう、最高速度だ。
+N 佐藤 normal close >N deadpan: 坂道、カーブ、風、前の列車。/条件が変わるたびに、/答えを出し直す。
+N 佐藤 worry front >N worry: 見習いのころは、紙に書いて/必死に計算した。/今は、数秒で答えが出る。
+N 佐藤 fake_sad wide >N worry: ある運転士は、こう話している。/体より、脳みそが/めちゃくちゃ疲れる、と。
+
+@scene zk_cab day 佐藤:640 |
+!act 佐藤 stand
+N 佐藤 worry front >N worry: そして、誰もが気になる、/あの問題。
+!pause 0.5
+N 佐藤 shock close push >N worry: もし、運転中に/おなかが痛くなったら？
+N 佐藤 deadpan wide >N deadpan: 勝手に席を離れることは、/絶対に、できない。
+N 佐藤 normal explain >N deadpan: 無線で知らせて、/途中の駅で交代してもらう。/それが、鉄道の基本だ。
+N 佐藤 worry front >N worry: ただ、交代すれば、/その先の予定も、/全部、組み直しになる。
+N 佐藤 worry close >N worry: だから、乗る前には/コーヒーを飲まない、/という乗務員もいる。
+
+# ───────── 回想2
+@scene zk_exam_hall day 佐藤:640 | ここまでの道のり（2）
+!style 佐藤 rookie
+!act 佐藤 study
+!bgm calm
+!caption 6年前　養成所
+!show doc 運転免許の試験|身体検査|適性検査|筆記試験|★技能試験
+N 佐藤 worry wide >N worry: 養成所では、法律、電気、/ブレーキのしくみを学ぶ。
+N 佐藤 worry study close: 身体、適性、筆記、技能。/1つでも落ちれば、/運転席には座れない。
+N 佐藤 normal push >N deadpan: ある実在の運転士は、/駅、車掌、在来線の運転を経験し、/入社7年目に、新幹線へ進んだ。
+
+@scene zk_cab day 権田:330 佐藤:950 |
+!style 佐藤 railman
+!style 権田 railman
+!act 権田 stand
+!act 佐藤 stand
+!caption 見習いのころ
+N >権田 deadpan >佐藤 worry two >N deadpan: 見習いのあなたの横には、/ベテランの指導役が立った。
+N 佐藤 worry close shake >N worry: 駅に着く。ガクン。/停止位置は、合っていた。/でも、車内が揺れた。
+N >権田 angry close >N deadpan: 「客は、お前の顔を見ない。/だが、ブレーキは/全員が、覚えてるぞ」
+!pause 0.6
+N 佐藤 sad front >N worry: 思い出したのは、あの通路。/赤ちゃんを抱いて、/立っていた人の足もとだった。
+N 佐藤 normal push >N deadpan: その日から、あなたは/「止まった」と気づかれない/ブレーキを、目指した。
+
+# ───────── 夜
+@scene zk_rail_platform night 佐藤:640 | 夜 大阪に泊まる
+!style 佐藤 railman
+!act 佐藤 bag
+!bgm calm
+!title 夜|1日目|家には、帰らない
+N 佐藤 happy wide >N happy: 夜。新大阪に、到着。/今日の列車は、定刻どおり。
+N 佐藤 normal close: でも、家には帰らない。/運転士の仕事に、/泊まりは、つきものだ。
+
+@scene zk_crew_room night 佐藤:640 |
+!style 佐藤 base
+!act 佐藤 stand
+N 佐藤 worry wide >N deadpan: 小さな部屋に、ベッドが1つ。/明日の時刻表を、/もう一度だけ、確かめる。
+N 佐藤 normal phone >N deadpan: スマホに、写真が届いていた。/幼なじみの、結婚式だった。
+N 佐藤 sad close push >N worry: 「お前の席、空けといたぞ」
+!pause 0.7
+N 佐藤 worry front >N worry: 行きたかった。でも、その日も/あなたは、東京へ向かう/列車の中にいた。
+N 佐藤 worry wide >N worry: 土曜も、日曜も、正月も。/みんなが移動する日ほど、/あなたは、運転席にいる。
+!show doc 布団がふくらむ装置|空気の袋を、布団の下に敷く|時間になると、背中を持ち上げる|★音で、仲間を起こさないため|鉄道会社や消防署で使われる
+N 佐藤 normal explain: 布団の下には、空気の袋。/時間になると、ふくらんで、/背中を持ち上げる。
+N 佐藤 worry close >N worry: 時計のベルでは、/となりで眠る仲間まで、/起こしてしまうからだ。
+
+# ───────── 翌朝
+@scene zk_crew_bed night 佐藤:640 | 3:50 起床
+!style 佐藤 railman_nocap
+!act 佐藤 stand
+!bgm tension
+!title 午前3時50分|2日目|布団が、ふくらむ
+N 佐藤 shock close >N deadpan: そして、午前3時50分。/背中が、ぐいっと上がる。
+N 佐藤 worry wide >N worry: 窓の外が、白い。/雪だった。
+N 佐藤 deadpan push >N deadpan: 今日は、1月3日。/ふるさとから帰る人で、/1年でも、とくに混む日だ。
+
+@scene zk_rail_office day 佐藤:330 鬼頭:970 |
+!style 佐藤 railman
+!style 鬼頭 railman_nocap
+!act 佐藤 document
+!act 鬼頭 clipboard
+!caption 早朝の点呼
+N >鬼頭 worry >佐藤 worry two >N worry: 「雪の区間は、速度を落とします。/遅れが、出ると思います」
+N 佐藤 worry front >N worry: ふるさとの土産を持って、/明日の仕事へ戻る人たち。/今日は、満席だ。
+N 佐藤 worry close >N worry: 東海道の新幹線は、/多い日で、1日400本以上。/1本の遅れは、後ろへ広がる。
+
+@scene zk_cab_snow day 佐藤:640 | 雪の中の運転
+!style 佐藤 railman
+!act 佐藤 stand
+!bgm tension
+!title 午前7時|2日目|雪の区間へ
+N 佐藤 worry wide >N worry: 前が、白い。/速度を、落とす。/時計の針だけが、進んでいく。
+N 佐藤 deadpan close push >N deadpan: 遅れは、5分になった。
+N 佐藤 worry front >N worry: 急ぎたい。でも、/急いで取り返せる遅れと、/取り返しては、いけない遅れがある。
+N 佐藤 normal close >N deadpan: 雪の区間では、待つ。/抜けたら、秒を拾う。/ひとつずつ、ていねいに。
+N 佐藤 worry wide >N worry: 後ろの車両では、車掌が/おわびの放送をしている。/その声は、ここには届かない。
+N 佐藤 deadpan push >N deadpan: 計算する。走る。/もう一度、計算する。
+!pause 0.5
+N 佐藤 normal wide >N deadpan: 遅れは、3分。/そして、2分になった。
+
+# ───────── 到着
+@scene zk_cab day 佐藤:640 | 東京、到着
+!style 佐藤 railman
+!act 佐藤 stand
+!bgm calm
+!title 午前9時すぎ|2日目|最後のブレーキ
+N 佐藤 worry wide >N worry: 東京が、近づく。/車内では、もう、/たくさんの人が立っている。
+N 佐藤 worry front >N worry: 頭に浮かぶのは、あの通路。/赤ちゃんを抱いて/立っている、誰かの足もと。
+N 佐藤 normal close: 最近は、止まる操作を助ける/装置の導入も進んでいる。
+N 佐藤 deadpan push >N deadpan: それでも、最後に/責任を持つのは、/いちばん前に座る、1人だ。
+
+@scene zk_rail_aisle day 白石:640 |
+!style 白石 railman_nocap
+!act 白石 stand
+N >白石 worry wide >N worry: 通路には、大きな荷物。/眠った子を、抱いた人。
+N >白石 shock close push >N deadpan: 車掌は、窓の外を見た。/いつのまにか、/景色が、止まっていた。
+
+@scene zk_rail_platform day 佐藤:330 黒川:960 |
+!style 佐藤 railman
+!style 黒川 mid
+!act 佐藤 stand
+!act 黒川 bag
+!bgm triumph
+N 佐藤 normal wide: 乗客たちが、降りていく。/誰も、運転席を見ない。
+N 佐藤 normal close >N deadpan: それで、いい。/怒る人も、転んだ人も、/いなかったのだから。
+N >黒川 shock >佐藤 shock two >N happy: その中に、見覚えのある顔。/結婚式に行けなかった、/あの幼なじみだった。
+N >黒川 smirk close >N deadpan: 「え、お前が運転してたの？/ごめん、俺…」
+!pause 0.8
+N >黒川 happy >佐藤 worry two >N deadpan: 「ずっと、寝てた」
+!pause 0.6
+N 佐藤 happy close push >N happy: それは、あなたが/今まで聞いた中で、/一番うれしい感想だった。
+
+# ───────── まとめ
+@scene zk_cab day 佐藤:640 | まとめ
+!style 佐藤 railman
+!act 佐藤 stand
+!bgm calm
+N 佐藤 normal wide >N deadpan: 15秒の単位で走り、/布団に起こされ、/祝日ほど、家にいない。
+N 佐藤 deadpan push >N deadpan: それでも、誰かが/安心して眠れたなら。/その日は、完璧だったのだ。
+N 佐藤 happy front >N happy: あなたなら、この生活、/何日続けられそう？/コメントで教えてほしい。
+N 佐藤 happy bow wide >N happy: チャンネル登録も、/よろしくお願いします。

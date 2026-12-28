@@ -50,7 +50,7 @@ jobs:
         if: steps.check.outputs.todo == 'yes'
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg fonts-noto-cjk
+          sudo apt-get install -y -q ffmpeg fonts-noto-cjk libegl1 libgl1 libfontconfig1
           pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg
           pip install -q skia-python || echo "skia-python không cài được, dùng resvg (chậm hơn)"
           python -c "import skia; print('skia OK', skia.__version__)" || true
@@ -90,7 +90,6 @@ jobs:
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
           TZ: Asia/Ho_Chi_Minh
-          STOP_VOICEVOX_CMD: docker stop $(docker ps -q --filter ancestor=voicevox/voicevox_engine:cpu-latest)
         run: |
           rm -f build/auto/lock
           python engine/auto_pipeline.py

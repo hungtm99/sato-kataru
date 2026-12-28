@@ -1,4 +1,4 @@
-# Số liệu kênh (YouTube API), kéo lúc 2026-12-28 18:32:46, đến hết 2026-12-27
+# Số liệu kênh (YouTube API), kéo lúc 2026-12-28 19:06:52, đến hết 2026-12-27
 
 Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị lấy từ Reporting API nên có thể trễ 1–2 ngày.
 

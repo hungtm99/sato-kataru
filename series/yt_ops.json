@@ -60,7 +60,8 @@
       "action": "banner",
       "file": "series/channel/banner.png",
       "note": "đổi tên kênh 28/12",
-      "done": false
+      "done": true,
+      "result": "đã đổi ảnh bìa kênh"
     }
   ]
 }

@@ -1368,6 +1368,210 @@ def zk_tokuso_room(time="night"):
 def zk_tokuso_room_fg(time="night"):
     return zk_war_room_fg(time)
 
+# ================================================================== s05_shirobai (28/12/2026)
+def _moto(fallen=False):
+    """Mô tô trắng kiểu tuần tra, không logo/biển số/hãng. Gốc (0,0) = giữa hai bánh, mặt đất y=0, đầu xe bên phải."""
+    def wheel(x):
+        return (f'<circle cx="{x}" cy="-78" r="78" fill="#1d1d21" stroke="{INK}" stroke-width="4"/>'
+                f'<circle cx="{x}" cy="-78" r="50" fill="#c9ced6" stroke="{INK}" stroke-width="4"/>'
+                f'<circle cx="{x}" cy="-78" r="34" fill="none" stroke="#7d8692" stroke-width="7"/>'
+                f'<circle cx="{x}" cy="-78" r="12" fill="#5b626c" stroke="{INK}" stroke-width="3"/>')
+    return (wheel(-205) + wheel(215)
+            + f'<path d="M215,-78 L150,-255" stroke="{INK}" stroke-width="22"/><path d="M215,-78 L150,-255" stroke="#aeb5bf" stroke-width="13"/>'
+            f'<path d="M-60,-60 L110,-60 L130,-150 L-90,-150 Z" fill="#4a4f58" stroke="{INK}" stroke-width="5"/>'
+            + "".join(f'<path d="M-40,{y} L104,{y}" stroke="#767d88" stroke-width="5"/>' for y in (-130, -112, -94, -76))
+            + f'<path d="M-250,-62 L-40,-52 L-40,-34 L-262,-40 Z" fill="#c9ced6" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M-265,-170 L-120,-205 L60,-205 Q110,-262 165,-262 L215,-215 L150,-128 L-60,-138 Z" fill="#fbfcfd" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M-70,-172 L150,-160 L182,-196" stroke="#2f62b8" stroke-width="10" fill="none"/>'
+            f'<path d="M-190,-214 Q-70,-236 30,-208 L30,-192 L-190,-190 Z" fill="#26262b" stroke="{INK}" stroke-width="4"/>'
+            f'<rect x="-308" y="-262" width="112" height="86" rx="12" fill="#fbfcfd" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M-308,-226 L-196,-226" stroke="#c9ced6" stroke-width="4"/>'
+            f'<path d="M-296,-262 L-296,-318" stroke="{INK}" stroke-width="7"/><circle cx="-296" cy="-324" r="13" fill="#e53935" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M150,-262 Q176,-352 214,-344 Q246,-290 236,-226 L190,-214 Z" fill="#bfe0f2" stroke="{INK}" stroke-width="5" opacity="0.9"/>'
+            f'<path d="M165,-262 Q240,-250 262,-196 L214,-168 L160,-206 Z" fill="#fbfcfd" stroke="{INK}" stroke-width="5"/>'
+            f'<ellipse cx="250" cy="-204" rx="12" ry="19" fill="#fff6c9" stroke="{INK}" stroke-width="4"/>'
+            f'<circle cx="196" cy="-250" r="12" fill="#e53935" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M96,-262 L150,-276" stroke="{INK}" stroke-width="11" stroke-linecap="round"/>')
+
+
+def _cone(x, y, k=1.0):
+    return (f'<path d="M{x-24*k:.0f},{y} L{x+24*k:.0f},{y} L{x+7*k:.0f},{y-62*k:.0f} L{x-7*k:.0f},{y-62*k:.0f} Z" fill="#f2622e" stroke="{INK}" stroke-width="3.5"/>'
+            f'<path d="M{x-16*k:.0f},{y-22*k:.0f} L{x+16*k:.0f},{y-22*k:.0f} L{x+11*k:.0f},{y-40*k:.0f} L{x-11*k:.0f},{y-40*k:.0f} Z" fill="#fff"/>')
+
+
+def _crowd(x0, x1, y, seed, flags=True):
+    r = random.Random(seed); out = []
+    for row, (dy, k) in enumerate(((0, 0.9), (34, 1.05))):
+        x = x0 + row * 24
+        while x < x1:
+            col = r.choice(("#5c7fa8", "#b5566a", "#6d9a6a", "#d2a65a", "#7a6aa8", "#8a8f98", "#c9744a", "#3f6f7a"))
+            hair = r.choice(("#2b2523", "#3d2f28", "#54463e", "#1f1f24"))
+            h = r.randint(-10, 10)
+            out.append(f'<path d="M{x-26*k:.0f},{y+dy+92} Q{x-26*k:.0f},{y+dy+22+h} {x},{y+dy+20+h} Q{x+26*k:.0f},{y+dy+22+h} {x+26*k:.0f},{y+dy+92} Z" fill="{col}" stroke="{INK}" stroke-width="3"/>'
+                       f'<circle cx="{x}" cy="{y+dy+h}" r="{21*k:.0f}" fill="#f6d3b5" stroke="{INK}" stroke-width="3"/>'
+                       f'<path d="M{x-21*k:.0f},{y+dy+h-2} A{21*k:.0f},{21*k:.0f} 0 0 1 {x+21*k:.0f},{y+dy+h-2} Q{x},{y+dy+h-14} {x-21*k:.0f},{y+dy+h-2} Z" fill="{hair}"/>')
+            if flags and r.random() < 0.4:
+                c2 = r.choice(("#f1c40f", "#e67e22", "#2f9e6e", "#3f74cc"))
+                out.append(f'<path d="M{x+22},{y+dy+40} L{x+34},{y+dy-46}" stroke="{INK}" stroke-width="4"/><path d="M{x+34},{y+dy-46} l40,8 l-36,20 Z" fill="{c2}" stroke="{INK}" stroke-width="3"/>')
+            x += int(r.randint(46, 60) * k)
+    return "".join(out)
+
+
+@_reg
+def zk_ekiden(time="day"):
+    """Đại lộ ngày đầu năm: khán giả hai bên, cờ cổ vũ trơn; không tên giải, không tên trường."""
+    p = ['<defs>' + _grad("zk_sky_ek", "#7fbdf0", "#eef7fd") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_ek)"/>',
+         '<path d="M-200,330 L60,210 L190,270 L420,120 L520,180 L640,150 L900,290 L1480,250 L1480,420 L-200,420 Z" fill="#c3d6e6"/>'
+         '<path d="M330,178 L420,120 L520,180 L486,196 L450,172 L420,196 L384,176 Z" fill="#ffffff"/>',
+         _skyline(-200, 330, 400, 501, False, 120), _skyline(960, 1480, 400, 502, False, 150)]
+    for x in (40, 250, 1010, 1230):
+        p.append(f'<rect x="{x-6}" y="280" width="12" height="130" fill="#7a5a40"/><ellipse cx="{x}" cy="270" rx="52" ry="60" fill="#8fae6a" stroke="#5d7a42" stroke-width="3"/>')
+    p.append(_crowd(-190, 1480, 330, 71))
+    p.append(f'<rect x="-200" y="430" width="1680" height="26" fill="#f4f6f8" stroke="{INK}" stroke-width="3"/>'
+             + "".join(f'<rect x="{x}" y="434" width="60" height="18" fill="#e4573d"/>' for x in range(-190, 1480, 120)))
+    p.append('<rect x="-200" y="456" width="1680" height="460" fill="#6f747c"/>'
+             '<path d="M-200,470 L1480,470" stroke="#ffffff" stroke-width="7"/>'
+             + "".join(f'<path d="M{x},600 L{x+150},600" stroke="#ffffff" stroke-width="10"/>' for x in range(-180, 1480, 260)))
+    p.append(_night(time, 0.25))
+    return "".join(p)
+
+
+@_reg
+def zk_ekiden_fg(time="day"):
+    return f'<ellipse cx="640" cy="688" rx="330" ry="18" fill="#000" opacity="0.25"/><g transform="translate(650,690)">{_moto()}</g>'
+
+
+@_reg
+def zk_ekiden_walk(time="day"):
+    return zk_ekiden(time)
+
+
+@_reg
+def zk_moto_yard(time="day"):
+    """Sân tập mô tô: vạch số 8, cầu hẹp, cọc tiêu, dãy xe trắng phía xa."""
+    p = ['<defs>' + _grad("zk_sky_my", "#8cc4ee", "#eaf5fc") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_my)"/>',
+         '<path d="M-200,360 Q100,250 380,330 T900,300 T1480,340 L1480,430 L-200,430 Z" fill="#8fb07a"/>',
+         f'<rect x="-120" y="250" width="430" height="150" fill="#e3e6ea" stroke="#7d8692" stroke-width="5"/>'
+         f'<path d="M-150,250 L340,250 L310,214 L-120,214 Z" fill="#6d7f96" stroke="#4a5566" stroke-width="5"/>'
+         + "".join(f'<rect x="{x}" y="290" width="110" height="110" fill="#aab3bf" stroke="#7d8692" stroke-width="4"/>'
+                   + "".join(f'<path d="M{x},{y} L{x+110},{y}" stroke="#8d96a1" stroke-width="3"/>' for y in range(306, 400, 16)) for x in (-90, 40, 170)),
+         _txt(95, 242, "訓練コース", 22, "#ffffff", "bold")]
+    p.append('<rect x="-200" y="400" width="1680" height="520" fill="#8b9098"/>'
+             '<path d="M-200,404 L1480,404" stroke="#6b7078" stroke-width="5"/>')
+    for i, x in enumerate((880, 1010, 1140)):
+        p.append(f'<g transform="translate({x},432) scale(0.24)">{_moto()}</g>')
+    p.append('<ellipse cx="300" cy="500" rx="150" ry="34" fill="none" stroke="#ffffff" stroke-width="7"/>'
+             '<ellipse cx="590" cy="500" rx="150" ry="34" fill="none" stroke="#ffffff" stroke-width="7"/>'
+             f'<path d="M820,520 L1240,540 L1240,556 L820,534 Z" fill="#e8d9b0" stroke="{INK}" stroke-width="4"/>'
+             + "".join(_cone(x, y, k) for x, y, k in ((60, 480, 0.7), (300, 508, 0.8), (590, 508, 0.8), (780, 484, 0.7), (1290, 500, 0.8), (-60, 560, 1.0))))
+    p.append(_night(time, 0.35))
+    return "".join(p)
+
+
+@_reg
+def zk_moto_ride(time="day"):
+    return zk_moto_yard(time)
+
+
+@_reg
+def zk_moto_ride_fg(time="day"):
+    return zk_ekiden_fg(time) + _cone(120, 700, 1.4) + _cone(1190, 700, 1.4)
+
+
+@_reg
+def zk_moto_fall(time="day"):
+    """Xe đổ nằm bên cạnh nhân vật (bài dựng xe): đặt cao để không bị hộp phụ đề che."""
+    return (zk_moto_yard(time) + '<ellipse cx="960" cy="506" rx="290" ry="24" fill="#000" opacity="0.28"/>'
+            f'<g transform="translate(950,512) scale(0.92,0.5) skewX(-18)">{_moto()}</g>')
+
+
+@_reg
+def zk_moto_road(time="day"):
+    """Quốc lộ: rào chắn, đèn, xe cộ chung chung."""
+    n = time != "day"
+    p = ['<defs>' + _grad("zk_sky_mr", "#0f1a3a" if n else "#79b8ee", "#33477a" if n else "#e6f3fc") + '</defs>',
+         f'<rect {FULL} fill="url(#zk_sky_mr)"/>', _skyline(-200, 1480, 400, 611, n, 190)]
+    for x, col in ((90, "#c0504a"), (1040, "#4f7fb5")):
+        p.append(f'<path d="M{x},420 Q{x+6},372 {x+58},366 L{x+92},326 L{x+196},326 L{x+232},368 Q{x+276},374 {x+278},420 Z" fill="{col}" stroke="{INK}" stroke-width="4"/>'
+                 f'<path d="M{x+76},366 L{x+100},338 L{x+140},338 L{x+140},366 Z M{x+150},338 L{x+190},338 L{x+214},366 L{x+150},366 Z" fill="#cfe6f5" stroke="{INK}" stroke-width="3"/>'
+                 f'<circle cx="{x+66}" cy="420" r="25" fill="#1d1d21" stroke="{INK}" stroke-width="3"/><circle cx="{x+214}" cy="420" r="25" fill="#1d1d21" stroke="{INK}" stroke-width="3"/>')
+    for x in (430, 860):
+        p.append(f'<path d="M{x},430 L{x},150 Q{x},120 {x+70},118" stroke="#7d8692" stroke-width="10" fill="none"/><rect x="{x+60}" y="108" width="66" height="18" rx="6" fill="{"#ffe9a8" if n else "#dfe3e8"}" stroke="{INK}" stroke-width="3"/>')
+    p.append(f'<rect x="-200" y="440" width="1680" height="480" fill="#666b73"/><path d="M-200,436 L1480,436" stroke="#dfe3e8" stroke-width="16"/>'
+             + "".join(f'<rect x="{x}" y="424" width="12" height="40" fill="#aeb5bf"/>' for x in range(-180, 1480, 120))
+             + '<path d="M-200,486 L1480,486" stroke="#ffffff" stroke-width="6"/>'
+             + "".join(f'<path d="M{x},606 L{x+150},606" stroke="#ffffff" stroke-width="10"/>' for x in range(-180, 1480, 260)))
+    p.append(_night(time, 0.15))
+    return "".join(p)
+
+
+@_reg
+def zk_moto_road_fg(time="day"):
+    return zk_ekiden_fg(time)
+
+
+@_reg
+def zk_moto_meet(time="day"):
+    """Đại hội tay nghề toàn quốc: khán đài, cờ dây, đường cua."""
+    p = ['<defs>' + _grad("zk_sky_mm", "#5fb0f0", "#e3f3fd") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_mm)"/>',
+         '<path d="M-200,250 L1480,250 L1480,430 L-200,430 Z" fill="#c9ced6"/>'
+         + "".join(f'<path d="M-200,{y} L1480,{y}" stroke="#9aa2ad" stroke-width="4"/>' for y in (290, 330, 370)),
+         _crowd(-190, 1480, 260, 93, False),
+         f'<rect x="400" y="120" width="480" height="70" rx="6" fill="#ffffff" stroke="#2f62b8" stroke-width="7"/>' + _txt(640, 168, "全国大会", 42, "#24477f")]
+    p.append("".join(f'<path d="M{x},96 l22,42 l22,-42 Z" fill="{("#f1c40f", "#e4573d", "#2f9e6e", "#3f74cc")[(x // 60) % 4]}" stroke="{INK}" stroke-width="2.5"/>' for x in range(-180, 1480, 60))
+             + '<path d="M-200,96 L1480,96" stroke="#3a3a40" stroke-width="4"/>')
+    p.append('<rect x="-200" y="430" width="1680" height="490" fill="#7d828a"/>'
+             '<path d="M-200,560 Q200,440 640,520 T1480,470" stroke="#ffffff" stroke-width="8" fill="none"/>'
+             + "".join(_cone(x, y, k) for x, y, k in ((40, 510, 0.8), (240, 492, 0.7), (1020, 506, 0.7), (1220, 500, 0.8))))
+    return "".join(p)
+
+
+@_reg
+def zk_moto_meet_fg(time="day"):
+    return zk_ekiden_fg(time)
+
+
+@_reg
+def zk_koban(time="day"):
+    """Bốt cảnh sát khu phố: quầy, bản đồ, đèn đỏ tròn; biển 交番 chung chung."""
+    n = time != "day"
+    p = [f'<rect {FULL} fill="{"#cfd4dc" if not n else "#aeb6c4"}"/>',
+         f'<rect x="430" y="70" width="420" height="330" fill="{"#16213f" if n else "#a9d3ef"}" stroke="#6b737e" stroke-width="10"/>',
+         f'<svg x="436" y="76" width="408" height="318" viewBox="436 76 408 318">{_skyline(430, 850, 400, 733, n, 150)}</svg>',
+         '<path d="M640,70 L640,400" stroke="#6b737e" stroke-width="10"/>',
+         f'<rect x="520" y="16" width="240" height="46" rx="4" fill="#24477f" stroke="{INK}" stroke-width="4"/>' + _txt(640, 50, "交番", 32, "#ffffff"),
+         f'<circle cx="800" cy="38" r="22" fill="#e53935" stroke="{INK}" stroke-width="4"/>']
+    p.append(f'<rect x="60" y="90" width="300" height="230" fill="#f3efe2" stroke="#8a7a5a" stroke-width="7"/>'
+             '<path d="M70,200 L350,170 M150,96 L180,314 M260,96 L240,314 M70,260 L350,280" stroke="#d8b46a" stroke-width="9"/>'
+             '<path d="M70,130 Q180,170 350,110" stroke="#7fb5d8" stroke-width="12" fill="none"/>'
+             + "".join(f'<circle cx="{x}" cy="{y}" r="8" fill="#e53935"/>' for x, y in ((170, 190), (250, 240))) + _txt(210, 352, "管内地図", 24, "#4a4f58", "bold"))
+    p.append(f'<rect x="950" y="110" width="260" height="190" fill="#ffffff" stroke="#8d96a1" stroke-width="6"/>' + _txt(1080, 146, "今月の目標", 24, "#24477f")
+             + "".join(f'<path d="M976,{y} L1184,{y}" stroke="#c3cad3" stroke-width="7"/>' for y in (178, 208, 238, 268)))
+    p.append('<rect x="-200" y="410" width="1680" height="510" fill="#a89f92"/>'
+             f'<rect x="-200" y="404" width="1680" height="12" fill="#7d766b"/>'
+             f'<rect x="930" y="380" width="330" height="90" fill="#8d96a1" stroke="{INK}" stroke-width="4"/><rect x="920" y="366" width="350" height="20" fill="#dfe3e8" stroke="{INK}" stroke-width="4"/>'
+             f'<rect x="980" y="322" width="70" height="44" rx="5" fill="#2b2f3a" stroke="{INK}" stroke-width="4"/>')
+    p.append(_night(time, 0.12))
+    return "".join(p)
+
+
+@_reg
+def zk_drill_yard(time="day"):
+    """Sân trường đào tạo: toà ký túc xá, học viên xếp hàng xa, cột cờ trống."""
+    p = ['<defs>' + _grad("zk_sky_dy", "#f6c58f" if time != "day" else "#8fc6ee", "#fdeed6" if time != "day" else "#eef7fd") + '</defs>',
+         f'<rect {FULL} fill="url(#zk_sky_dy)"/>',
+         f'<rect x="150" y="120" width="980" height="280" fill="#e9e4d8" stroke="#8a8478" stroke-width="6"/>'
+         + "".join(f'<rect x="{x}" y="{y}" width="60" height="44" fill="#9fc2d8" stroke="#8a8478" stroke-width="4"/>' for y in (150, 220, 290) for x in range(190, 1080, 96)),
+         f'<rect x="560" y="330" width="160" height="70" fill="#6b5a48" stroke="{INK}" stroke-width="4"/><rect x="500" y="100" width="280" height="44" fill="#24477f" stroke="{INK}" stroke-width="4"/>'
+         + _txt(640, 133, "警察学校", 30, "#ffffff"),
+         f'<path d="M60,410 L60,60" stroke="#aeb5bf" stroke-width="9"/><circle cx="60" cy="56" r="9" fill="#e3bb4b" stroke="{INK}" stroke-width="3"/>']
+    p.append('<rect x="-200" y="400" width="1680" height="520" fill="#d3b98c"/><path d="M-200,402 L1480,402" stroke="#a8905f" stroke-width="5"/>'
+             '<path d="M-200,540 Q640,470 1480,540" stroke="#ffffff" stroke-width="7" fill="none"/>')
+    for x in range(180, 1140, 62):
+        p.append(f'<path d="M{x-14},462 L{x-14},424 Q{x},412 {x+14},424 L{x+14},462 Z" fill="#3c5a94" stroke="{INK}" stroke-width="3"/><circle cx="{x}" cy="404" r="12" fill="#f6d3b5" stroke="{INK}" stroke-width="3"/><path d="M{x-12},402 A12,12 0 0 1 {x+12},402 Z" fill="#26262b"/><path d="M{x-7},462 L{x-7},482 M{x+7},462 L{x+7},482" stroke="#26262b" stroke-width="7"/>')
+    return "".join(p)
+
+
 def register():
     """Gắn các hàm zk_ vào module backgrounds để render.py tìm thấy bằng getattr(bg, tên)."""
     for name in NAMES:

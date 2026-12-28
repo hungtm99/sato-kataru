@@ -1,0 +1,157 @@
+{
+  "episode": 0,
+  "series": "〇〇になるまで図鑑",
+  "format": "narration",
+  "title_jp": "白バイ隊員になるまでの全8ステップ",
+  "title": "「バイクに乗ったこともないのに？」と笑われた警察官→駅伝の先頭を走る白バイ隊員になるまで【アニメ】",
+  "playlist": "佐藤くんが語る 〇〇になるまで図鑑",
+  "description": "白バイ隊員になるには？ いきなり応募はできません。警察官採用試験→警察学校→交番勤務→大型二輪免許と推薦→約300キロの車体を起こす訓練→交通機動隊→全国大会。そして、お正月の大学駅伝の先導へ。バイクに乗ったこともなかった「あなた」が、先頭を走るまでの8つのステップをアニメでたどります。\n\n📺 佐藤くんが語る 〇〇になるまで図鑑｜語り：佐藤くん\n\n{CHAPTERS}\n\n【参考】\n・TAC 警視庁 採用倍率（令和7年度 男性第1回・教養：受験者2,659人／最終合格935人） https://www.tac-school.co.jp/kouza_keisho/keisho_sk_idx/contents11.html\n・奈良県警察 採用案内（大卒6か月・大卒以外10か月・全寮制、起床6:30） https://www.police.pref.nara.jp/cmsfiles/contents/0000005/5620/R5joseipanh-3.pdf\n・愛媛県警察「白バイ隊員になるには」（警察学校→交番→専科→交通機動隊） https://www.police.pref.ehime.jp/kouki/nikki6.pdf\n・ヤングマシン 元白バイ隊員の解説（推薦と競争率、約300kg、引き起こし、新隊員訓練 約1か月） https://young-machine.com/2025/09/22/678606/\n・くるまのニュース 駅伝の白バイ（約20mの間隔、低速の難しさ） https://kuruma-news.jp/post/596330\n・ファイナンシャルフィールド（給与はほかの警察官と同じ制度） https://financial-field.com/income/entry-352233\n・長野県警察「白バイ今昔物語」（大正7年 赤バイ、昭和11年 白バイ） https://www.pref.nagano.lg.jp/police/rekishi/siro.html\n・警察庁 全国白バイ安全運転競技大会（競技種目） https://www.npa.go.jp/news/release/2026/dai56kaizennkokusirobaitaikai/taikaigaiyou.pdf\n\n※年数や選抜の流れは都道府県によって違います。この動画は一例です。\n※登場する人物・場面はすべて架空で、実在の隊員・大会・団体とは関係ありません。\n\n{CREDITS}\n\n#佐藤くんが語る #白バイ #駅伝 #警察官 #キャリア #アニメ",
+  "tags": [
+    "佐藤くんが語る",
+    "〇〇になるまで図鑑",
+    "白バイ隊員になるには",
+    "白バイ",
+    "白バイ隊員",
+    "交通機動隊",
+    "警察官になるには",
+    "警察学校",
+    "交番",
+    "駅伝 白バイ",
+    "駅伝 先導",
+    "大型二輪",
+    "引き起こし",
+    "キャリア",
+    "アニメ"
+  ],
+  "queries": [
+    "白バイ隊員 なるには",
+    "駅伝 白バイ 先導",
+    "警察学校 生活"
+  ],
+  "category": "映画とアニメ",
+  "altered_content": "いいえ（明らかに架空のアニメーション）",
+  "made_for_kids": false,
+  "thumbnail": {
+    "style": "quote",
+    "bg": "zk_koban",
+    "time": "day",
+    "scale": 1.8,
+    "head_y": 300,
+    "cast": [
+      [
+        "kurokawa",
+        290,
+        "smirk",
+        "zk_stand|police",
+        0.4,
+        []
+      ],
+      [
+        "sato",
+        930,
+        "worry",
+        "zk_stand|police",
+        -0.3,
+        [
+          "sweat"
+        ]
+      ]
+    ],
+    "top": "「免許もないのに？」",
+    "bottom": "→ 300キロの相棒",
+    "hi": [
+      "300キロ"
+    ],
+    "size_top": 112,
+    "size_bottom": 130,
+    "y_top": 124
+  },
+  "thumbnail_b": {
+    "style": "quote",
+    "bg": "zk_ekiden",
+    "time": "day",
+    "scale": 1.7,
+    "head_y": 320,
+    "cast": [
+      [
+        "sato",
+        640,
+        "deadpan",
+        "zk_stand|rider_helmet",
+        0.0,
+        [
+          "shine"
+        ]
+      ]
+    ],
+    "top": "後ろ20mに、選手",
+    "bottom": "倒せば、終わり",
+    "hi": [
+      "終わり"
+    ],
+    "size_top": 118,
+    "size_bottom": 150,
+    "y_top": 122
+  },
+  "thumbnail_c": {
+    "style": "quote",
+    "bg": "zk_moto_yard",
+    "time": "day",
+    "scale": 1.7,
+    "head_y": 310,
+    "cast": [
+      [
+        "sato",
+        330,
+        "sad",
+        "zk_stand|police",
+        0.3,
+        [
+          "sweat"
+        ]
+      ],
+      [
+        "sato",
+        960,
+        "smirk",
+        "zk_stand|rider_helmet",
+        -0.3,
+        [
+          "shine"
+        ]
+      ]
+    ],
+    "top": "交番のおまわりさん",
+    "bottom": "→ 先頭を走る人",
+    "hi": [
+      "先頭"
+    ],
+    "size_top": 112,
+    "size_bottom": 138,
+    "y_top": 122
+  },
+  "shorts": [
+    {
+      "from": "起こせない人は",
+      "to": "ふわりと起きた",
+      "hook": "約300キロ|起こせなければ失格",
+      "title": "300キロのバイクを「起こせない人は、乗せません」白バイ訓練の最初の壁【アニメ】 #Shorts",
+      "desc": "白バイ隊員を目指す人が最初にぶつかるのは、走ることではなく「引き起こし」。約300キロの車体を、倒しては起こす。",
+      "x": "白バイ訓練の最初の壁は、走ることじゃない。\n約300キロの車体を、自分で起こすこと。"
+    },
+    {
+      "from": "そして、あの道に出た",
+      "to": "走ることだったのだ",
+      "hook": "駅伝の先導|一番難しいのは？",
+      "title": "駅伝の先頭を走る白バイ、一番難しいのは「速さ」じゃない【アニメ】 #Shorts",
+      "desc": "お正月の大学駅伝で、選手の約20メートル前を走る白バイ。いちばん難しいのは、速く走ることではありませんでした。",
+      "x": "駅伝の先頭を走る白バイ。\n一番難しいのは、速く走ることじゃない。"
+    }
+  ],
+  "shorts_tags": "#佐藤くんが語る #白バイ #駅伝 #アニメ",
+  "experiment": {
+    "gia_thuyet": "Mở bằng khoảnh khắc đích đến (dẫn đầu駅伝) + đăng 1 ngày trước sự kiện thật kéo nhiều lượt xem hơn tập 検事",
+    "do": "lượt xem sau 7 ngày, % còn xem ở giây 30",
+    "so_voi": "s04_kenji"
+  }
+}

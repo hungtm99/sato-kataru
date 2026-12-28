@@ -48,6 +48,7 @@ import random
 #   世界の株式市場が大幅安 番 水 食料 毛布 非常口 第79回 定時株主総会 新社長 就任のごあいさつ 全社員集会 中期経営計画 FAX 1996 事業本部 15F
 #   試験中 選抜試験 会場 面接会場 3月 Привет А Б В Г Д 今月の売上 打ち上げ 生中継"  (s03_uchu)
 #   法廷 録画中 捜査会議  (s04_kenji)
+#   訓練コース 交番 管内地図 今月の目標 警察学校 全国大会  (s05_shirobai)
 
 
 ZK_ACTS = {"stand", "book", "study", "desk", "type", "document", "box", "clipboard", "bag",

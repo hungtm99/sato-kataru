@@ -46,6 +46,12 @@ STYLES = {
                   "glove": "#cfd5dd", "boot": "#c3cad3"},
     "spacesuit_helmet": {"suit": "#eef0f3", "trouser": "#e4e7eb", "traits": ["glasses_round"], "outfit": "spacesuit",
                          "glove": "#cfd5dd", "boot": "#c3cad3", "helmet": True},
+    # s05_shirobai (28/12/2026): đồng phục xanh đậm chung chung + mũ; áo đi mô tô xanh + mũ bảo hiểm trắng (không phù hiệu thật)
+    "police": {"suit": "#27365a", "trouser": "#1f2a47", "traits": ["glasses_round"], "outfit": "police", "cap": True},
+    "rider": {"suit": "#2f62b8", "trouser": "#233a66", "traits": ["glasses_round"], "outfit": "rider",
+              "glove": "#f1f3f6", "boot": "#1b1b1f"},
+    "rider_helmet": {"suit": "#2f62b8", "trouser": "#233a66", "traits": ["glasses_round"], "outfit": "rider",
+                     "glove": "#f1f3f6", "boot": "#1b1b1f", "whelmet": True},
 }
 # cánh tay mượn từ tư thế sẵn có của chars._arm
 ARM_OF = {"stand": "idle", "book": "zk_read", "study": "zk_desk", "desk": "zk_desk", "type": "zk_desk",
@@ -147,6 +153,24 @@ def _outfit_front(kind, c, sh, hip):
                 f'<path d="M-52,{sh+56} L-14,{sh+56} L-16,{sh+68} L-50,{sh+68} Z" fill="{dark}" stroke="{INK}" stroke-width="3"/>'  # túi ngực
                 f'<rect x="12" y="{sh+58}" width="40" height="20" rx="3" fill="#f4f6f8" stroke="{INK}" stroke-width="3"/>'  # miếng tên trống
                 f'<path d="M-50,{hip-14} L50,{hip-14}" stroke="{dark}" stroke-width="4"/>')                          # đường eo
+    if kind == "police":
+        return (f'<path d="M-22,{sh+2} L0,{sh+56} L22,{sh+2} Z" fill="#e8eef7" stroke="{INK}" stroke-width="3.5"/>'
+                f'<path d="M-6,{sh+10} L6,{sh+10} L9,{sh+54} L0,{sh+66} L-9,{sh+54} Z" fill="#1a2238" stroke="{INK}" stroke-width="3"/>'
+                f'<path d="M-24,{sh+2} L-42,{sh+28} L0,{sh+66} L42,{sh+28} L24,{sh+2}" fill="none" stroke="{INK}" stroke-width="3.5"/>'
+                f'<path d="M0,{sh+66} L0,{hip}" stroke="#141c31" stroke-width="4"/>'
+                + "".join(f'<circle cx="0" cy="{y}" r="4.5" fill="#d9b44a" stroke="{INK}" stroke-width="1.5"/>' for y in range(sh+80, hip-16, 26))
+                + f'<rect x="-52" y="{sh+58}" width="32" height="26" rx="3" fill="#30426c" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="20" y="{sh+58}" width="32" height="26" rx="3" fill="#30426c" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="-56" y="{hip-14}" width="112" height="14" fill="#15151a" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="-10" y="{hip-16}" width="20" height="18" rx="2" fill="#c9ced6" stroke="{INK}" stroke-width="2.5"/>')
+    if kind == "rider":
+        return (f'<path d="M-30,{sh+2} Q0,{sh+26} 30,{sh+2} L26,{sh+22} Q0,{sh+42} -26,{sh+22} Z" fill="#f4f6f8" stroke="{INK}" stroke-width="3.5"/>'   # khăn cổ trắng
+                f'<path d="M0,{sh+34} L0,{hip}" stroke="#1c3c78" stroke-width="7"/>'
+                f'<path d="M0,{sh+34} L0,{hip}" stroke="#d5dbe2" stroke-width="3" stroke-dasharray="4 3"/>'
+                f'<path d="M-56,{sh+58} L56,{sh+58}" stroke="#ffffff" stroke-width="12"/>'
+                f'<path d="M-56,{sh+58} L56,{sh+58}" stroke="#c9ced6" stroke-width="3"/>'                                   # dải phản quang
+                f'<rect x="18" y="{sh+72}" width="32" height="24" rx="3" fill="#3f74cc" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="-56" y="{hip-14}" width="112" height="14" fill="#f4f6f8" stroke="{INK}" stroke-width="3"/>')
     # spacesuit: cổ vòng kim loại, hộp điều khiển ngực, ống nối, đường viền
     return (f'<ellipse cx="0" cy="{sh+6}" rx="52" ry="17" fill="#aab3bf" stroke="{INK}" stroke-width="4"/>'
             f'<ellipse cx="0" cy="{sh+2}" rx="38" ry="10" fill="#7d8794" stroke="{INK}" stroke-width="3"/>'
@@ -193,6 +217,28 @@ def _with_outfit(c, fn):
         return fn()
     finally:
         _c._body = old
+
+
+def _police_cap(c, hy):
+    """Mũ kê-pi xanh đậm, băng trơn, huy hiệu tròn vàng không hoạ tiết thật."""
+    rx, ry = c["head"]
+    y = hy - ry * 0.52
+    return (f'<path d="M{-rx-8},{y:.0f} Q{-rx-20},{y-58:.0f} -30,{y-64:.0f} Q0,{y-76:.0f} 30,{y-64:.0f} Q{rx+20},{y-58:.0f} {rx+8},{y:.0f} Z" '
+            f'fill="#27365a" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M{-rx-6},{y-14:.0f} Q0,{y-2:.0f} {rx+6},{y-14:.0f} L{rx+4},{y+8:.0f} Q0,{y+20:.0f} {-rx-4},{y+8:.0f} Z" fill="#141c31" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M{-rx*0.78:.0f},{y+10:.0f} Q0,{y+44:.0f} {rx*0.78:.0f},{y+10:.0f} Q0,{y+22:.0f} {-rx*0.78:.0f},{y+10:.0f} Z" fill="#0f0f13" stroke="{INK}" stroke-width="4"/>'
+            f'<circle cx="0" cy="{y-30:.0f}" r="11" fill="#e3bb4b" stroke="{INK}" stroke-width="3"/>')
+
+
+def _white_helmet(c, hy):
+    """Mũ bảo hiểm trắng hở mặt + kính nhấc lên; che tóc, mặt vẫn rõ."""
+    rx, ry = c["head"]
+    y = hy - ry * 0.34
+    return (f'<path d="M{-rx-16},{y+44:.0f} Q{-rx-26},{y-86:.0f} 0,{y-92:.0f} Q{rx+26},{y-86:.0f} {rx+16},{y+44:.0f} L{rx-4},{y+44:.0f} '
+            f'Q{rx-6},{y-8:.0f} 0,{y-12:.0f} Q{-rx+6},{y-8:.0f} {-rx+4},{y+44:.0f} Z" fill="#fbfcfd" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M{-rx-2},{y-20:.0f} Q0,{y-56:.0f} {rx+2},{y-20:.0f} L{rx-6},{y-6:.0f} Q0,{y-36:.0f} {-rx+6},{y-6:.0f} Z" fill="#9cc9e8" stroke="{INK}" stroke-width="4" opacity="0.92"/>'
+            f'<path d="M{-rx*0.5:.0f},{y-76:.0f} Q0,{y-88:.0f} {rx*0.5:.0f},{y-76:.0f}" stroke="#2f62b8" stroke-width="7" fill="none" stroke-linecap="round"/>'
+            f'<path d="M{-rx+2},{y+44:.0f} L{-rx*0.45:.0f},{hy+ry-2:.0f} M{rx-2},{y+44:.0f} L{rx*0.45:.0f},{hy+ry-2:.0f}" stroke="#2a2a2e" stroke-width="6"/>')
 
 
 def _helmet(c, hy):
@@ -308,10 +354,11 @@ def _chair_back(accent):
 def _draw_zk(name, act, style, gesture, face, turn, mouth_open, blink, fx, walk_phase, bob):
     c = _variant(name, style)
     svg = _with_outfit(c, lambda: _draw_zk_inner(name, c, act, gesture, face, turn, mouth_open, blink, fx, walk_phase, bob))
-    if c.get("helmet"):   # mũ vẽ sau cùng, trong cùng hệ toạ độ với đầu (lật/ngồi/nhún theo)
+    hat = _helmet if c.get("helmet") else _white_helmet if c.get("whelmet") else _police_cap if c.get("cap") else None
+    if hat:   # mũ vẽ sau cùng, trong cùng hệ toạ độ với đầu (lật/ngồi/nhún theo)
         hy = -int(330 * c["height"]) - c["head"][1] + 10
         dy = SEAT_FIG_DY if act in SEATED else 0
-        hel = _helmet(c, hy)
+        hel = hat(c, hy)
         if gesture == "bow" and act not in SEATED:   # cúi chào: mũ theo đầu (cùng phép biến đổi với chars.draw)
             hel = f'<g transform="translate(0,78) rotate(13 0 {hy})">{hel}</g>'
         hel = f'<g transform="translate(0,{F(bob + dy)})">{hel}</g>'

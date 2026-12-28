@@ -1,6 +1,0 @@
-s05_shirobai A_hien_tai: 9.61 phút
-s05_shirobai B_ke_lien_mach: 8.57 phút
-s05_shirobai C_giong_nhan_vat: 8.60 phút
-s06_shinkansen A_hien_tai: 9.58 phút
-s06_shinkansen B_ke_lien_mach: 8.50 phút
-s06_shinkansen C_giong_nhan_vat: 8.56 phút

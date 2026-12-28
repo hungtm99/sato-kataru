@@ -267,9 +267,9 @@
   "band": true,
   "quotes": "act",
   "pause": 0.8,
-  "gap": 0.38,
+  "gap": 0.42,
   "gap_quote": 0.6,
-  "gap_part": 0.18,
+  "gap_part": 0.24,
   "voice": {
    "speedScale": 0.95,
    "intonationScale": 1.15
@@ -283,6 +283,7 @@
     "angry": "ツンギレ",
     "happy": "喜び"
    }
-  }
+  },
+  "gap_scene": 0.35
  }
 }

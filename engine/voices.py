@@ -121,6 +121,35 @@ def _resolve_style(vv, want):
     return styles[0]["id"], name               # không có sắc thái phù hợp: dùng giọng thường
 
 
+CONJ = ("でも", "そして", "ところが", "だから", "ただし", "では", "ちなみに", "それでも", "しかも", "つまり", "すると", "まず", "次に")
+
+
+def _human_timing(query, text, rnd):
+    """Ngắt nghỉ như người Nhật kể chuyện: nghỉ dài/ngắn theo loại dấu câu (không đều nhau), kéo nhẹ âm cuối trước chỗ nghỉ."""
+    marks = [m for m in re.finditer(r"[、。？！…　 ]+", text.strip())]
+    marks = [m for m in marks if m.start() > 0 and m.end() < len(text.strip())]
+    ph = query.get("accent_phrases", [])
+    paus = [i for i, a in enumerate(ph) if a.get("pause_mora")]
+    sp = query["speedScale"]
+    if len(marks) == len(paus):
+        query["pauseLengthScale"] = 1.0
+        prev = 0
+        for m, i in zip(marks, paus):
+            before, mk = text.strip()[prev:m.start()], m.group(0)
+            prev = m.end()
+            if "…" in mk: d = 0.75
+            elif "？" in mk or "！" in mk: d = 0.60
+            elif "。" in mk: d = 0.52
+            elif before in CONJ: d = 0.17            # でも、… chỉ hẫng rất ngắn
+            elif len(before) <= 5: d = 0.20          # liệt kê, cụm ngắn
+            else: d = 0.27
+            ph[i]["pause_mora"]["vowel_length"] = d * rnd.uniform(0.88, 1.14) * sp
+            last = ph[i]["moras"][-1]
+            last["vowel_length"] *= 1.14 if d > 0.4 else 1.07
+    if ph and ph[-1]["moras"]:
+        ph[-1]["moras"][-1]["vowel_length"] *= 1.12
+
+
 def _voicevox(text, vv, want, tweak):
     sid, name = _resolve_style(vv, want)
     _USED.add(name)
@@ -135,6 +164,8 @@ def _voicevox(text, vv, want, tweak):
     query["volumeScale"] = vv.get("volumeScale", 1.0)
     query["prePhonemeLength"], query["postPhonemeLength"] = 0.02, 0.04
     query["pauseLengthScale"] = cfg().get("_pause", 0.9)    # ngắt hơi ở dấu phẩy gọn hơn cho nhịp nhanh
+    if "_pause" in cfg():
+        _human_timing(query, text, rnd)
     query["outputSamplingRate"] = SR
     req = urllib.request.Request(f"{_url()}/synthesis?speaker={sid}", data=json.dumps(query).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
@@ -250,7 +281,7 @@ VCACHE = os.path.join(ROOT, "build", "voice_cache")
 def _vkey(t, vv, want, tweak):
     import hashlib
     keep = {k: tweak.get(k) for k in ("speed", "half_tone", "intonation")}
-    raw = json.dumps([3, t, vv, want, keep] + ([cfg()["_pause"]] if "_pause" in cfg() else []), sort_keys=True, ensure_ascii=False)
+    raw = json.dumps([3, t, vv, want, keep] + (["human1"] if "_pause" in cfg() else []), sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(raw.encode()).hexdigest()[:20]
 
 

@@ -407,7 +407,7 @@ def band(mood, n):
 def build_timeline(script):
     lines, t, events = [], 0.0, []
     pace = voices.cfg().get("pace", {})
-    for ln in script["lines"]:
+    for k, ln in enumerate(script["lines"]):
         item = dict(ln)
         if ln.get("text") and ln.get("speaker"):
             face = ln.get("faces", {}).get(ln["speaker"], "normal")
@@ -422,7 +422,16 @@ def build_timeline(script):
             gap = pace.get("gap_end", 0.7) if ln["text"].rstrip().endswith(("…", "。", "？", "！")) else pace.get("gap_mid", 0.5)
             if light:      # nhịp kể: câu nối câu nhanh; sau câu thoại hoặc dấu "…" thì để ngấm lâu hơn
                 nv = voices.cfg()["narration"]
-                gap = nv.get("gap_quote", 0.45) if ln["text"].rstrip().endswith(("」", "…", "？")) else nv.get("gap", 0.28)
+                tx = ln["text"].rstrip()
+                gap = nv.get("gap_quote", 0.45) if tx.endswith(("」", "…", "？")) else nv.get("gap", 0.28)
+                if len(tx) <= 14:                     # câu chốt ngắn: để người nghe ngấm
+                    gap += 0.15
+                if ln is script["lines"][-1]:         # hết đoạn/cảnh: nghỉ như lật trang
+                    gap += nv.get("gap_scene", 0.35)
+                nxt = script["lines"][k + 1].get("text", "") if k + 1 < len(script["lines"]) else ""
+                if nxt.startswith(("でも", "だから", "しかも", "それが")):   # câu sau nối ý: vào nhanh hơn
+                    gap *= 0.8
+                gap *= 0.88 + 0.24 * ((sum(map(ord, tx)) % 97) / 96)      # không câu nào nghỉ y hệt câu nào
             hit = any(n in ("desk_slam", "impact") for n in ln.get("se_list", []) + [ln.get("se")])
             voff = 0.35 if hit else 0.12          # đập bàn / impact: để tiếng động vang xong rồi mới nói
             item["voff"] = voff

@@ -12,13 +12,13 @@ MODES = {"A_hien_tai": dict(flow=False, band=False), "B_ke_lien_mach": dict(flow
 rep = []
 for ep in J["episodes"]:
     scs = director.parse(open(os.path.join(ep_dir_of(ep), "script.sk"), encoding="utf-8").read(), seed=ep.split("_")[0])
-    for name, m in MODES.items():
+    for name, m in ((k, v) for k, v in MODES.items() if not J.get("modes") or k in J["modes"]):
         voices.cfg()["narration"].update(m)
         tot, wavs, mora = 0, [], 0
         for i, sc in enumerate(scs):
             lines, total, ev = R.build_timeline(sc)
             tot += total
-            if ep == J["episodes"][0] and J["scenes"][0] <= i + 1 <= J["scenes"][1]:
+            if J["scenes"][0] <= i + 1 <= J["scenes"][1]:
                 w = os.path.join(OUT, f"_{i}.wav"); R.mix_audio(lines, total, ev, w)
                 with wave.open(w) as f:
                     wavs.append(np.frombuffer(f.readframes(int(total * R.SR)), np.int16))
@@ -27,7 +27,7 @@ for ep in J["episodes"]:
             x = np.concatenate(wavs); w = os.path.join(OUT, "_all.wav")
             with wave.open(w, "wb") as f:
                 f.setnchannels(1); f.setsampwidth(2); f.setframerate(R.SR); f.writeframes(x.tobytes())
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "44100", "-b:a", "128k", os.path.join(OUT, name + ".mp3")], check=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "44100", "-b:a", "128k", os.path.join(OUT, f"{ep}_{name}.mp3")], check=True)
             os.remove(w)
         rep.append(f"{ep} {name}: {tot/60:.2f} phút")
         print(rep[-1], flush=True)

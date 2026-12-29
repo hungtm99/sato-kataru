@@ -1,12 +1,12 @@
-# Số liệu kênh (YouTube API), kéo lúc 2026-12-28 20:57:23, đến hết 2026-12-27
+# Số liệu kênh (YouTube API), kéo lúc 2026-12-29 11:37:25, đến hết 2026-12-28
 
 Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị lấy từ Reporting API nên có thể trễ 1–2 ngày.
 
 ## 【由来】仕事納めは法律で28日？部長の勘違いを指摘してみた【アニメ】  (wE2Gu6Wu1Ig, 41s, đăng 2026-12-11, public)
-- Toàn thời gian: 1793 lượt xem, 647 phút xem, xem trung bình 40s (99.61%), +0 đăng ký
-- 28 ngày: 1793 lượt xem, 647 phút, +0 đăng ký
+- Toàn thời gian: 1794 lượt xem, 647 phút xem, xem trung bình 40s (99.6%), +0 đăng ký
+- 28 ngày: 1794 lượt xem, 647 phút, +0 đăng ký
 - Giữ chân: 15s 107.2%, 30s 81.1%, 25% 114.7%, 50% 98.4%, 75% 80.8%
-- Nguồn: SHORTS 1724, YT_SEARCH 48, YT_OTHER_PAGE 19, NO_LINK_OTHER 1, NOTIFICATION 1
+- Nguồn: SHORTS 1724, YT_SEARCH 49, YT_OTHER_PAGE 19, NO_LINK_OTHER 1, NOTIFICATION 1
 
 ## 【由来】年賀状は出さないと失礼？部長に始まりを聞いてみた【アニメ】  (ygQl9y6g9Bo, 42s, đăng 2026-12-06, public)
 - Toàn thời gian: 1372 lượt xem, 161 phút xem, xem trung bình 17s (41.66%), +0 đăng ký
@@ -39,10 +39,10 @@ Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị l�
 - Nguồn: SHORTS 1195, YT_SEARCH 24, YT_OTHER_PAGE 18, EXT_URL 3, SUBSCRIBER 2, PLAYLIST 1
 
 ## 【由来】鏡餅はなぜ「鏡」？顔なんて映らないのに【アニメ】  (Gk0Y71NjvTQ, 56s, đăng 2026-12-19, public)
-- Toàn thời gian: 1234 lượt xem, 202 phút xem, xem trung bình 18s (32.7%), +0 đăng ký
-- 28 ngày: 1234 lượt xem, 202 phút, +0 đăng ký
-- Giữ chân: 15s 37.6%, 30s 17.4%, 25% 39.9%, 50% 18.5%, 75% 14.8%
-- Nguồn: SHORTS 1197, YT_SEARCH 29, YT_OTHER_PAGE 8, NO_LINK_OTHER 0
+- Toàn thời gian: 1237 lượt xem, 203 phút xem, xem trung bình 18s (32.82%), +0 đăng ký
+- 28 ngày: 1237 lượt xem, 203 phút, +0 đăng ký
+- Giữ chân: 15s 37.7%, 30s 17.6%, 25% 40.0%, 50% 18.6%, 75% 14.9%
+- Nguồn: SHORTS 1197, YT_SEARCH 30, YT_OTHER_PAGE 8, YT_CHANNEL 2, NO_LINK_OTHER 0
 
 ## 【由来】「ごますり」はなぜごま？語源を先輩に教わった【アニメ】  (cS2qcsPnvto, 41s, đăng 2026-12-09, public)
 - Toàn thời gian: 1219 lượt xem, 184 phút xem, xem trung bình 25s (61.8%), +0 đăng ký
@@ -81,10 +81,10 @@ Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị l�
 - Nguồn: SHORTS 1057, YT_SEARCH 23, YT_OTHER_PAGE 2, NO_LINK_OTHER 0
 
 ## 【由来】冬至のゆず湯はビタミンCのため？江戸っ子の意外な理由【アニメ】  (-YX8zA0a-9A, 43s, đăng 2026-12-20, public)
-- Toàn thời gian: 1029 lượt xem, 130 phút xem, xem trung bình 18s (43.55%), +0 đăng ký
-- 28 ngày: 1029 lượt xem, 130 phút, +0 đăng ký
-- Giữ chân: 15s 51.7%, 30s 23.7%, 25% 61.6%, 50% 34.2%, 75% 22.0%
-- Nguồn: SHORTS 981, YT_SEARCH 32, YT_OTHER_PAGE 16, NO_LINK_OTHER 0
+- Toàn thời gian: 1032 lượt xem, 130 phút xem, xem trung bình 18s (43.7%), +1 đăng ký
+- 28 ngày: 1032 lượt xem, 130 phút, +1 đăng ký
+- Giữ chân: 15s 51.9%, 30s 23.9%, 25% 61.7%, 50% 34.4%, 75% 22.2%
+- Nguồn: SHORTS 981, YT_SEARCH 33, YT_OTHER_PAGE 16, YT_CHANNEL 2, NO_LINK_OTHER 0
 
 ## 【由来】お辞儀は深いほど誠意？始まりは真逆の意味だった【アニメ】  (4f4MtvM3IBc, 41s, đăng 2026-12-12, public)
 - Toàn thời gian: 1019 lượt xem, 76 phút xem, xem trung bình 15s (37.94%), +0 đăng ký
@@ -103,6 +103,12 @@ Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị l�
 - 28 ngày: 991 lượt xem, 202 phút, +0 đăng ký
 - Giữ chân: 15s 96.2%, 30s 77.8%, 25% 111.8%, 50% 85.0%, 75% 77.5%
 - Nguồn: SHORTS 965, YT_SEARCH 24, YT_OTHER_PAGE 2, NO_LINK_OTHER 0
+
+## 【由来】門松の主役は竹じゃない？名前に隠れた本当の意味【アニメ】  (JeLUpmO2xb0, 46s, đăng 2026-12-26, public)
+- Toàn thời gian: 967 lượt xem, 247 phút xem, xem trung bình 41s (90.33%), +0 đăng ký
+- 28 ngày: 967 lượt xem, 247 phút, +0 đăng ký
+- Giữ chân: 15s 99.5%, 30s 73.7%, 25% 102.5%, 50% 85.3%, 75% 72.8%
+- Nguồn: SHORTS 950, YT_SEARCH 16, YT_OTHER_PAGE 1, NO_LINK_OTHER 0
 
 ## 【由来】年賀はがきにくじが付いたのはなぜ？始まりは77年前のある「1人」【アニメ】  (2dX5mPdNCWc, 44s, đăng 2026-12-15, public)
 - Toàn thời gian: 612 lượt xem, 84 phút xem, xem trung bình 22s (50.11%), +0 đăng ký
@@ -124,7 +130,7 @@ Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị l�
 
 ## 3ヶ月かけた企画を、部長の前で同期に横取りされた #Shorts  (G1lkQ4rLu5Y, 19s, đăng 2026-11-30, public)
 - Toàn thời gian: 243 lượt xem, 9 phút xem, xem trung bình 11s (61.33%), +0 đăng ký
-- 28 ngày: 240 lượt xem, 9 phút, +0 đăng ký
+- 28 ngày: 4 lượt xem, 0 phút, +0 đăng ký
 - Giữ chân: 15s 34.5%, 25% 96.5%, 50% 44.8%, 75% 34.5%
 - Nguồn: SHORTS 230, YT_SEARCH 6, YT_CHANNEL 5, YT_OTHER_PAGE 2
 
@@ -148,20 +154,20 @@ Giữ chân là % người còn xem tại mốc thời gian. CTR/hiển thị l�
 
 ## 手柄を横取りした同期が 新人に「プロパティ」で論破される【アニメ】  (wWyzC9lMD5k, 802s, đăng 2026-11-29, public)
 - Toàn thời gian: 34 lượt xem, 111 phút xem, xem trung bình 210s (26.280000000000005%), +1 đăng ký
-- 28 ngày: 24 lượt xem, 85 phút, +0 đăng ký
+- 28 ngày: 21 lượt xem, 81 phút, +0 đăng ký
 - Giữ chân: 15s 60.7%, 30s 45.8%, 60s 33.3%, 25% 25.0%, 50% 25.0%, 75% 37.5%
 - Nguồn: RELATED_VIDEO 17, SUBSCRIBER 10, YT_CHANNEL 3, EXT_URL 3, NO_LINK_OTHER 1
 
 ## 「お祈りします」ばかりの氷河期新卒→社長になるまでの全9レベル【アニメ】  (LkeluQca3Wo, 714s, đăng 2026-12-13, public)
-- Toàn thời gian: 21 lượt xem, 78 phút xem, xem trung bình 332s (46.5%), +0 đăng ký
-- 28 ngày: 21 lượt xem, 78 phút, +0 đăng ký
-- Giữ chân: 15s 90.0%, 30s 81.6%, 60s 66.7%, 25% 50.0%, 50% 50.0%, 75% 41.7%
-- Nguồn: RELATED_VIDEO 8, SUBSCRIBER 7, YT_SEARCH 4, PLAYLIST 1, SHORTS_CONTENT_LINKS 1, NO_LINK_OTHER 0
+- Toàn thời gian: 23 lượt xem, 78 phút xem, xem trung bình 308s (43.15%), +0 đăng ký
+- 28 ngày: 23 lượt xem, 78 phút, +0 đăng ký
+- Giữ chân: 15s 90.8%, 30s 75.4%, 60s 61.5%, 25% 46.1%, 50% 46.1%, 75% 38.5%
+- Nguồn: SUBSCRIBER 8, RELATED_VIDEO 8, YT_SEARCH 4, YT_CHANNEL 1, PLAYLIST 1, SHORTS_CONTENT_LINKS 1
 
 ## 定時ぴったりに帰る新人を「静かな退職」と決めつけた部長→翌朝、彼女の机は空っぽだった…【アニメ】  (hWrSNiGKGsI, 728s, đăng 2026-12-11, public)
-- Toàn thời gian: 12 lượt xem, 38 phút xem, xem trung bình 259s (35.68%), +0 đăng ký
-- 28 ngày: 12 lượt xem, 38 phút, +0 đăng ký
-- Nguồn: RELATED_VIDEO 7, SUBSCRIBER 2, YT_SEARCH 2, SHORTS_CONTENT_LINKS 1
+- Toàn thời gian: 15 lượt xem, 54 phút xem, xem trung bình 281s (38.64%), +0 đăng ký
+- 28 ngày: 15 lượt xem, 54 phút, +0 đăng ký
+- Nguồn: RELATED_VIDEO 10, SUBSCRIBER 2, YT_SEARCH 2, SHORTS_CONTENT_LINKS 1
 
 ## Ghi chú lỗi/thiếu
 - Reporting API lỗi (đã bật YouTube Reporting API chưa?): HTTP Error 403: Forbidden

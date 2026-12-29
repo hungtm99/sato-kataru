@@ -1,15 +1,14 @@
 # Người xem theo nước và nhóm video
 
 - Tập dài (tất cả): JP 181 (100%, xem 24%)
-- Tập dài 検事になるまでの8つのステップ【アニメ】: 
 - Tập dài 「お祈りします」ばかりの氷河期新卒→社長になるまでの全9レベ: 
 - Tập dài 定時ぴったりに帰る新人を「静かな退職」と決めつけた部長→翌朝: 
 - Tập dài 【スカッと】忘年会を強制した部長が 自分のハンコで詰んだ【ア: JP 171 (100%, xem 25%)
 - Tập dài 手柄を横取りした同期が 新人に「プロパティ」で論破される【ア: JP 10 (100%, xem 19%)
-- Short (tất cả): JP 22138 (99%, xem 55%), VN 93 (0%, xem 41%)
+- Short (tất cả): JP 23100 (99%, xem 57%), VN 93 (0%, xem 41%)
 - Short 【由来】おせちは本当に「正月の料理」？名前に残る昔の姿【アニ: 
 - Short 【由来】福袋は売れ残り処分？江戸の呉服屋が詰めていたモノ【ア: 
-- Short 【由来】門松の主役は竹じゃない？名前に隠れた本当の意味【アニ: 
+- Short 【由来】門松の主役は竹じゃない？名前に隠れた本当の意味【アニ: JP 962 (100%, xem 91%)
 - Short 【由来】冬至のゆず湯はビタミンCのため？江戸っ子の意外な理由: JP 1018 (100%, xem 43%)
 - Short 【由来】鏡餅はなぜ「鏡」？顔なんて映らないのに【アニメ】: JP 1226 (100%, xem 33%)
 - Short 【由来】年越しそばは長生きのため？江戸の職人が集めていたモノ: JP 1093 (100%, xem 71%)
@@ -19,6 +18,6 @@
 - Short 【由来】年賀はがきにくじが付いたのはなぜ？始まりは77年前の: JP 595 (100%, xem 51%)
 - Short 恩人が始めた赤字事業を閉じた部長が、半年後ひとりで泣いた理由: JP 1012 (100%, xem 44%)
 - Short 【由来】日本初のクリスマスツリーは明治の横浜？それより古い「: JP 946 (100%, xem 98%)
-- ageGroup,gender: age13-17 female 0.8, age13-17 male 1.4, age18-24 female 4.1, age18-24 male 10.7, age25-34 female 8.2, age25-34 male 24.8, age35-44 female 5.7, age35-44 male 16.5, age45-54 female 4.2, age45-54 male 13.8, age55-64 female 2.4, age55-64 male 5.8, age65- female 0.7, age65- male 1
-- deviceType: DESKTOP 1055, TV 556, MOBILE 19646, TABLET 1516
+- ageGroup,gender: age13-17 female 0.8, age13-17 male 1.3, age18-24 female 4.3, age18-24 male 10.8, age25-34 female 8.4, age25-34 male 24.8, age35-44 female 5.8, age35-44 male 16.3, age45-54 female 4.4, age45-54 male 13.7, age55-64 female 2.3, age55-64 male 5.5, age65- female 0.6, age65- male 1
+- deviceType: DESKTOP 1091, TV 592, MOBILE 20476, TABLET 1592
 - CTR: lỗi HTTP Error 400: Bad Request

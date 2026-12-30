@@ -52,8 +52,8 @@ for ep in J["episodes"]:
     L = [f"# {ep}: {int(tot//60)}:{int(tot%60):02d}", ""]
     n = 0
     for l in rows if W else []:
-        V._write_wav("/tmp/w.wav", l["voice"])
-        h = "".join(s.text for s in W.transcribe("/tmp/w.wav", language="ja", beam_size=5)[0])
+        v = l["voice"]; v = v[: len(v) // 3 * 3].reshape(-1, 3).mean(axis=1).astype(np.float32)      # 48 kHz -> 16 kHz
+        h = "".join(s.text for s in W.transcribe(np.concatenate([np.zeros(3200, np.float32), v, np.zeros(4800, np.float32)]), language="ja", beam_size=5)[0])
         a, b = kana(V.clean(l["text"])), kana(h)
         r = difflib.SequenceMatcher(None, a, b).ratio()
         if r < 0.94:

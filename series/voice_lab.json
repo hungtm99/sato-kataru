@@ -1,0 +1,90 @@
+{
+ "episodes": [
+  "s05_shirobai",
+  "s06_shinkansen"
+ ],
+ "n": 30,
+ "variants": {
+  "0 VOICEVOX cũ": {
+   "old": true
+  },
+  "1 fumifumi tách câu (hiện tại)": {
+   "voice": {
+    "engine": "aivis",
+    "name": "fumifumi",
+    "speedScale": 0.95
+   }
+  },
+  "2 fumifumi nguyên đoạn": {
+   "voice": {
+    "engine": "aivis",
+    "name": "fumifumi",
+    "speedScale": 0.95
+   },
+   "opt": {
+    "whole": 1
+   }
+  },
+  "3 fumifumi đệm 、": {
+   "voice": {
+    "engine": "aivis",
+    "name": "fumifumi",
+    "speedScale": 0.95
+   },
+   "opt": {
+    "lead": "、"
+   }
+  },
+  "4 fumifumi đệm … nguyên đoạn": {
+   "voice": {
+    "engine": "aivis",
+    "name": "fumifumi",
+    "speedScale": 0.95
+   },
+   "opt": {
+    "lead": "…",
+    "whole": 1
+   }
+  },
+  "5 阿井田 nguyên đoạn": {
+   "voice": {
+    "engine": "aivis",
+    "name": "阿井田 茂",
+    "speedScale": 0.95
+   },
+   "opt": {
+    "whole": 1
+   }
+  },
+  "6 阿井田 đệm …": {
+   "voice": {
+    "engine": "aivis",
+    "name": "阿井田 茂",
+    "speedScale": 0.95
+   },
+   "opt": {
+    "lead": "…"
+   }
+  },
+  "7 Lux nguyên đoạn": {
+   "voice": {
+    "engine": "aivis",
+    "name": "Lux",
+    "speedScale": 0.95
+   },
+   "opt": {
+    "whole": 1
+   }
+  },
+  "8 fumifumi chậm 0.88 nguyên đoạn": {
+   "voice": {
+    "engine": "aivis",
+    "name": "fumifumi",
+    "speedScale": 0.88
+   },
+   "opt": {
+    "whole": 1
+   }
+  }
+ }
+}

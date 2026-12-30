@@ -2,7 +2,7 @@
 name: voice-sample
 on:
   push:
-    paths: ["series/voice_sample.json"]
+    paths: ["series/voice_sample.json", "series/voice_lab.json"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-cjk
-          pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg faster-whisper pyopenjtalk-plus
+          pip install -q numpy pillow fonttools resvg_py imageio-ffmpeg faster-whisper pyopenjtalk-plus scipy
           mkdir -p assets/fonts
           ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc assets/fonts/NotoSansCJK-Bold.ttc
           ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc assets/fonts/NotoSansCJK-Regular.ttc
@@ -33,7 +33,7 @@ jobs:
           docker run -d --name aivis -p 10101:10101 ghcr.io/aivis-project/aivisspeech-engine:cpu-latest
           export PYTHONIOENCODING=utf-8
           python engine/aivis_setup.py || { docker logs --tail 60 aivis; exit 1; }
-          python engine/voice_sample.py
+          if git show --name-only --format= HEAD | grep -q voice_lab.json; then python engine/voice_lab.py; else python engine/voice_sample.py; fi
       - if: always()
         run: |
           git config user.name "voice-sample"

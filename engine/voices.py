@@ -118,7 +118,11 @@ def aivis_speakers():
     return _AIVIS
 
 
+OPT = {}
+
+
 def _aivis_part(text, sid, vv, tweak, rnd):
+    text = OPT.get("lead", "") + text
     q = urllib.parse.urlencode({"text": text, "speaker": sid})
     with urllib.request.urlopen(urllib.request.Request(f"{_aivis_url()}/audio_query?{q}", method="POST"), timeout=120) as r:
         query = json.load(r)
@@ -127,6 +131,8 @@ def _aivis_part(text, sid, vv, tweak, rnd):
     query["tempoDynamicsScale"] = vv.get("tempoDynamicsScale", 1.0)
     query["pitchScale"] = 0.0                                       # khác 0 là giảm chất lượng tiếng
     query["prePhonemeLength"], query["postPhonemeLength"] = 0.02, 0.05
+    if OPT.get("lead"):                                             # đệm một nhịp lấy hơi ở đầu để phụ âm đầu không bị nuốt
+        query["prePhonemeLength"] = 0.1
     query["outputSamplingRate"], query["outputStereo"] = SR, False
     req = urllib.request.Request(f"{_aivis_url()}/synthesis?speaker={sid}", data=json.dumps(query).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
@@ -147,6 +153,8 @@ def _aivis(text, vv, want, tweak):
         raise ValueError(f"AivisSpeech chưa cài giọng '{vv['name']}'")
     names = {st["name"]: st["id"] for st in sp["styles"]}
     sid = names.get(vv.get("styles", {}).get(want), sp["styles"][0]["id"])
+    if OPT.get("whole"):
+        return _aivis_part(text, sid, vv, tweak, rnd)
     parts = [p for p in re.findall(r"[^。！？…]+[。！？…]*", text) if re.search(r"[぀-ヿ一-鿿A-Za-z0-9]", p)] or [text]
     out = []
     for i, p in enumerate(parts):
@@ -345,7 +353,7 @@ VCACHE = os.path.join(ROOT, "build", "voice_cache")
 def _vkey(t, vv, want, tweak):
     import hashlib
     keep = {k: tweak.get(k) for k in ("speed", "half_tone", "intonation")}
-    raw = json.dumps([3, t, vv, want, keep] + (["human1"] if "_pause" in cfg() else []), sort_keys=True, ensure_ascii=False)
+    raw = json.dumps([3, t, vv, want, keep] + ([OPT] if OPT and vv.get("engine") == "aivis" else []) + (["human1"] if "_pause" in cfg() else []), sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(raw.encode()).hexdigest()[:20]
 
 

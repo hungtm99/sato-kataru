@@ -66,13 +66,13 @@
     {
       "ep": "s06_shinkansen",
       "kind": "long",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-03T18:00+07:00",
       "shorts_at": [
         "2027-01-06T20:00+07:00",
         "2027-01-07T20:00+07:00"
       ],
-      "note": "nên duyệt trước 12:00 ngày 3/1"
+      "note": ""
     },
     {
       "ep": "z39_satou",
@@ -85,42 +85,42 @@
     {
       "ep": "z40_shirobai",
       "kind": "short",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-05T18:00+07:00",
       "note": ""
     },
     {
       "ep": "z41_nanakusa",
       "kind": "short",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-06T18:00+07:00",
       "note": ""
     },
     {
       "ep": "z42_daruma",
       "kind": "short",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-07T18:00+07:00",
       "note": ""
     },
     {
       "ep": "z43_seijin",
       "kind": "short",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-08T18:00+07:00",
       "note": ""
     },
     {
       "ep": "z44_kagamibiraki",
       "kind": "short",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-09T18:00+07:00",
       "note": ""
     },
     {
       "ep": "z45_110ban",
       "kind": "short",
-      "status": "pending",
+      "status": "approved",
       "publish_at": "2027-01-10T18:00+07:00",
       "note": ""
     }

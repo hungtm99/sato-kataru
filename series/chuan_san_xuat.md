@@ -44,5 +44,5 @@ Nguồn: skill chaojifeng-video-design (nhịp, 3 giây đầu, cửa sổ đọ
 - **Máy quay phải có lý do:** tiến vào khi cảm xúc tăng, lùi ra khi cho thấy hoàn cảnh.
 - **Diễn xuất tự động (`motion.py`):** ghi cảm xúc cho đúng người ở mỗi câu thì tay, đầu, thân tự diễn. Câu trong 「」 là của ai thì ghi `>Tên` để miệng người đó cử động; mỗi câu kể chỉ nên có một 「」.
 - **Nền sống (`living.py`):** tự chạy. 「出ていった」 ở nhà ga làm tàu rời ga; 「ブレーキに手をかけた」 trong buồng lái làm tàu giảm tốc.
-- **Giọng: AivisSpeech** (`voices.json`): 佐藤 và lời kể = fumifumi, 権田 = 阿井田 茂, 黒川 = Lux, 白石 = みちのくあいり, 鬼頭 = morioki; đều ACML 1.0. AivisSpeech tự hiểu ngữ cảnh nên giữ dấu câu tự nhiên; chữ dễ đọc sai thì thêm vào mục "reading".
+- **Giọng: AivisSpeech** (`voices.json`): 佐藤 và lời kể = Lux, 権田 = 阿井田 茂, 黒川 = にせ, 白石 = みちのくあいり, 鬼頭 = morioki; đều ACML 1.0. Đã đo bằng Whisper 31/12: fumifumi nuốt phụ âm nên không dùng. AivisSpeech tự hiểu ngữ cảnh nên giữ dấu câu tự nhiên; chữ dễ đọc sai thì thêm vào mục "reading".
 - **Máy soát:** `python engine/timing_audit.py <tập>` (nhịp, tốc độ đọc) và workflow voice-sample (nghe lại bằng Whisper để bắt lỗi đọc).

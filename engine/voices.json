@@ -146,8 +146,9 @@
    },
    "voicevox": {
     "engine": "aivis",
-    "name": "fumifumi",
-    "speedScale": 1.0
+    "name": "Lux",
+    "speedScale": 1.06,
+    "whole": 1
    },
    "gain": 1.12,
    "voicevox_cu": {
@@ -177,7 +178,8 @@
      "worry": "Calm",
      "sad": "Calm",
      "whisper": "Calm"
-    }
+    },
+    "whole": 1
    },
    "gain": 0.9,
    "voicevox_cu": {
@@ -201,8 +203,9 @@
    },
    "voicevox": {
     "engine": "aivis",
-    "name": "Lux",
-    "speedScale": 1.02
+    "name": "にせ",
+    "speedScale": 1.04,
+    "whole": 1
    },
    "gain": 1.0,
    "voicevox_cu": {
@@ -228,7 +231,8 @@
      "sad": "悲しみ",
      "happy": "喜び",
      "worry": "悲しみ"
-    }
+    },
+    "whole": 1
    },
    "gain": 0.62,
    "voicevox_cu": {
@@ -248,7 +252,8 @@
    "voicevox": {
     "engine": "aivis",
     "name": "morioki",
-    "speedScale": 1.02
+    "speedScale": 1.02,
+    "whole": 1
    },
    "gain": 0.95,
    "voicevox_cu": {
@@ -273,8 +278,9 @@
    },
    "voicevox": {
     "engine": "aivis",
-    "name": "fumifumi",
-    "speedScale": 1.0
+    "name": "Lux",
+    "speedScale": 1.02,
+    "whole": 1
    },
    "gain": 1.1,
    "voicevox_cu": {
@@ -313,28 +319,21 @@
   "gap_quote": 0.6,
   "gap_part": 0.24,
   "voice": {
-   "speedScale": 0.95,
-   "intonationScale": 1.15
+   "speedScale": 1.02
   },
   "quote_voice": {
-   "speedScale": 1.0,
-   "intonationScale": 1.35,
-   "pitchScale": 0.03,
-   "styles": {
-    "sad": "悲しみ",
-    "angry": "ツンギレ",
-    "happy": "喜び"
-   }
+   "speedScale": 1.07,
+   "tempoDynamicsScale": 1.2
   },
   "gap_scene": 0.35
  },
  "aivis_url": "http://127.0.0.1:10101",
  "aivis_models": {
-  "fumifumi": "71e72188-2726-4739-9aa9-39567396fb2a",
   "阿井田 茂": "47e53151-a378-46f3-abee-ce13aa07feb1",
   "Lux": "3dabea2b-cc10-41da-955b-4618ce84e716",
   "みちのくあいり": "1b2830f4-8cf1-4184-a0d9-3a1bace3a844",
-  "morioki": "baaae3c0-7b22-4605-8ba5-80c959b41a48"
+  "morioki": "baaae3c0-7b22-4605-8ba5-80c959b41a48",
+  "にせ": "6d11c6c2-f4a4-4435-887e-23dd60f8b8dd"
  },
  "_ghi_chu_aivis": "31/12/2026: lồng tiếng bằng AivisSpeech (5 giọng, giấy phép ACML 1.0, dùng thương mại được). Quay lại VOICEVOX: chép mục voicevox_cu đè lên voicevox."
 }

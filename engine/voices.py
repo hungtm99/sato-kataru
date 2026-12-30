@@ -153,7 +153,7 @@ def _aivis(text, vv, want, tweak):
         raise ValueError(f"AivisSpeech chưa cài giọng '{vv['name']}'")
     names = {st["name"]: st["id"] for st in sp["styles"]}
     sid = names.get(vv.get("styles", {}).get(want), sp["styles"][0]["id"])
-    if OPT.get("whole"):
+    if OPT.get("whole") or vv.get("whole"):      # đo 31/12: đọc nguyên đoạn rõ và liền mạch hơn tách câu (trừ fumifumi)
         return _aivis_part(text, sid, vv, tweak, rnd)
     parts = [p for p in re.findall(r"[^。！？…]+[。！？…]*", text) if re.search(r"[぀-ヿ一-鿿A-Za-z0-9]", p)] or [text]
     out = []

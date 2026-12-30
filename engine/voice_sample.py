@@ -41,26 +41,19 @@ def mix(ep, tag):
     return tot, rows
 
 
-W = None
+lab = None
 if J.get("listen"):
-    from faster_whisper import WhisperModel
-    import pyopenjtalk
-    W = WhisperModel("medium", device="cpu", compute_type="int8")
-    kana = lambda s: re.sub(r"[^ァ-ヴー]", "", pyopenjtalk.g2p(s, kana=True))
+    import voice_lab as lab
 for ep in J["episodes"]:
     tot, rows = mix(ep, "moi")
-    L = [f"# {ep}: {int(tot//60)}:{int(tot%60):02d}", ""]
-    n = 0
-    for l in rows if W else []:
-        v = l["voice"]; v = v[: len(v) // 3 * 3].reshape(-1, 3).mean(axis=1).astype(np.float32)      # 48 kHz -> 16 kHz
-        h = "".join(s.text for s in W.transcribe(np.concatenate([np.zeros(3200, np.float32), v, np.zeros(4800, np.float32)]), language="ja", beam_size=5)[0])
-        a, b = kana(V.clean(l["text"])), kana(h)
-        r = difflib.SequenceMatcher(None, a, b).ratio()
-        if r < 0.94:
-            n += 1; L.append(f"- {r:.2f} | {l['text'].replace(chr(10), '')} | nghe thành: {h}")
-    L.insert(1, f"{n}/{len(rows)} câu nghi đọc sai")
+    L, n = [], 0
+    for l in rows if lab else []:
+        r, a2, h = lab.score(l["voice"], l["text"])
+        if r < 0.95 or not a2:
+            n += 1; L.append(f"- {r:.2f} | {l.get('speaker')} | {l['text'].replace(chr(10), '')} | nghe thành: {h}")
+    L = [f"# {ep}: {int(tot//60)}:{int(tot%60):02d}, {n}/{len(rows)} câu cần xem", ""] + sorted(L)
     open(os.path.join(OUT, ep + "_doc.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
-    print("\n".join(L[:3]), flush=True)
+    print(L[0], flush=True)
 if J.get("old"):
     for c in V.cfg()["characters"].values():
         if "voicevox_cu" in c:

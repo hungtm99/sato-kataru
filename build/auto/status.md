@@ -1,11 +1,11 @@
 # Trạng thái tự động
-Cập nhật: 2026-12-29 00:26
+Cập nhật: 2026-12-30 08:03
 
 | Tập | Trạng thái | Giờ công khai | Video | Ghi chú |
 |---|---|---|---|---|
 | s04_kenji | uploaded | 2026-12-29T18:00+07:00 | https://youtu.be/C3F-6lNKXE4 |  |
 | s03_uchu | uploaded | 2026-12-30T18:00+07:00 | https://youtu.be/kWBvxlZnONA |  |
-| s05_shirobai | pending | 2027-01-01T18:00+07:00 |  | nên duyệt trước 12:00 ngày 1/1 |
+| s05_shirobai | uploaded | 2027-01-01T18:00+07:00 | https://youtu.be/WJlUhBvAu8s |  |
 | s06_shinkansen | pending | 2027-01-03T18:00+07:00 |  | nên duyệt trước 12:00 ngày 3/1 |
 | z39_satou | uploaded | 2027-01-04T18:00+07:00 | https://youtu.be/CrYy7t48Yp4 |  |
 | z40_shirobai | pending | 2027-01-05T18:00+07:00 |  |  |

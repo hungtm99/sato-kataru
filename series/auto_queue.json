@@ -50,13 +50,18 @@
     {
       "ep": "s05_shirobai",
       "kind": "long",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-01T18:00+07:00",
       "shorts_at": [
         "2027-01-04T20:00+07:00",
         "2027-01-05T20:00+07:00"
       ],
-      "note": ""
+      "note": "",
+      "main_id": "WJlUhBvAu8s",
+      "short_ids": [
+        "okih7Iukh_s",
+        "Wbz9I45Lgsg"
+      ]
     },
     {
       "ep": "s06_shinkansen",

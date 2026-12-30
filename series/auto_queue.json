@@ -66,13 +66,18 @@
     {
       "ep": "s06_shinkansen",
       "kind": "long",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-03T18:00+07:00",
       "shorts_at": [
         "2027-01-06T20:00+07:00",
         "2027-01-07T20:00+07:00"
       ],
-      "note": ""
+      "note": "",
+      "main_id": "rUXivwyz8Fc",
+      "short_ids": [
+        "P7xdYcGl3Co",
+        "4l5idygSA8w"
+      ]
     },
     {
       "ep": "z39_satou",
@@ -85,44 +90,50 @@
     {
       "ep": "z40_shirobai",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-05T18:00+07:00",
-      "note": ""
+      "note": "",
+      "main_id": "D2jdzfu9YP0"
     },
     {
       "ep": "z41_nanakusa",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-06T18:00+07:00",
-      "note": ""
+      "note": "",
+      "main_id": "tTx6zDN4lms"
     },
     {
       "ep": "z42_daruma",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-07T18:00+07:00",
-      "note": ""
+      "note": "",
+      "main_id": "xV_lafjHSyw"
     },
     {
       "ep": "z43_seijin",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-08T18:00+07:00",
-      "note": ""
+      "note": "",
+      "main_id": "l7u7PmBl1E8"
     },
     {
       "ep": "z44_kagamibiraki",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-09T18:00+07:00",
-      "note": ""
+      "note": "",
+      "main_id": "iyXsUmNXraI"
     },
     {
       "ep": "z45_110ban",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-10T18:00+07:00",
-      "note": ""
+      "note": "",
+      "main_id": "Ry22WHHOjZQ"
     }
   ],
   "_gio_dang": "Giờ VN: tập dài và Short 由来 18:00 (20:00 Nhật); Short cắt từ tập dài 20:00 (22:00 Nhật), để hai Short không ra cùng lúc."

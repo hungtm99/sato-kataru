@@ -1,0 +1,30 @@
+[2026-12-31 00:58] bước lint…
+Kiểm tra kịch bản z41_nanakusa: 1 cảnh, 11 câu
+  CẢNH BÁO meta: truy vấn 「七草粥 なぜ」 thiếu ['七草粥', 'なぜ'] trong tiêu đề + 2 dòng đầu mô tả (chỗ YouTube đọc nhiều nhất)
+  CẢNH BÁO meta: 21 tag — tag là tín hiệu yếu, 15 là đủ; dồn từ khoá vào tiêu đề + 2 dòng đầu mô tả
+  CẢNH BÁO meta: tag bị trùng
+  CẢNH BÁO meta: description thiếu {CHAPTERS}
+  CẢNH BÁO nhịp: câu ở giây ~17 dài ~6.4s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 昔の中国では、元日が鶏、
+2日が犬と、日ごとに
+…
+  CẢNH BÁO nhịp: câu ở giây ~25 dài ~6.3s (>5.5s) — tách bằng '/' hoặc cắt ngắn: その日に、7種の若菜で
+無病息災を願う。
+これが…
+  CẢNH BÁO chỉ có 1 cảnh — tập 12 phút thường cần 15–20 cảnh
+=> ĐẠT (7 cảnh báo)
+[2026-12-31 00:58] bước render…
+Tập: z41 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: 4 (RAM trống 4724 MB)
+  cảnh 1/1 đã dựng hình (tổng 0.9 phút)
+Độ to: -14.7 LUFS, đỉnh -1.3 dBTP
+
+OK series/episodes/z41_nanakusa/output/z41_1080p.mp4  0.9 phút  1 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/z41_nanakusa/output/youtube.txt + thumbnail.png
+[2026-12-31 00:59] bước am_luong…
+z41: -14.7 LUFS, đỉnh -1.3 dBTP
+z41: -14.0 LUFS, đỉnh -1.6 dBTP
+[2026-12-31 01:00] bước doc…
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z41_nanakusa/output/z41_x.mp4
+Bài đăng: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z41_nanakusa/output/x_post.txt
+[2026-12-31 01:00] render xong
+[2026-12-31 01:00] video: https://youtu.be/tTx6zDN4lms (hẹn 2027-01-06T18:00+07:00)

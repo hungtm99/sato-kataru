@@ -89,6 +89,7 @@ jobs:
       - name: Bật AivisSpeech + cài giọng
         if: steps.check.outputs.todo == 'yes'
         run: |
+          for i in 1 2 3 4 5; do docker pull -q ghcr.io/aivis-project/aivisspeech-engine:cpu-latest && break; sleep 15; done
           docker run -d --name aivis -p 10101:10101 ghcr.io/aivis-project/aivisspeech-engine:cpu-latest
           python engine/aivis_setup.py || { docker logs --tail 60 aivis; exit 1; }
 

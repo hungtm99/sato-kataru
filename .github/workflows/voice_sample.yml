@@ -31,6 +31,7 @@ jobs:
           ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc assets/fonts/NotoSansCJK-Bold.ttc
           ln -sf /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc assets/fonts/NotoSansCJK-Regular.ttc
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 5; done
+          for i in 1 2 3 4 5; do docker pull -q ghcr.io/aivis-project/aivisspeech-engine:cpu-latest && break; sleep 15; done
           docker run -d --name aivis -p 10101:10101 ghcr.io/aivis-project/aivisspeech-engine:cpu-latest
           export PYTHONIOENCODING=utf-8
           python engine/aivis_setup.py || { docker logs --tail 60 aivis; exit 1; }

@@ -24,7 +24,7 @@ QUEUE = os.path.join(ROOT, "series", "auto_queue.json")
 OUT = os.path.join(ROOT, "build", "auto")
 LOCK = os.path.join(OUT, "lock")
 PY = sys.executable
-STEPS = [("lint", ["engine/lint.py"]), ("giong", ["engine/review_audio.py"]), ("render", ["engine/render_retry.py"]),
+STEPS = [("lint", ["engine/lint.py"]), ("giong", ["engine/review_audio.py"]), ("nhip", ["engine/timing_audit.py"]), ("render", ["engine/render_retry.py"]),
          ("am_luong", ["engine/fix_audio.py"]), ("pack", ["engine/pack.py"]), ("qa", ["engine/qa.py"]), ("shorts", ["engine/shorts.py"])]
 # Short độc lập (由来): cùng engine, xuất clip dọc bằng xclip.py
 STEPS_SHORT = [("lint", ["engine/lint.py"]), ("render", ["engine/render_retry.py"]), ("am_luong", ["engine/fix_audio.py"]),
@@ -168,6 +168,7 @@ def upload(q, j):
     at = None if hold else j["publish_at"]
     def got(v):
         j["main_id"] = v; save(q)
+    U.IGNORE.update(j.get("replace_ids", []))      # bản cũ cùng tiêu đề: không coi là "đã có trên kênh"
     try:
         if not j.get("main_id"):
             if short:
@@ -186,8 +187,24 @@ def upload(q, j):
             log(ep, "Short: " + ", ".join(f"https://youtu.be/{v}" for v in j.get("short_ids", [])))
     except (SystemExit, Exception) as e:
         _fail(q, j, f"lỗi tải lên: {str(e)[:200]}"); return
+    if not hold:
+        retire(q, j)
     j["status"] = "hold" if hold else "uploaded"
     j["note"] = "QA chưa đạt: video đang Riêng tư, xem rồi quyết" if hold else ""
+    save(q)
+
+
+def retire(q, j):
+    """Bản mới đã lên đủ -> huỷ giờ đăng bản cũ (giữ Riêng tư, KHÔNG xoá). Không đụng video đã công khai."""
+    left = []
+    for v in j.get("replace_ids", []):
+        try:
+            import yt_ops
+            log(j["ep"], f"bản cũ {v}: " + yt_ops.unschedule(v))
+            j.setdefault("old_ids", []).append(v)
+        except (SystemExit, Exception) as e:
+            left.append(v); ERRORS.append(f"{j['ep']}: chưa huỷ được giờ đăng bản cũ {v}: {str(e)[:120]}")
+    j["replace_ids"] = left
     save(q)
 
 

@@ -100,6 +100,63 @@ def speakers():
     return _SPEAKERS
 
 
+# ------------------------------------------------------------------ AivisSpeech (31/12/2026)
+# Giọng có "engine": "aivis" trong voices.json đi qua cổng 10101. AivisSpeech bỏ qua độ dài từng âm và pauseLength,
+# nên chỗ nghỉ giữa câu do ta tự chèn: tách theo 。！？… rồi nối bằng khoảng lặng không đều nhau.
+_AIVIS = None
+
+
+def _aivis_url():
+    return cfg().get("aivis_url", "http://127.0.0.1:10101").rstrip("/")
+
+
+def aivis_speakers():
+    global _AIVIS
+    if _AIVIS is None:
+        with urllib.request.urlopen(_aivis_url() + "/speakers", timeout=60) as r:
+            _AIVIS = json.load(r)
+    return _AIVIS
+
+
+def _aivis_part(text, sid, vv, tweak, rnd):
+    q = urllib.parse.urlencode({"text": text, "speaker": sid})
+    with urllib.request.urlopen(urllib.request.Request(f"{_aivis_url()}/audio_query?{q}", method="POST"), timeout=120) as r:
+        query = json.load(r)
+    query["speedScale"] = vv.get("speedScale", 1.0) * tweak.get("speed", 1.0) * rnd.uniform(0.98, 1.02)
+    query["intonationScale"] = vv.get("intonationScale", 1.0)      # với AivisSpeech: độ mạnh của sắc thái
+    query["tempoDynamicsScale"] = vv.get("tempoDynamicsScale", 1.0)
+    query["pitchScale"] = 0.0                                       # khác 0 là giảm chất lượng tiếng
+    query["prePhonemeLength"], query["postPhonemeLength"] = 0.02, 0.05
+    query["outputSamplingRate"], query["outputStereo"] = SR, False
+    req = urllib.request.Request(f"{_aivis_url()}/synthesis?speaker={sid}", data=json.dumps(query).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=300) as r:
+        wav = r.read()
+    with wave.open(io.BytesIO(wav)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
+        if w.getnchannels() == 2:
+            x = x.reshape(-1, 2).mean(axis=1)
+        return _resample(x, w.getframerate())
+
+
+def _aivis(text, vv, want, tweak):
+    import random
+    rnd = random.Random(text)
+    sp = next((s for s in aivis_speakers() if s["name"] == vv["name"]), None)
+    if sp is None:
+        raise ValueError(f"AivisSpeech chưa cài giọng '{vv['name']}'")
+    names = {st["name"]: st["id"] for st in sp["styles"]}
+    sid = names.get(vv.get("styles", {}).get(want), sp["styles"][0]["id"])
+    parts = [p for p in re.findall(r"[^。！？…]+[。！？…]*", text) if re.search(r"[぀-ヿ一-鿿A-Za-z0-9]", p)] or [text]
+    out = []
+    for i, p in enumerate(parts):
+        out.append(_trim(_aivis_part(p.strip("、 "), sid, vv, tweak, rnd), 0.012, 0.04))
+        if i < len(parts) - 1:
+            gap = 0.62 if "…" in p else 0.48 if re.search("[？！]", p) else 0.40
+            out.append(np.zeros(int(SR * gap * rnd.uniform(0.88, 1.15)), np.float32))
+    return np.concatenate(out)
+
+
 def _resolve_style(vv, want):
     """Tìm style ID theo tên giọng + cảm xúc. Có thể ghi đè bằng "styles": {"angry": "ツンツン"}."""
     if isinstance(vv.get("speaker"), int):
@@ -204,9 +261,16 @@ def synth(text, character, face="normal", whisper=False):
         x = _vcache_get(key)
         if x is None:
             try:
-                x = _voicevox(t, vv, want, tweak)
-                _vcache_put(key, x, _resolve_style(vv, want)[1])
+                if vv.get("engine") == "aivis":
+                    x = _aivis(t, vv, want, tweak)
+                    _USED.add("AIVIS:" + vv["name"])
+                    _vcache_put(key, x, "AIVIS:" + vv["name"])
+                else:
+                    x = _voicevox(t, vv, want, tweak)
+                    _vcache_put(key, x, _resolve_style(vv, want)[1])
             except Exception as e:
+                if vv.get("engine") == "aivis":        # không lẳng lặng đổi sang giọng nháp giữa tập
+                    raise RuntimeError(f"AivisSpeech lỗi ở câu: {t[:30]} ({e})")
                 print(f"[voices] VOICEVOX lỗi với {character} ({e}); dùng giọng nháp openjtalk")
     if x is None:
         style = c["emotion_style"].get(face, "neutral")
@@ -337,10 +401,14 @@ def engine_ok():
         return False
 
 
+def _credit(n):
+    return "AivisSpeech:" + n[6:] if n.startswith("AIVIS:") else "VOICEVOX:" + n
+
+
 def credits():
     lines = []
     if _USED:
-        lines.append("音声: " + "、".join(f"VOICEVOX:{n}" for n in sorted(_USED)))
+        lines.append("音声: " + "、".join(_credit(n) for n in sorted(_USED)))
     if cfg().get("engine") != "voicevox" or not _USED:
         lines.append("音声: Open JTalk / HTS voice \"mei\" (Nagoya Institute of Technology, CC BY 3.0), "
                      "HTS voice \"tohoku-f01\" (Tohoku University, CC BY 4.0)")

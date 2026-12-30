@@ -34,3 +34,15 @@ Người thật (kể cả người nổi tiếng trong nghề), công ty/thươ
 
 ## G. Tiết kiệm token
 Mỗi tập/tuần Short mở cuộc trò chuyện mới, bắt đầu bằng "làm <tập> theo Chuẩn sản xuất". Người trong đoàn chỉ đọc tệp này + tệp được giao; báo cáo ngắn (bảng mã → sửa → lý do), không viết lại cả kịch bản; xem 1 ảnh tổng thay vì nhiều trang; lỗi nào người phải bắt mà máy bắt được thì thêm vào `lint.py`.
+
+## H. Đạo diễn hình, nhịp và giọng (31/12/2026)
+Nguồn: skill chaojifeng-video-design (nhịp, 3 giây đầu, cửa sổ đọc), ClaudeAnimationBase (diễn xuất), motion-design-skills (đường cong). Áp dụng cho mọi tập dài và Short mới.
+- **Trước khi viết cảnh, ghi 1 dòng cho mỗi cảnh** (đặt trong ghi chú `#`): người xem hiểu thêm điều gì · nhìn vào đâu · cảnh sau nối bằng gì. Cảnh không trả lời được câu đầu thì bỏ.
+- **3 giây đầu:** hình đầu là một tình huống nhìn ra ngay (ai, đang vướng chuyện gì), câu nói cất lên trước giây 1,5, và mở ra câu hỏi được trả lời trong tập. Không mở bằng thẻ chữ hay câu hỏi chung chung.
+- **Mỗi lúc một ý:** không để thẻ giấy, tiêu đề và lời kể cùng tranh nhau. Thẻ giấy ≤75 chữ.
+- **Nhân quả nối tiếp:** việc xảy ra trước, phản ứng sau; sau câu quan trọng để `!pause` cho ngấm.
+- **Máy quay phải có lý do:** tiến vào khi cảm xúc tăng, lùi ra khi cho thấy hoàn cảnh.
+- **Diễn xuất tự động (`motion.py`):** ghi cảm xúc cho đúng người ở mỗi câu thì tay, đầu, thân tự diễn. Câu trong 「」 là của ai thì ghi `>Tên` để miệng người đó cử động; mỗi câu kể chỉ nên có một 「」.
+- **Nền sống (`living.py`):** tự chạy. 「出ていった」 ở nhà ga làm tàu rời ga; 「ブレーキに手をかけた」 trong buồng lái làm tàu giảm tốc.
+- **Giọng: AivisSpeech** (`voices.json`): 佐藤 và lời kể = fumifumi, 権田 = 阿井田 茂, 黒川 = Lux, 白石 = みちのくあいり, 鬼頭 = morioki; đều ACML 1.0. AivisSpeech tự hiểu ngữ cảnh nên giữ dấu câu tự nhiên; chữ dễ đọc sai thì thêm vào mục "reading".
+- **Máy soát:** `python engine/timing_audit.py <tập>` (nhịp, tốc độ đọc) và workflow voice-sample (nghe lại bằng Whisper để bắt lỗi đọc).

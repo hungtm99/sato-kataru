@@ -59,7 +59,7 @@ def main(arg):
     need = {voices.cfg()["characters"][s]["voicevox"]["name"] for s in spk
             if s in voices.cfg()["characters"] and voices.cfg()["characters"][s].get("voicevox", {}).get("name")}
     cred = next((l for l in t.splitlines() if l.startswith("音声:")), "")
-    miss = [n for n in need if f"VOICEVOX:{n}" not in cred]
+    miss = [n for n in need if f"VOICEVOX:{n}" not in cred and f"AivisSpeech:{n}" not in cred]
     (ok if not miss else bad).append("Credit đủ giọng" if not miss else "Credit thiếu: " + "、".join(miss))
     chap = [(int(a_) * 60 + int(b_), n) for a_, b_, n in re.findall(r"^(\d+):(\d\d) (.+)$", t, re.M)]
     gaps = all(chap[i + 1][0] - chap[i][0] >= 10 for i in range(len(chap) - 1))

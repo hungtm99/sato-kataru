@@ -145,6 +145,12 @@
     "speed": 1.0
    },
    "voicevox": {
+    "engine": "aivis",
+    "name": "fumifumi",
+    "speedScale": 1.0
+   },
+   "gain": 1.12,
+   "voicevox_cu": {
     "name": "玄野武宏",
     "speedScale": 1.0,
     "pitchScale": 0.03,
@@ -153,8 +159,7 @@
      "worry": "ノーマル",
      "smirk": "ノーマル"
     }
-   },
-   "gain": 1.12
+   }
   },
   "gonda": {
    "openjtalk": {
@@ -164,6 +169,18 @@
     "speed": 1.08
    },
    "voicevox": {
+    "engine": "aivis",
+    "name": "阿井田 茂",
+    "speedScale": 1.0,
+    "styles": {
+     "angry": "Shout",
+     "worry": "Calm",
+     "sad": "Calm",
+     "whisper": "Calm"
+    }
+   },
+   "gain": 0.9,
+   "voicevox_cu": {
     "name": "青山龍星",
     "speedScale": 1.0,
     "pitchScale": 0.0,
@@ -173,8 +190,7 @@
      "worry": "不機嫌",
      "whisper": "囁き"
     }
-   },
-   "gain": 0.9
+   }
   },
   "kurokawa": {
    "openjtalk": {
@@ -184,12 +200,17 @@
     "speed": 1.02
    },
    "voicevox": {
+    "engine": "aivis",
+    "name": "Lux",
+    "speedScale": 1.02
+   },
+   "gain": 1.0,
+   "voicevox_cu": {
     "name": "剣崎雌雄",
     "speedScale": 1.0,
     "pitchScale": 0.05,
     "intonationScale": 1.3
-   },
-   "gain": 1.0
+   }
   },
   "shiraishi": {
    "openjtalk": {
@@ -199,12 +220,23 @@
     "speed": 1.12
    },
    "voicevox": {
+    "engine": "aivis",
+    "name": "みちのくあいり",
+    "speedScale": 1.02,
+    "styles": {
+     "angry": "怒り",
+     "sad": "悲しみ",
+     "happy": "喜び",
+     "worry": "悲しみ"
+    }
+   },
+   "gain": 0.62,
+   "voicevox_cu": {
     "name": "冥鳴ひまり",
     "speedScale": 1.06,
     "pitchScale": 0.0,
     "intonationScale": 0.85
-   },
-   "gain": 0.62
+   }
   },
   "kito": {
    "openjtalk": {
@@ -214,6 +246,12 @@
     "speed": 0.95
    },
    "voicevox": {
+    "engine": "aivis",
+    "name": "morioki",
+    "speedScale": 1.02
+   },
+   "gain": 0.95,
+   "voicevox_cu": {
     "name": "九州そら",
     "speedScale": 1.08,
     "pitchScale": -0.05,
@@ -224,8 +262,7 @@
      "happy": "ノーマル",
      "whisper": "ささやき"
     }
-   },
-   "gain": 0.95
+   }
   },
   "N": {
    "openjtalk": {
@@ -235,6 +272,12 @@
     "speed": 0.9
    },
    "voicevox": {
+    "engine": "aivis",
+    "name": "fumifumi",
+    "speedScale": 1.0
+   },
+   "gain": 1.1,
+   "voicevox_cu": {
     "name": "玄野武宏",
     "speedScale": 0.93,
     "pitchScale": 0.01,
@@ -243,8 +286,7 @@
      "sad": "悲しみ",
      "happy": "ノーマル"
     }
-   },
-   "gain": 1.1
+   }
   }
  },
  "pace": {
@@ -285,5 +327,14 @@
    }
   },
   "gap_scene": 0.35
- }
+ },
+ "aivis_url": "http://127.0.0.1:10101",
+ "aivis_models": {
+  "fumifumi": "71e72188-2726-4739-9aa9-39567396fb2a",
+  "阿井田 茂": "47e53151-a378-46f3-abee-ce13aa07feb1",
+  "Lux": "3dabea2b-cc10-41da-955b-4618ce84e716",
+  "みちのくあいり": "1b2830f4-8cf1-4184-a0d9-3a1bace3a844",
+  "morioki": "baaae3c0-7b22-4605-8ba5-80c959b41a48"
+ },
+ "_ghi_chu_aivis": "31/12/2026: lồng tiếng bằng AivisSpeech (5 giọng, giấy phép ACML 1.0, dùng thương mại được). Quay lại VOICEVOX: chép mục voicevox_cu đè lên voicevox."
 }

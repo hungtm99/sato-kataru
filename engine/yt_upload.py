@@ -170,12 +170,17 @@ def _guard():
         raise SystemExit("Laptop không đăng: việc đăng chạy trên GitHub (xoá tệp UPLOAD_ON_GITHUB_ONLY nếu muốn đăng từ laptop).")
 
 
+IGNORE = set()       # mã các bản cũ sắp bị thay
+
+
 def find_existing(title):
     """ID của video trùng tiêu đề trong 60 video mới nhất của kênh (kể cả Riêng tư) -> không đăng trùng khi chạy lại."""
     _, _, c = _req("GET", f"{API}/channels?part=contentDetails&mine=true")
     pl = c["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     _, _, r = _req("GET", f"{API}/playlistItems?part=snippet&maxResults=50&playlistId={pl}")
     for it in r.get("items", []):
+        if it["snippet"]["resourceId"]["videoId"] in IGNORE:
+            continue
         if it["snippet"]["title"].strip() == title.strip()[:100]:
             return it["snippet"]["resourceId"]["videoId"]
     return None

@@ -443,6 +443,8 @@ def build_timeline(script):
                 dur = pace.get("title", dur)
             elif ln.get("show"):
                 dur *= pace.get("show_scale", 1.0)
+                if ln["show"]["kind"] == "doc":             # đủ thời gian để đọc hết thẻ (~11 chữ/giây + 1 giây tìm mắt)
+                    dur = max(dur, min(7.5, 1.0 + sum(len(x) for x in ln["show"]["args"]) / 11))
             elif ln.get("caption"):
                 dur = pace.get("caption", dur)
             elif ln.get("move"):
@@ -578,6 +580,9 @@ def positions(script, ln):
     return {n: v["x"] for n, v in script["cast"].items()}
 
 
+LIFT = 26   # lời kể: nâng nhân vật lên một chút để tay không nằm dưới phụ đề
+
+
 def camera_target(script, ln):
     cam = ln.get("camera", {})
     focus = cam.get("focus", "wide")
@@ -585,7 +590,7 @@ def camera_target(script, ln):
     if focus.startswith("two:"):
         a, b = focus[4:].split(":")
         if a in pos and b in pos:
-            return (pos[a] + pos[b]) / 2, HEAD_Y + 20, float(cam.get("zoom", 1.15))
+            return (pos[a] + pos[b]) / 2, HEAD_Y + 20 + LIFT * bool(ln.get("effect") == "narration_light"), float(cam.get("zoom", 1.15))
     if focus == "wide" or focus not in pos:
         return 640.0, 360.0, 1.0
     z = float(cam.get("zoom", 1.4))
@@ -593,7 +598,7 @@ def camera_target(script, ln):
     other = cam.get("ots")
     if other in pos:   # góc qua vai: đẩy người nói sang phía đối diện người nghe
         x += (-1 if pos[other] > pos[focus] else 1) * -150 / z
-    return x, HEAD_Y + 55, z          # nhắm thấp hơn mặt một chút để thấy cả tay và cử chỉ
+    return x, HEAD_Y + 55 + LIFT * bool(ln.get("effect") == "narration_light"), z          # nhắm thấp hơn mặt một chút để thấy cả tay và cử chỉ
 
 
 def facing_value(ln, pos, name):
@@ -663,6 +668,13 @@ def subtitle(ln, appear):
     box_h = 40 + 46 * len(lines)
     y0 = min(560, 700 - box_h)            # phụ đề dài thì đẩy lên, không tràn mép dưới
     op = ease(appear / 0.15)
+    if ln.get("effect") == "narration_light":      # 31/12/2026: lời kể dùng hộp gọn, không nhãn tên, sát mép dưới -> thấy tay và cử chỉ
+        n = max(len(l) for l in lines)
+        bw = min(1000, 36 * n + 84); bh = 22 + 43 * len(lines); by = 706 - bh
+        return (f'<g opacity="{op:.2f}"><rect x="{640-bw/2:.0f}" y="{by}" width="{bw}" height="{bh}" rx="16" fill="white" opacity="0.88" '
+                f'stroke="{color}" stroke-width="4"/>' + "".join(
+                    f'<text x="640" y="{by + 43 + i*43}" text-anchor="middle" font-family="{FONT}" font-size="34" font-weight="bold" '
+                    f'fill="#1b1b1f">{esc(l)}</text>' for i, l in enumerate(lines)) + '</g>')
     txt = "".join(
         f'<text x="640" y="{y0 + 58 + i*46}" text-anchor="middle" font-family="{FONT}" '
         f'font-size="34" font-weight="bold" fill="{"#555" if ln.get("whisper") else "#1b1b1f"}">{esc(l)}</text>'
@@ -1086,7 +1098,7 @@ def _code_fingerprint():
     KHÔNG làm cảnh hết hạn (những thứ đó chỉ đổi file giọng -> _timing_sig lo, hoặc trộn lại rất nhanh)."""
     import hashlib, glob, ast
     h = hashlib.sha1(b"v2")
-    for f in ["chars.py", "backgrounds.py"]:
+    for f in ["chars.py", "backgrounds.py", "motion.py", "living.py"]:
         with open(os.path.join(HERE, f), "rb") as fh:
             h.update(fh.read())
     src = open(os.path.join(HERE, "render.py"), encoding="utf-8").read()
@@ -1280,6 +1292,13 @@ def write_upload_pack(ep_dir, ep, chapters, credits, scenes):
                     f'<text {a} fill="{color}">{esc(txt)}</text>')
         over = big(th.get("top", ""), 140, "#ffe14d", 118) + big(th.get("bottom", ""), 680, "#ffffff", 96)
         svg_to_png(svg.replace("</svg>", over + "</svg>"), os.path.join(ep_dir, "output", "thumbnail.png"), 1.0)
+
+
+# lớp diễn xuất (31/12/2026): engine/motion.py. Tắt bằng SAKURA_ACTING=0
+import motion
+motion.install(sys.modules[__name__])
+import living   # nền chuyển động: engine/living.py. Tắt bằng SAKURA_LIVING=0
+living.install(sys.modules[__name__])
 
 
 if __name__ == "__main__":

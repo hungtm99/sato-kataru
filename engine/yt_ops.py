@@ -22,6 +22,16 @@ def set_status(video_id, privacy, publish_at=None):
     return f"{s.get('privacyStatus')} {s.get('publishAt', '')}".strip()
 
 
+def unschedule(video_id):
+    """Huỷ giờ đăng, giữ Riêng tư. Video đã công khai thì để nguyên."""
+    _, _, r = U._req("GET", f"{U.API}/videos?part=status&id={video_id}")
+    if not r.get("items"):
+        return "không còn trên YouTube"
+    if r["items"][0]["status"]["privacyStatus"] != "private":
+        return "đang công khai, để nguyên"
+    return "đã huỷ giờ đăng: " + set_status(video_id, "private")
+
+
 def set_banner(png):
     """Đổi ảnh bìa kênh (2560x1440, <6 MB). Giữ nguyên mọi thiết lập nhận diện khác."""
     _, _, r = U._req("POST", f"{U.UP}/channelBanners/insert?uploadType=media", raw=open(os.path.join(U.ROOT, png), "rb").read(),

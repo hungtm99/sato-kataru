@@ -1,11 +1,71 @@
 {
- "generated": "2026-12-29 11:37",
+ "generated": "2026-12-30 10:28",
  "channel": {
   "subs": 6,
-  "views": 26152,
-  "n": 30
+  "views": 26189,
+  "n": 33
  },
  "videos": [
+  {
+   "id": "Wbz9I45Lgsg",
+   "title": "「今日だけ、見逃して」切符を切らなかった警察官、2時間後の無線【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2027-01-05T13:00:00Z",
+   "s": 32,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "okih7Iukh_s",
+   "title": "300キロの白バイに乗る警察官、給料はいくら増える？【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2027-01-04T13:00:00Z",
+   "s": 29,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "WJlUhBvAu8s",
+   "title": "白バイ警察官の階級を8段のぼってみた…出世すると、バイクを降ろされる？【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-01T11:00:00Z",
+   "s": 536,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "WsfmeymJGZo",
+   "title": "「検事。あと3時間です」証拠が足りない男を、起訴する？釈放する？【アニメ】 #Shorts",
+   "privacy": "public",
+   "at": "2026-12-29T13:00:31Z",
+   "s": 34,
+   "views": 349,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "z5hCRTQg1Dc",
+   "title": "【由来】お屠蘇はただの日本酒？元日に飲む本当の理由【アニメ】",
+   "privacy": "public",
+   "at": "2026-12-29T11:00:15Z",
+   "s": 49,
+   "views": 1032,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "C3F-6lNKXE4",
+   "title": "法学部生から検事まで、8段のぼってみた…犯人かもしれない男を、釈放した夜【アニメ】",
+   "privacy": "public",
+   "at": "2026-12-29T11:00:12Z",
+   "s": 505,
+   "views": 8,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "c-mCPe_xIaA",
    "title": "20人に1人しかなれない「検事」、最初の給料はいくら？【アニメ】 #Shorts",
@@ -23,26 +83,6 @@
    "at": "2026-12-30T13:00:00Z",
    "s": 29,
    "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "WsfmeymJGZo",
-   "title": "「検事。あと3時間です」証拠が足りない男を、起訴する？釈放する？【アニメ】 #Shorts",
-   "privacy": "private",
-   "at": "2026-12-29T13:00:00Z",
-   "s": 34,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "C3F-6lNKXE4",
-   "title": "法学部生から検事まで、8段のぼってみた…犯人かもしれない男を、釈放した夜【アニメ】",
-   "privacy": "private",
-   "at": "2026-12-29T11:00:00Z",
-   "s": 505,
-   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -102,8 +142,8 @@
    "privacy": "public",
    "at": "2026-12-28T11:00:19Z",
    "s": 47,
-   "views": 810,
-   "likes": 2,
+   "views": 817,
+   "likes": 3,
    "comments": 0
   },
   {
@@ -112,7 +152,7 @@
    "privacy": "public",
    "at": "2026-12-27T11:00:02Z",
    "s": 51,
-   "views": 1218,
+   "views": 1219,
    "likes": 3,
    "comments": 0
   },
@@ -122,8 +162,8 @@
    "privacy": "public",
    "at": "2026-12-26T12:30:05Z",
    "s": 46,
-   "views": 1287,
-   "likes": 6,
+   "views": 1299,
+   "likes": 7,
    "comments": 0
   },
   {
@@ -177,23 +217,13 @@
    "comments": 0
   },
   {
-   "id": "z5hCRTQg1Dc",
-   "title": "【由来】お屠蘇はただの日本酒？元日に飲む本当の理由【アニメ】",
-   "privacy": "private",
-   "at": "2026-12-29T11:00:00Z",
-   "s": 49,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "-YX8zA0a-9A",
    "title": "【由来】冬至のゆず湯はビタミンCのため？江戸っ子の意外な理由【アニメ】",
    "privacy": "public",
    "at": "2026-12-20T11:00:38Z",
    "s": 43,
-   "views": 1033,
-   "likes": 3,
+   "views": 1036,
+   "likes": 4,
    "comments": 0
   },
   {
@@ -202,7 +232,7 @@
    "privacy": "public",
    "at": "2026-12-19T11:00:20Z",
    "s": 56,
-   "views": 1239,
+   "views": 1243,
    "likes": 2,
    "comments": 0
   },
@@ -212,7 +242,7 @@
    "privacy": "public",
    "at": "2026-12-18T11:00:09Z",
    "s": 42,
-   "views": 1097,
+   "views": 1098,
    "likes": 2,
    "comments": 0
   },
@@ -222,7 +252,7 @@
    "privacy": "public",
    "at": "2026-12-17T11:00:22Z",
    "s": 47,
-   "views": 1082,
+   "views": 1083,
    "likes": 2,
    "comments": 0
   },
@@ -232,7 +262,7 @@
    "privacy": "public",
    "at": "2026-12-16T11:00:33Z",
    "s": 42,
-   "views": 1105,
+   "views": 1106,
    "likes": 6,
    "comments": 0
   },
@@ -292,7 +322,7 @@
    "privacy": "public",
    "at": "2026-12-13T09:00:27Z",
    "s": 714,
-   "views": 33,
+   "views": 36,
    "likes": 1,
    "comments": 0
   },
@@ -352,7 +382,7 @@
    "privacy": "public",
    "at": "2026-12-09T11:00:19Z",
    "s": 41,
-   "views": 1219,
+   "views": 1220,
    "likes": 2,
    "comments": 0
   },
@@ -372,7 +402,7 @@
    "privacy": "public",
    "at": "2026-12-08T11:00:22Z",
    "s": 39,
-   "views": 1294,
+   "views": 1296,
    "likes": 1,
    "comments": 1
   },

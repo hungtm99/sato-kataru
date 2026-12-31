@@ -122,6 +122,22 @@ def render(q, j):
     j["status"] = "rendered"; j["note"] = ""; log(ep, "render xong"); save(q)
 
 
+def recheck(q, j):
+    """Đóng gói và QA lại bản đã render (sau khi sửa lỗi ở bước pack/qa), không render lại. QA vẫn chạy đủ và vẫn có quyền giữ tập."""
+    import glob
+    ep = j["ep"]
+    if not glob.glob(os.path.join(ROOT, "series", "episodes", ep + "*", "output", "*_1080p.mp4")):
+        log(ep, "không còn video trong bộ nhớ đệm, render lại"); j["status"] = "approved"; render(q, j)
+        j["rechecked"] = j["status"] == "rendered"; save(q); return
+    j.pop("qa", None)
+    if not run_step(ep, "pack", ["engine/pack.py"]):
+        _fail(q, j, "lỗi ở bước pack"); return
+    if not run_step(ep, "qa", ["engine/qa.py"]):
+        j["qa"] = "chưa đạt"; ERRORS.append(f"{ep}: QA chưa đạt")
+    j["status"], j["note"], j["rechecked"] = "rendered", "", True
+    save(q)
+
+
 def _has_keys():
     sec = os.path.join(ROOT, "secrets")
     return all(os.path.exists(os.path.join(sec, f)) and os.path.getsize(os.path.join(sec, f)) > 10
@@ -180,6 +196,9 @@ def upload(q, j):
             _shift_if_late(q, j)
             import yt_ops
             log(ep, "cho đăng tập bị giữ: " + yt_ops.set_status(j["main_id"], "private", j["publish_at"]))
+        elif j.get("rechecked") and not hold and datetime.fromisoformat(j["publish_at"]) > now():
+            import yt_ops                     # QA lại đã đạt: hẹn giờ cho bản đang giữ Riêng tư (tập đã công khai có giờ ở quá khứ nên không vào đây)
+            log(ep, "QA lại đạt, hẹn giờ: " + yt_ops.set_status(j["main_id"], "private", j["publish_at"]))
         if j.get("shorts_at") and not hold and len(j.get("short_ids", [])) < len(j["shorts_at"]):
             def got_s(i, v):
                 j.setdefault("short_ids", []).append(v); save(q)
@@ -225,7 +244,7 @@ def main():
     for j in q["jobs"]:                      # lần chạy trước bị dừng giữa chừng -> làm lại
         if j.get("status") == "rendering":
             j["status"] = "approved"
-    todo = [j for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test")]
+    todo = [j for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test", "recheck")]
     if not todo:
         return
     todo.sort(key=lambda j: j.get("publish_at") or "9")      # gần giờ đăng làm trước
@@ -242,6 +261,8 @@ def main():
                 if j["status"] == "rendered":
                     j["status"] = "tested"; j["note"] = "render thử xong (không đăng); video ở tab Actions"; save(q)
                 continue
+            if j["status"] == "recheck":
+                recheck(q, j)
             if j["status"] == "approved":
                 render(q, j)
             if j["status"] == "rendered":

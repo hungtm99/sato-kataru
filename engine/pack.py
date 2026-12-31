@@ -299,9 +299,9 @@ def pack(ep_dir):
     chap, cred = _old_pack(yt)
     if not cred:
         cred = voices.credits()
-    draft = ("Open JTalk" in cred) or ("HTS" in cred) or ("VOICEVOX" not in cred)
+    draft = ("Open JTalk" in cred) or ("HTS" in cred) or ("VOICEVOX" not in cred and "AivisSpeech" not in cred)
     if draft:
-        print("⚠ Credit giọng đang là bản nháp (không phải VOICEVOX). Render bản chính bằng render_episode.bat rồi mới đăng!")
+        print("⚠ Credit giọng đang là bản nháp (không phải VOICEVOX/AivisSpeech). Render bản chính bằng render_episode.bat rồi mới đăng!")
     desc = m.get("description", "").replace("{CHAPTERS}", chap or "（レンダー後に自動で入ります）").replace("{CREDITS}", cred)
     with open(yt, "w", encoding="utf-8") as f:
         if draft:

@@ -38,7 +38,7 @@ jobs:
           python3 - <<'PY'
           import json, os
           q = json.load(open("series/auto_queue.json", encoding="utf-8"))
-          todo = [j["ep"] for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test", "rendering")]
+          todo = [j["ep"] for j in q["jobs"] if j.get("status") in ("approved", "rendered", "test", "recheck", "rendering")]
           print("Việc cần làm:", todo or "không có")
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"todo={'yes' if todo else 'no'}\n")
           PY

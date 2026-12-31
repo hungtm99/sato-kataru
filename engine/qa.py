@@ -52,7 +52,7 @@ def main(arg):
     yt = os.path.join(out, "youtube.txt")
     t = open(yt, encoding="utf-8").read() if os.path.exists(yt) else ""
     (ok if t else bad).append("Có youtube.txt")
-    (ok if "注意" not in t and "Open JTalk" not in t else bad).append("Credit giọng là VOICEVOX (không phải bản nháp)")
+    (ok if "注意" not in t and "Open JTalk" not in t else bad).append("Credit giọng là VOICEVOX/AivisSpeech (không phải bản nháp)")
     src = open(os.path.join(ep_dir, "script.sk"), encoding="utf-8").read()
     spk = {director.ALIASES.get(ln.get("speaker"), ln.get("speaker")) for sc in director.parse(src, seed=ep)
            for ln in sc["lines"] if ln.get("text") and ln.get("speaker")}

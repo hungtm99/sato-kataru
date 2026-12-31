@@ -29,3 +29,36 @@ Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z43_seijin/outpu
 Bài đăng: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z43_seijin/output/x_post.txt
 [2026-12-31 01:04] render xong
 [2026-12-31 01:04] video: https://youtu.be/l7u7PmBl1E8 (hẹn 2027-01-08T18:00+07:00)
+[2026-12-31 07:02] bước lint…
+Kiểm tra kịch bản z43_seijin: 1 cảnh, 11 câu
+  CẢNH BÁO meta: cần 3 "queries" — 3 cụm từ người Nhật sẽ gõ tìm mà video này phải thắng
+  CẢNH BÁO meta: truy vấn 「成人の日 始まり」 thiếu ['成人の日'] trong tiêu đề + 2 dòng đầu mô tả (chỗ YouTube đọc nhiều nhất)
+  CẢNH BÁO meta: 21 tag — tag là tín hiệu yếu, 15 là đủ; dồn từ khoá vào tiêu đề + 2 dòng đầu mô tả
+  CẢNH BÁO meta: tag bị trùng
+  CẢNH BÁO meta: description thiếu {CHAPTERS}
+  CẢNH BÁO nhịp: câu ở giây ~17 dài ~6.9s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 終戦の翌年、埼玉の小さな町が
+「青年祭」を開いて…
+  CẢNH BÁO nhịp: câu ở giây ~27 dài ~6.6s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 若い人に、希望を
+持ってほしかったそうです。
+そ…
+  CẢNH BÁO meta: chữ hook lặp từ khoá tiêu đề ['成人式'] — thumbnail phải nói điều tiêu đề không nói
+  CẢNH BÁO chỉ có 1 cảnh — tập 12 phút thường cần 15–20 cảnh
+=> ĐẠT (9 cảnh báo)
+[2026-12-31 07:02] bước render…
+Tập: z43 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 1329 MB)
+  Gợi ý: tắt Chrome/Claude/ứng dụng khác để có thêm RAM -> render nhanh hơn nhiều.
+  cảnh 1/1 đã dựng hình (tổng 0.9 phút)
+Độ to: -14.6 LUFS, đỉnh -1.7 dBTP
+
+OK series/episodes/z43_seijin/output/z43_1080p.mp4  0.9 phút  1 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/z43_seijin/output/youtube.txt + thumbnail.png
+[2026-12-31 07:05] bước am_luong…
+z43: -14.6 LUFS, đỉnh -1.7 dBTP
+z43: -14.0 LUFS, đỉnh -1.4 dBTP
+[2026-12-31 07:05] bước doc…
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z43_seijin/output/z43_x.mp4
+Bài đăng: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z43_seijin/output/x_post.txt
+[2026-12-31 07:05] render xong
+[2026-12-31 07:05] video: https://youtu.be/bT1QMagv4u4 (hẹn 2027-01-08T18:00+07:00)
+[2026-12-31 07:05] bản cũ l7u7PmBl1E8: đã huỷ giờ đăng: private

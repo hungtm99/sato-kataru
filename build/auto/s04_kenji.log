@@ -215,3 +215,76 @@ Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output
 [2026-12-29 00:25] render xong
 [2026-12-29 00:25] video: https://youtu.be/C3F-6lNKXE4 (hẹn 2026-12-29T18:00+07:00)
 [2026-12-29 00:26] Short: https://youtu.be/WsfmeymJGZo, https://youtu.be/1suVY0oPyQE, https://youtu.be/c-mCPe_xIaA
+[2026-12-31 04:04] bước lint…
+Kiểm tra kịch bản s04_kenji: 21 cảnh, 92 câu
+  CẢNH BÁO dòng 184: dùng 'わかる' (kana) cho thống nhất: 任官から5年の育成期間が終わると、/道が分かれる。
+  CẢNH BÁO meta: truy vấn 「検事 起訴 不起訴」 thiếu ['不起訴'] trong tiêu đề + 2 dòng đầu mô tả (chỗ YouTube đọc nhiều nhất)
+  CẢNH BÁO cảnh 12: cùng một khung máy 3 câu liền — đổi góc (wide/close/two/ots/push/front)
+=> ĐẠT (3 cảnh báo)
+[2026-12-31 04:04] bước giong…
+92 câu, 35 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s04/audio_report.md
+[2026-12-31 04:08] bước nhip…
+# Nhịp s04
+- Dài 8:46; câu đầu ở 0.1s; tốc độ 5.3 chữ/giây (dao động ±0.7)
+
+- 8:17 thẻ giấy 78 chữ, quá dài cho một lần đọc
+[2026-12-31 04:08] bước render…
+Tập: s04 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 1527 MB)
+  Gợi ý: tắt Chrome/Claude/ứng dụng khác để có thêm RAM -> render nhanh hơn nhiều.
+  cảnh 1/21 đã dựng hình (tổng 0.4 phút)
+  cảnh 2/21 đã dựng hình (tổng 0.7 phút)
+  cảnh 3/21 đã dựng hình (tổng 1.3 phút)
+  cảnh 4/21 đã dựng hình (tổng 1.9 phút)
+  cảnh 5/21 đã dựng hình (tổng 2.4 phút)
+  cảnh 6/21 đã dựng hình (tổng 2.6 phút)
+  cảnh 7/21 đã dựng hình (tổng 3.2 phút)
+  cảnh 8/21 đã dựng hình (tổng 3.5 phút)
+  cảnh 9/21 đã dựng hình (tổng 3.7 phút)
+  cảnh 10/21 đã dựng hình (tổng 4.4 phút)
+  cảnh 11/21 đã dựng hình (tổng 4.7 phút)
+  cảnh 12/21 đã dựng hình (tổng 5.3 phút)
+  cảnh 13/21 đã dựng hình (tổng 5.9 phút)
+  cảnh 14/21 đã dựng hình (tổng 6.1 phút)
+  cảnh 15/21 đã dựng hình (tổng 6.4 phút)
+  cảnh 16/21 đã dựng hình (tổng 6.7 phút)
+  cảnh 17/21 đã dựng hình (tổng 7.0 phút)
+  cảnh 18/21 đã dựng hình (tổng 7.5 phút)
+  cảnh 19/21 đã dựng hình (tổng 8.0 phút)
+  cảnh 20/21 đã dựng hình (tổng 8.3 phút)
+  cảnh 21/21 đã dựng hình (tổng 8.8 phút)
+Độ to: -14.8 LUFS, đỉnh -1.4 dBTP
+
+OK series/episodes/s04_kenji/output/s04_1080p.mp4  8.8 phút  21 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/s04_kenji/output/youtube.txt + thumbnail.png
+[2026-12-31 04:43] bước am_luong…
+s04: -14.8 LUFS, đỉnh -1.4 dBTP
+s04: -14.1 LUFS, đỉnh -1.2 dBTP
+[2026-12-31 04:44] bước pack…
+⚠ Credit giọng đang là bản nháp (không phải VOICEVOX). Render bản chính bằng render_episode.bat rồi mới đăng!
+Gói đăng YouTube: series/episodes/s04_kenji/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-31 04:44] bước qa…
+QA s04: CHƯA ĐẠT
+
+  ✗ Credit giọng là VOICEVOX (không phải bản nháp)
+  ✓ Khung hình 1920x1080
+  ✓ Độ dài 8:46 (≥8:00 để đặt quảng cáo giữa video)
+  ✓ Tiếng/hình lệch 0.10s
+  ✓ Độ to -14.1 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -1.2 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit đủ giọng
+  ✓ 15 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 41 ký tự
+  ✓ Mô tả 1935 ký tự (≤5000)
+  ✓ Tag 87 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 206 KB
+[2026-12-31 04:44] bước shorts…
+  Short 1: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts/s04_s1.mp4  35.0s
+  ~ Short 2: 13s < 26s -> lùi điểm đầu, thành 29s
+  Short 2: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts/s04_s2.mp4  29.1s
+  ~ Short 3: 12s < 26s -> lùi điểm đầu, thành 29s
+  Short 3: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts/s04_s3.mp4  29.4s
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts  (chữ đăng: posts.txt)
+[2026-12-31 04:45] render xong

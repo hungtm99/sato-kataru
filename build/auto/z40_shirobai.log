@@ -32,3 +32,39 @@ Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z40_shirobai/out
 Bài đăng: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z40_shirobai/output/x_post.txt
 [2026-12-31 00:58] render xong
 [2026-12-31 00:58] video: https://youtu.be/D2jdzfu9YP0 (hẹn 2027-01-05T18:00+07:00)
+[2026-12-31 06:51] bước lint…
+Kiểm tra kịch bản z40_shirobai: 1 cảnh, 10 câu
+  CẢNH BÁO meta: truy vấn 「白バイ なぜ白」 thiếu ['なぜ白'] trong tiêu đề + 2 dòng đầu mô tả (chỗ YouTube đọc nhiều nhất)
+  CẢNH BÁO meta: 21 tag — tag là tín hiệu yếu, 15 là đủ; dồn từ khoá vào tiêu đề + 2 dòng đầu mô tả
+  CẢNH BÁO meta: tag bị trùng
+  CẢNH BÁO meta: description thiếu {CHAPTERS}
+  CẢNH BÁO nhịp: câu ở giây ~0 dài ~5.8s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 白バイは白いから白バイ！
+生まれたときから、
+ず…
+  CẢNH BÁO nhịp: câu ở giây ~16 dài ~5.6s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 大正7年に登場して、
+呼び名も、そのまま
+「赤バ…
+  CẢNH BÁO nhịp: câu ở giây ~25 dài ~5.9s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 昭和11年に、海外にならって、
+目立つ白へ
+塗り…
+  CẢNH BÁO meta: chữ hook lặp từ khoá tiêu đề ['白バイ'] — thumbnail phải nói điều tiêu đề không nói
+  CẢNH BÁO chỉ có 1 cảnh — tập 12 phút thường cần 15–20 cảnh
+=> ĐẠT (9 cảnh báo)
+[2026-12-31 06:51] bước render…
+Tập: z40 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 1469 MB)
+  Gợi ý: tắt Chrome/Claude/ứng dụng khác để có thêm RAM -> render nhanh hơn nhiều.
+  cảnh 1/1 đã dựng hình (tổng 0.8 phút)
+Độ to: -15.2 LUFS, đỉnh -1.7 dBTP
+
+OK series/episodes/z40_shirobai/output/z40_1080p.mp4  0.8 phút  1 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/z40_shirobai/output/youtube.txt + thumbnail.png
+[2026-12-31 06:53] bước am_luong…
+z40: -15.2 LUFS, đỉnh -1.7 dBTP
+z40: -14.3 LUFS, đỉnh -1.6 dBTP
+[2026-12-31 06:53] bước doc…
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z40_shirobai/output/z40_x.mp4
+Bài đăng: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z40_shirobai/output/x_post.txt
+[2026-12-31 06:54] render xong
+[2026-12-31 06:54] video: https://youtu.be/ZERuMb6sbnA (hẹn 2027-01-05T18:00+07:00)
+[2026-12-31 06:54] bản cũ D2jdzfu9YP0: đã huỷ giờ đăng: private

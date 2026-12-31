@@ -3,14 +3,14 @@
   "jobs": [
     {
       "ep": "s04_kenji",
-      "status": "approved",
+      "status": "hold",
       "publish_at": "2026-12-29T18:00+07:00",
       "shorts_at": [
         "2026-12-29T20:00+07:00",
         "2026-12-30T20:00+07:00",
         "2026-12-31T20:00+07:00"
       ],
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
+      "note": "QA chưa đạt: video đang Riêng tư, xem rồi quyết",
       "kind": "long",
       "old_ids": [
         "rH431EQbJBs",
@@ -25,19 +25,20 @@
       ],
       "replace_ids": [
         "c-mCPe_xIaA"
-      ]
+      ],
+      "qa": "chưa đạt"
     },
     {
       "ep": "s03_uchu",
       "kind": "long",
-      "status": "approved",
+      "status": "hold",
       "publish_at": "2026-12-30T18:00+07:00",
       "shorts_at": [
         "2027-01-01T20:00+07:00",
         "2027-01-02T20:00+07:00",
         "2027-01-03T20:00+07:00"
       ],
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
+      "note": "QA chưa đạt: video đang Riêng tư, xem rồi quyết",
       "old_ids": [
         "I9O0IbakbB8",
         "euOjMLcUUVQ"
@@ -48,109 +49,128 @@
         "EdhEVDOvDGk",
         "Sf-NIYyr-kQ",
         "uKkYHTF3DDw"
-      ]
+      ],
+      "qa": "chưa đạt"
     },
     {
       "ep": "s05_shirobai",
       "kind": "long",
-      "status": "approved",
+      "status": "hold",
       "publish_at": "2027-01-01T18:00+07:00",
       "shorts_at": [
         "2027-01-04T20:00+07:00",
         "2027-01-05T20:00+07:00"
       ],
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
+      "note": "QA chưa đạt: video đang Riêng tư, xem rồi quyết",
       "short_ids": [],
       "replace_ids": [
         "WJlUhBvAu8s",
         "okih7Iukh_s",
         "Wbz9I45Lgsg"
-      ]
+      ],
+      "qa": "chưa đạt",
+      "main_id": "nSTseoNT0bw"
     },
     {
       "ep": "s06_shinkansen",
       "kind": "long",
-      "status": "approved",
+      "status": "hold",
       "publish_at": "2027-01-03T18:00+07:00",
       "shorts_at": [
         "2027-01-06T20:00+07:00",
         "2027-01-07T20:00+07:00"
       ],
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
+      "note": "QA chưa đạt: video đang Riêng tư, xem rồi quyết",
       "short_ids": [],
       "replace_ids": [
         "rUXivwyz8Fc",
         "P7xdYcGl3Co",
         "4l5idygSA8w"
-      ]
+      ],
+      "qa": "chưa đạt",
+      "main_id": "HGc3CW45JLA"
     },
     {
       "ep": "z39_satou",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-04T18:00+07:00",
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
-      "replace_ids": [
+      "note": "",
+      "replace_ids": [],
+      "main_id": "Mb_Yu6_fR-w",
+      "old_ids": [
         "CrYy7t48Yp4"
       ]
     },
     {
       "ep": "z40_shirobai",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-05T18:00+07:00",
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
-      "replace_ids": [
+      "note": "",
+      "replace_ids": [],
+      "main_id": "ZERuMb6sbnA",
+      "old_ids": [
         "D2jdzfu9YP0"
       ]
     },
     {
       "ep": "z41_nanakusa",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-06T18:00+07:00",
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
-      "replace_ids": [
+      "note": "",
+      "replace_ids": [],
+      "main_id": "No9zHVsM-8I",
+      "old_ids": [
         "tTx6zDN4lms"
       ]
     },
     {
       "ep": "z42_daruma",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-07T18:00+07:00",
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
-      "replace_ids": [
+      "note": "",
+      "replace_ids": [],
+      "main_id": "kgjqy__he8M",
+      "old_ids": [
         "xV_lafjHSyw"
       ]
     },
     {
       "ep": "z43_seijin",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-08T18:00+07:00",
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
-      "replace_ids": [
+      "note": "",
+      "replace_ids": [],
+      "main_id": "bT1QMagv4u4",
+      "old_ids": [
         "l7u7PmBl1E8"
       ]
     },
     {
       "ep": "z44_kagamibiraki",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-09T18:00+07:00",
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
-      "replace_ids": [
+      "note": "",
+      "replace_ids": [],
+      "main_id": "7BbFxY9H_PI",
+      "old_ids": [
         "iyXsUmNXraI"
       ]
     },
     {
       "ep": "z45_110ban",
       "kind": "short",
-      "status": "approved",
+      "status": "uploaded",
       "publish_at": "2027-01-10T18:00+07:00",
-      "note": "render lại 31/12: hoạt ảnh mới + giọng AivisSpeech (chủ kênh yêu cầu)",
-      "replace_ids": [
+      "note": "",
+      "replace_ids": [],
+      "main_id": "lawSgt17ZSA",
+      "old_ids": [
         "Ry22WHHOjZQ"
       ]
     }

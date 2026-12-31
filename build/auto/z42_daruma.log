@@ -26,3 +26,33 @@ Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z42_daruma/outpu
 Bài đăng: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z42_daruma/output/x_post.txt
 [2026-12-31 01:02] render xong
 [2026-12-31 01:02] video: https://youtu.be/xV_lafjHSyw (hẹn 2027-01-07T18:00+07:00)
+[2026-12-31 06:59] bước lint…
+Kiểm tra kịch bản z42_daruma: 1 cảnh, 10 câu
+  CẢNH BÁO meta: cần 3 "queries" — 3 cụm từ người Nhật sẽ gõ tìm mà video này phải thắng
+  CẢNH BÁO meta: 21 tag — tag là tín hiệu yếu, 15 là đủ; dồn từ khoá vào tiêu đề + 2 dòng đầu mô tả
+  CẢNH BÁO meta: tag bị trùng
+  CẢNH BÁO meta: description thiếu {CHAPTERS}
+  CẢNH BÁO nhịp: câu ở giây ~9 dài ~6.3s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 実は、モデルは人間です。
+達磨大師という、
+えら…
+  CẢNH BÁO meta: chữ hook lặp từ khoá tiêu đề ['モデル'] — thumbnail phải nói điều tiêu đề không nói
+  CẢNH BÁO chỉ có 1 cảnh — tập 12 phút thường cần 15–20 cảnh
+=> ĐẠT (7 cảnh báo)
+[2026-12-31 06:59] bước render…
+Tập: z42 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 1243 MB)
+  Gợi ý: tắt Chrome/Claude/ứng dụng khác để có thêm RAM -> render nhanh hơn nhiều.
+  cảnh 1/1 đã dựng hình (tổng 0.9 phút)
+Độ to: -14.7 LUFS, đỉnh -1.7 dBTP
+
+OK series/episodes/z42_daruma/output/z42_1080p.mp4  0.9 phút  1 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/z42_daruma/output/youtube.txt + thumbnail.png
+[2026-12-31 07:02] bước am_luong…
+z42: -14.7 LUFS, đỉnh -1.7 dBTP
+z42: -14.0 LUFS, đỉnh -1.6 dBTP
+[2026-12-31 07:02] bước doc…
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z42_daruma/output/z42_x.mp4
+Bài đăng: /home/runner/work/sato-kataru/sato-kataru/series/episodes/z42_daruma/output/x_post.txt
+[2026-12-31 07:02] render xong
+[2026-12-31 07:02] video: https://youtu.be/kgjqy__he8M (hẹn 2027-01-07T18:00+07:00)
+[2026-12-31 07:02] bản cũ xV_lafjHSyw: đã huỷ giờ đăng: private

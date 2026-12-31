@@ -67,3 +67,77 @@ Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s05_shirobai/out
 [2026-12-30 08:03] render xong
 [2026-12-30 08:03] video: https://youtu.be/WJlUhBvAu8s (hẹn 2027-01-01T18:00+07:00)
 [2026-12-30 08:03] Short: https://youtu.be/okih7Iukh_s, https://youtu.be/Wbz9I45Lgsg
+[2026-12-31 05:35] bước lint…
+Kiểm tra kịch bản s05_shirobai: 23 cảnh, 99 câu
+  CẢNH BÁO nhịp: câu ở giây ~18 dài ~6.3s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 階級は、上がっていく。
+でも、上がりすぎると、
+…
+  CẢNH BÁO meta: chữ thumbnail_b lặp từ khoá tiêu đề ['バイク'] — thumbnail phải nói điều tiêu đề không nói
+=> ĐẠT (2 cảnh báo)
+[2026-12-31 05:35] bước giong…
+99 câu, 32 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s05/audio_report.md
+[2026-12-31 05:38] bước nhip…
+# Nhịp s05
+- Dài 9:16; câu đầu ở 1.2s; tốc độ 5.3 chữ/giây (dao động ±0.8)
+
+[2026-12-31 05:39] bước render…
+Tập: s05 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 1130 MB)
+  Gợi ý: tắt Chrome/Claude/ứng dụng khác để có thêm RAM -> render nhanh hơn nhiều.
+  cảnh 1/23 đã dựng hình (tổng 0.2 phút)
+  cảnh 2/23 đã dựng hình (tổng 0.6 phút)
+  cảnh 3/23 đã dựng hình (tổng 1.2 phút)
+  cảnh 4/23 đã dựng hình (tổng 1.6 phút)
+  cảnh 5/23 đã dựng hình (tổng 2.2 phút)
+  cảnh 6/23 đã dựng hình (tổng 2.5 phút)
+  cảnh 7/23 đã dựng hình (tổng 2.9 phút)
+  cảnh 8/23 đã dựng hình (tổng 3.2 phút)
+  cảnh 9/23 đã dựng hình (tổng 3.5 phút)
+  cảnh 10/23 đã dựng hình (tổng 3.9 phút)
+  cảnh 11/23 đã dựng hình (tổng 4.4 phút)
+  cảnh 12/23 đã dựng hình (tổng 4.5 phút)
+  cảnh 13/23 đã dựng hình (tổng 5.0 phút)
+  cảnh 14/23 đã dựng hình (tổng 5.4 phút)
+  cảnh 15/23 đã dựng hình (tổng 5.6 phút)
+  cảnh 16/23 đã dựng hình (tổng 6.1 phút)
+  cảnh 17/23 đã dựng hình (tổng 6.7 phút)
+  cảnh 18/23 đã dựng hình (tổng 7.3 phút)
+  cảnh 19/23 đã dựng hình (tổng 7.7 phút)
+  cảnh 20/23 đã dựng hình (tổng 8.3 phút)
+  cảnh 21/23 đã dựng hình (tổng 8.6 phút)
+  cảnh 22/23 đã dựng hình (tổng 8.7 phút)
+  cảnh 23/23 đã dựng hình (tổng 9.3 phút)
+Độ to: -14.9 LUFS, đỉnh -1.5 dBTP
+
+OK series/episodes/s05_shirobai/output/s05_1080p.mp4  9.3 phút  23 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/s05_shirobai/output/youtube.txt + thumbnail.png
+[2026-12-31 06:05] bước am_luong…
+s05: -14.9 LUFS, đỉnh -1.6 dBTP
+s05: -14.1 LUFS, đỉnh -1.2 dBTP
+[2026-12-31 06:05] bước pack…
+⚠ Credit giọng đang là bản nháp (không phải VOICEVOX). Render bản chính bằng render_episode.bat rồi mới đăng!
+Gói đăng YouTube: series/episodes/s05_shirobai/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-31 06:05] bước qa…
+QA s05: CHƯA ĐẠT
+
+  ✗ Credit giọng là VOICEVOX (không phải bản nháp)
+  ✓ Khung hình 1920x1080
+  ✓ Độ dài 9:16 (≥8:00 để đặt quảng cáo giữa video)
+  ✓ Tiếng/hình lệch 0.09s
+  ✓ Độ to -14.1 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -1.2 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit đủ giọng
+  ✓ 12 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 40 ký tự
+  ✓ Mô tả 1312 ký tự (≤5000)
+  ✓ Tag 94 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 238 KB
+[2026-12-31 06:06] bước shorts…
+  ~ Short 1: 8s < 26s -> lùi điểm đầu, thành 30s
+  Short 1: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s05_shirobai/output/shorts/s05_s1.mp4  30.2s
+  Short 2: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s05_shirobai/output/shorts/s05_s2.mp4  32.8s
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s05_shirobai/output/shorts  (chữ đăng: posts.txt)
+[2026-12-31 06:07] render xong
+[2026-12-31 06:07] video: https://youtu.be/nSTseoNT0bw (RIÊNG TƯ, chờ duyệt vì QA chưa đạt)

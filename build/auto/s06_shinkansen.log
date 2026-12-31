@@ -64,3 +64,74 @@ Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s06_shinkansen/o
 [2026-12-31 00:56] render xong
 [2026-12-31 00:56] video: https://youtu.be/rUXivwyz8Fc (hẹn 2027-01-03T18:00+07:00)
 [2026-12-31 00:56] Short: https://youtu.be/P7xdYcGl3Co, https://youtu.be/4l5idygSA8w
+[2026-12-31 06:07] bước lint…
+Kiểm tra kịch bản s06_shinkansen: 20 cảnh, 96 câu
+  CẢNH BÁO nhịp: câu ở giây ~12 dài ~5.8s (>5.5s) — tách bằng '/' hoặc cắt ngắn: 昔、幼なじみは笑った。
+「運転士？ 毎日、
+座っ…
+  CẢNH BÁO meta: chữ thumbnail lặp từ khoá tiêu đề ['新幹線'] — thumbnail phải nói điều tiêu đề không nói
+=> ĐẠT (2 cảnh báo)
+[2026-12-31 06:07] bước giong…
+96 câu, 29 câu có cờ -> /home/runner/work/sato-kataru/sato-kataru/build/review/s06/audio_report.md
+[2026-12-31 06:10] bước nhip…
+# Nhịp s06
+- Dài 9:08; câu đầu ở 0.1s; tốc độ 5.3 chữ/giây (dao động ±0.8)
+
+[2026-12-31 06:10] bước render…
+Tập: s06 | bộ chuyển hình: skia | chất lượng: final | giọng: voicevox
+Tiến trình vẽ song song: không (RAM ít, vẽ tuần tự) (RAM trống 1133 MB)
+  Gợi ý: tắt Chrome/Claude/ứng dụng khác để có thêm RAM -> render nhanh hơn nhiều.
+  cảnh 1/20 đã dựng hình (tổng 0.2 phút)
+  cảnh 2/20 đã dựng hình (tổng 0.5 phút)
+  cảnh 3/20 đã dựng hình (tổng 1.0 phút)
+  cảnh 4/20 đã dựng hình (tổng 1.4 phút)
+  cảnh 5/20 đã dựng hình (tổng 2.2 phút)
+  cảnh 6/20 đã dựng hình (tổng 2.8 phút)
+  cảnh 7/20 đã dựng hình (tổng 3.4 phút)
+  cảnh 8/20 đã dựng hình (tổng 4.2 phút)
+  cảnh 9/20 đã dựng hình (tổng 4.5 phút)
+  cảnh 10/20 đã dựng hình (tổng 4.9 phút)
+  cảnh 11/20 đã dựng hình (tổng 5.4 phút)
+  cảnh 12/20 đã dựng hình (tổng 5.8 phút)
+  cảnh 13/20 đã dựng hình (tổng 6.3 phút)
+  cảnh 14/20 đã dựng hình (tổng 6.6 phút)
+  cảnh 15/20 đã dựng hình (tổng 7.0 phút)
+  cảnh 16/20 đã dựng hình (tổng 7.7 phút)
+  cảnh 17/20 đã dựng hình (tổng 8.0 phút)
+  cảnh 18/20 đã dựng hình (tổng 8.1 phút)
+  cảnh 19/20 đã dựng hình (tổng 8.5 phút)
+  cảnh 20/20 đã dựng hình (tổng 9.1 phút)
+Độ to: -14.8 LUFS, đỉnh -1.4 dBTP
+
+OK series/episodes/s06_shinkansen/output/s06_1080p.mp4  9.1 phút  20 cảnh (0 cảnh dùng lại từ cache)
+Gói đăng YouTube: series/episodes/s06_shinkansen/output/youtube.txt + thumbnail.png
+[2026-12-31 06:46] bước am_luong…
+s06: -14.8 LUFS, đỉnh -1.4 dBTP
+s06: -14.1 LUFS, đỉnh -1.2 dBTP
+[2026-12-31 06:46] bước pack…
+⚠ Credit giọng đang là bản nháp (không phải VOICEVOX). Render bản chính bằng render_episode.bat rồi mới đăng!
+Gói đăng YouTube: series/episodes/s06_shinkansen/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-31 06:46] bước qa…
+QA s06: CHƯA ĐẠT
+
+  ✗ Credit giọng là VOICEVOX (không phải bản nháp)
+  ✓ Khung hình 1920x1080
+  ✓ Độ dài 9:08 (≥8:00 để đặt quảng cáo giữa video)
+  ✓ Tiếng/hình lệch 0.10s
+  ✓ Độ to -14.1 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -1.2 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit đủ giọng
+  ✓ 15 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 43 ký tự
+  ✓ Mô tả 1625 ký tự (≤5000)
+  ✓ Tag 93 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 195 KB
+[2026-12-31 06:46] bước shorts…
+  Short 1: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s06_shinkansen/output/shorts/s06_s1.mp4  31.7s
+  ~ Short 2: 19s < 26s -> lùi điểm đầu, thành 31s
+  Short 2: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s06_shinkansen/output/shorts/s06_s2.mp4  31.6s
+Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s06_shinkansen/output/shorts  (chữ đăng: posts.txt)
+[2026-12-31 06:47] render xong
+[2026-12-31 06:48] video: https://youtu.be/HGc3CW45JLA (RIÊNG TƯ, chờ duyệt vì QA chưa đạt)

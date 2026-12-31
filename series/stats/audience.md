@@ -1,15 +1,18 @@
 # Người xem theo nước và nhóm video
 
 - Tập dài (tất cả): JP 181 (100%, xem 24%)
+- Tập dài 会社員から宇宙飛行士まで、10段のぼってみた…受かっても、飛: 
 - Tập dài 法学部生から検事まで、8段のぼってみた…犯人かもしれない男を: 
 - Tập dài 「お祈りします」ばかりの氷河期新卒→社長になるまでの全9レベ: 
 - Tập dài 定時ぴったりに帰る新人を「静かな退職」と決めつけた部長→翌朝: 
 - Tập dài 【スカッと】忘年会を強制した部長が 自分のハンコで詰んだ【ア: JP 171 (100%, xem 25%)
 - Tập dài 手柄を横取りした同期が 新人に「プロパティ」で論破される【ア: JP 10 (100%, xem 19%)
-- Short (tất cả): JP 24626 (99%, xem 56%), VN 93 (0%, xem 41%)
+- Short (tất cả): JP 24177 (100%, xem 56%)
+- Short 犯人かもしれない男を釈放した検事に、被害者の娘から届いた手紙: 
+- Short 【由来】除夜の鐘108回は煩悩の数？実は「別の説」もあった【: 
 - Short 「検事。あと3時間です」証拠が足りない男を、起訴する？釈放す: 
 - Short 【由来】お屠蘇はただの日本酒？元日に飲む本当の理由【アニメ】: 
-- Short 【由来】おせちは本当に「正月の料理」？名前に残る昔の姿【アニ: 
+- Short 【由来】おせちは本当に「正月の料理」？名前に残る昔の姿【アニ: JP 803 (100%, xem 56%)
 - Short 【由来】福袋は売れ残り処分？江戸の呉服屋が詰めていたモノ【ア: JP 1211 (100%, xem 48%)
 - Short 【由来】門松の主役は竹じゃない？名前に隠れた本当の意味【アニ: JP 1277 (100%, xem 77%)
 - Short 【由来】冬至のゆず湯はビタミンCのため？江戸っ子の意外な理由: JP 1018 (100%, xem 43%)
@@ -17,8 +20,6 @@
 - Short 【由来】年越しそばは長生きのため？江戸の職人が集めていたモノ: JP 1093 (100%, xem 71%)
 - Short 【由来】クリスマスケーキの白といちごは本場の伝統？116年前: JP 1077 (100%, xem 60%)
 - Short 【由来】「もしもし」は電話用の言葉？電話より約300年古い記: JP 1095 (100%, xem 43%)
-- Short 社長に選ばれた日、最初に手を挙げたのは“出世を争った同期”だ: JP 233 (100%, xem 48%)
-- Short 【由来】年賀はがきにくじが付いたのはなぜ？始まりは77年前の: JP 595 (100%, xem 51%)
-- ageGroup,gender: age13-17 female 0.7, age13-17 male 1.2, age18-24 female 4.4, age18-24 male 10.8, age25-34 female 8.6, age25-34 male 25.1, age35-44 female 5.7, age35-44 male 16.7, age45-54 female 4.3, age45-54 male 13.6, age55-64 female 2.2, age55-64 male 5.2, age65- female 0.6, age65- male 0.9
-- deviceType: DESKTOP 1158, TV 671, MOBILE 21759, TABLET 1712
+- ageGroup,gender: age13-17 female 0.7, age13-17 male 1.2, age18-24 female 4.3, age18-24 male 10.6, age25-34 female 8.8, age25-34 male 25, age35-44 female 6, age35-44 male 16.6, age45-54 female 4.5, age45-54 male 13.6, age55-64 female 2.1, age55-64 male 5.1, age65- female 0.6, age65- male 0.9
+- deviceType: DESKTOP 1173, TV 762, MOBILE 22400, TABLET 1817
 - CTR: lỗi HTTP Error 400: Bad Request

@@ -1,38 +1,208 @@
 {
- "generated": "2026-12-30 10:28",
+ "generated": "2026-12-31 10:37",
  "channel": {
-  "subs": 6,
-  "views": 26189,
-  "n": 33
+  "subs": 7,
+  "views": 27962,
+  "n": 36
  },
  "videos": [
   {
-   "id": "Wbz9I45Lgsg",
-   "title": "「今日だけ、見逃して」切符を切らなかった警察官、2時間後の無線【アニメ】 #Shorts",
+   "id": "CWhCbaHybYY",
+   "title": "「お前が運転してたの？ごめん、俺…」新幹線を降りた幼なじみのひと言【アニメ】 #Shorts",
    "privacy": "private",
-   "at": "2027-01-05T13:00:00Z",
+   "at": "2027-01-07T13:00:00Z",
    "s": 32,
    "views": 0,
    "likes": 0,
    "comments": 0
   },
   {
-   "id": "okih7Iukh_s",
+   "id": "CJoHcg-QO3o",
+   "title": "新幹線の運転士は、時速285キロで「ずっと計算」している【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2027-01-06T13:00:00Z",
+   "s": 32,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "1aJZtYsgAE0",
+   "title": "「今日だけ、見逃して」切符を切らなかった警察官、2時間後の無線【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2027-01-05T13:00:00Z",
+   "s": 33,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "W2AyDmm14Ng",
    "title": "300キロの白バイに乗る警察官、給料はいくら増える？【アニメ】 #Shorts",
    "privacy": "private",
    "at": "2027-01-04T13:00:00Z",
+   "s": 31,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Nbym3wWUBbo",
+   "title": "宇宙飛行士に認定された。でも、まだ宇宙へは行けない【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2027-01-03T13:00:00Z",
+   "s": 32,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "i3ofVgAf4_c",
+   "title": "「寝言は寝て言え」と笑った部長、退職届を見て黙りこむ【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2027-01-02T13:00:00Z",
+   "s": 31,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "g-f22QzKbIM",
+   "title": "「全部、俺が仕切る」宇宙飛行士の最終試験、締め切り前に班がばらばら【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2027-01-01T13:00:00Z",
+   "s": 31,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "gFm5B7_Nq-Q",
+   "title": "20人に1人しかなれない「検事」、最初の給料はいくら？【アニメ】 #Shorts",
+   "privacy": "private",
+   "at": "2026-12-31T13:00:00Z",
+   "s": 30,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "lawSgt17ZSA",
+   "title": "【由来】110番はなぜ「1・1・0」？最後の0に隠れた工夫【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-10T11:00:00Z",
+   "s": 50,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "7BbFxY9H_PI",
+   "title": "【由来】鏡開きはなぜ「割る」と言わない？武士が避けた2つの言葉【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-09T11:00:00Z",
+   "s": 45,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "bT1QMagv4u4",
+   "title": "【由来】成人式は昔からの伝統？始まりは戦後の小さな町だった【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-08T11:00:00Z",
+   "s": 55,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "kgjqy__he8M",
+   "title": "【由来】だるまに手足がないのはなぜ？モデルは「座り続けた人」【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-07T11:00:00Z",
+   "s": 52,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "No9zHVsM-8I",
+   "title": "【由来】七草がゆは胃を休めるため？本当は「人の日」の行事だった【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-06T11:00:00Z",
+   "s": 54,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "ZERuMb6sbnA",
+   "title": "【由来】白バイは昔、白くなかった？最初の色は真逆だった【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-05T11:00:00Z",
+   "s": 49,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Mb_Yu6_fR-w",
+   "title": "【由来】佐藤さんはなぜ日本一多い？名字に隠れた「藤」の正体【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-04T11:00:00Z",
+   "s": 50,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "HGc3CW45JLA",
+   "title": "駅員から新幹線の運転士まで、7段のぼってみた…時速285キロで腹痛がきたら？【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-03T11:00:00Z",
+   "s": 549,
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "nSTseoNT0bw",
+   "title": "白バイ警察官の階級を8段のぼってみた…出世すると、バイクを降ろされる？【アニメ】",
+   "privacy": "private",
+   "at": "2027-01-01T11:00:00Z",
+   "s": 557,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "1suVY0oPyQE",
+   "title": "犯人かもしれない男を釈放した検事に、被害者の娘から届いた手紙【アニメ】 #Shorts",
+   "privacy": "public",
+   "at": "2026-12-30T13:00:27Z",
    "s": 29,
    "views": 0,
    "likes": 0,
    "comments": 0
   },
   {
-   "id": "WJlUhBvAu8s",
-   "title": "白バイ警察官の階級を8段のぼってみた…出世すると、バイクを降ろされる？【アニメ】",
-   "privacy": "private",
-   "at": "2027-01-01T11:00:00Z",
-   "s": 536,
-   "views": 0,
+   "id": "xF90UZEPF98",
+   "title": "【由来】除夜の鐘108回は煩悩の数？実は「別の説」もあった【アニメ】",
+   "privacy": "public",
+   "at": "2026-12-30T11:00:24Z",
+   "s": 45,
+   "views": 1112,
+   "likes": 10,
+   "comments": 0
+  },
+  {
+   "id": "kWBvxlZnONA",
+   "title": "会社員から宇宙飛行士まで、10段のぼってみた…受かっても、飛べる保証がない仕事【アニメ】",
+   "privacy": "public",
+   "at": "2026-12-30T11:00:08Z",
+   "s": 678,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -52,7 +222,7 @@
    "privacy": "public",
    "at": "2026-12-29T11:00:15Z",
    "s": 49,
-   "views": 1032,
+   "views": 1037,
    "likes": 5,
    "comments": 0
   },
@@ -62,77 +232,7 @@
    "privacy": "public",
    "at": "2026-12-29T11:00:12Z",
    "s": 505,
-   "views": 8,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "c-mCPe_xIaA",
-   "title": "20人に1人しかなれない「検事」、最初の給料はいくら？【アニメ】 #Shorts",
-   "privacy": "private",
-   "at": "2026-12-31T13:00:00Z",
-   "s": 28,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "1suVY0oPyQE",
-   "title": "犯人かもしれない男を釈放した検事に、被害者の娘から届いた手紙【アニメ】 #Shorts",
-   "privacy": "private",
-   "at": "2026-12-30T13:00:00Z",
-   "s": 29,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "uKkYHTF3DDw",
-   "title": "宇宙飛行士に認定された。でも、まだ宇宙へは行けない【アニメ】 #Shorts",
-   "privacy": "private",
-   "at": "2027-01-03T13:00:00Z",
-   "s": 31,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "kWBvxlZnONA",
-   "title": "会社員から宇宙飛行士まで、10段のぼってみた…受かっても、飛べる保証がない仕事【アニメ】",
-   "privacy": "private",
-   "at": "2026-12-30T11:00:00Z",
-   "s": 678,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "Sf-NIYyr-kQ",
-   "title": "「寝言は寝て言え」と笑った部長、退職届を見て黙りこむ【アニメ】 #Shorts",
-   "privacy": "private",
-   "at": "2027-01-02T13:00:00Z",
-   "s": 31,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "EdhEVDOvDGk",
-   "title": "「全部、俺が仕切る」宇宙飛行士の最終試験、締め切り前に班がばらばら【アニメ】 #Shorts",
-   "privacy": "private",
-   "at": "2027-01-01T13:00:00Z",
-   "s": 30,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "CrYy7t48Yp4",
-   "title": "【由来】佐藤さんはなぜ日本一多い？名字に隠れた「藤」の正体【アニメ】",
-   "privacy": "private",
-   "at": "2027-01-04T11:00:00Z",
-   "s": 51,
-   "views": 0,
+   "views": 10,
    "likes": 0,
    "comments": 0
   },
@@ -142,8 +242,8 @@
    "privacy": "public",
    "at": "2026-12-28T11:00:19Z",
    "s": 47,
-   "views": 817,
-   "likes": 3,
+   "views": 1172,
+   "likes": 7,
    "comments": 0
   },
   {
@@ -162,7 +262,7 @@
    "privacy": "public",
    "at": "2026-12-26T12:30:05Z",
    "s": 46,
-   "views": 1299,
+   "views": 1304,
    "likes": 7,
    "comments": 0
   },
@@ -207,16 +307,6 @@
    "comments": 0
   },
   {
-   "id": "xF90UZEPF98",
-   "title": "【由来】除夜の鐘108回は煩悩の数？実は「別の説」もあった【アニメ】",
-   "privacy": "private",
-   "at": "2026-12-30T11:00:00Z",
-   "s": 45,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "-YX8zA0a-9A",
    "title": "【由来】冬至のゆず湯はビタミンCのため？江戸っ子の意外な理由【アニメ】",
    "privacy": "public",
@@ -232,7 +322,7 @@
    "privacy": "public",
    "at": "2026-12-19T11:00:20Z",
    "s": 56,
-   "views": 1243,
+   "views": 1246,
    "likes": 2,
    "comments": 0
   },
@@ -242,7 +332,7 @@
    "privacy": "public",
    "at": "2026-12-18T11:00:09Z",
    "s": 42,
-   "views": 1098,
+   "views": 1099,
    "likes": 2,
    "comments": 0
   },
@@ -282,7 +372,7 @@
    "privacy": "public",
    "at": "2026-12-15T11:00:26Z",
    "s": 44,
-   "views": 613,
+   "views": 614,
    "likes": 1,
    "comments": 0
   },
@@ -342,7 +432,7 @@
    "privacy": "public",
    "at": "2026-12-11T11:00:27Z",
    "s": 728,
-   "views": 22,
+   "views": 23,
    "likes": 0,
    "comments": 0
   },
@@ -412,9 +502,19 @@
    "privacy": "public",
    "at": "2026-12-07T11:00:29Z",
    "s": 47,
-   "views": 1332,
+   "views": 1333,
    "likes": 2,
    "comments": 5
+  },
+  {
+   "id": "nx2L3tgrI8U",
+   "title": "飲めない部下に「一気しろ」→ 新人の一言で部長が黙った #Shorts",
+   "privacy": "public",
+   "at": "2026-12-08T11:00:32Z",
+   "s": 35,
+   "views": 1258,
+   "likes": 2,
+   "comments": 1
   },
   {
    "id": "fm8VcIwCXu4",
@@ -425,16 +525,6 @@
    "views": 1169,
    "likes": 1,
    "comments": 0
-  },
-  {
-   "id": "ygQl9y6g9Bo",
-   "title": "【由来】年賀状は出さないと失礼？部長に始まりを聞いてみた【アニメ】",
-   "privacy": "public",
-   "at": "2026-12-06T10:32:19Z",
-   "s": 42,
-   "views": 1372,
-   "likes": 2,
-   "comments": 1
   },
   {
    "id": "-lPcxGP0BcM",

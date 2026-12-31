@@ -135,3 +135,27 @@ QA s06: CHƯA ĐẠT
 Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s06_shinkansen/output/shorts  (chữ đăng: posts.txt)
 [2026-12-31 06:47] render xong
 [2026-12-31 06:48] video: https://youtu.be/HGc3CW45JLA (RIÊNG TƯ, chờ duyệt vì QA chưa đạt)
+[2026-12-31 07:37] bước pack…
+Gói đăng YouTube: series/episodes/s06_shinkansen/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-31 07:37] bước qa…
+QA s06: ĐẠT — sẵn sàng đăng
+
+  ✓ Khung hình 1920x1080
+  ✓ Độ dài 9:08 (≥8:00 để đặt quảng cáo giữa video)
+  ✓ Tiếng/hình lệch 0.10s
+  ✓ Độ to -14.1 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -1.2 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit giọng là VOICEVOX/AivisSpeech (không phải bản nháp)
+  ✓ Credit đủ giọng
+  ✓ 15 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 43 ký tự
+  ✓ Mô tả 1625 ký tự (≤5000)
+  ✓ Tag 93 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 195 KB
+[2026-12-31 07:37] QA lại đạt, hẹn giờ: private 2027-01-03T11:00:00Z
+[2026-12-31 07:38] Short: https://youtu.be/CJoHcg-QO3o, https://youtu.be/CWhCbaHybYY
+[2026-12-31 07:38] bản cũ rUXivwyz8Fc: đã huỷ giờ đăng: private
+[2026-12-31 07:38] bản cũ P7xdYcGl3Co: đã huỷ giờ đăng: private
+[2026-12-31 07:38] bản cũ 4l5idygSA8w: đã huỷ giờ đăng: private

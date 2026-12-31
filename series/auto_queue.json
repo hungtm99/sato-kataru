@@ -3,92 +3,103 @@
   "jobs": [
     {
       "ep": "s04_kenji",
-      "status": "recheck",
+      "status": "uploaded",
       "publish_at": "2026-12-29T18:00+07:00",
       "shorts_at": [
         "2026-12-29T20:00+07:00",
         "2026-12-30T20:00+07:00",
         "2026-12-31T20:00+07:00"
       ],
-      "note": "QA lại sau khi sửa lỗi nhận tên AivisSpeech",
+      "note": "",
       "kind": "long",
       "old_ids": [
         "rH431EQbJBs",
         "a8eLUGu3QtI",
         "Su71i6tHkh8",
-        "ZZxAUQ1HgEI"
+        "ZZxAUQ1HgEI",
+        "c-mCPe_xIaA"
       ],
       "main_id": "C3F-6lNKXE4",
       "short_ids": [
         "WsfmeymJGZo",
-        "1suVY0oPyQE"
+        "1suVY0oPyQE",
+        "gFm5B7_Nq-Q"
       ],
-      "replace_ids": [
-        "c-mCPe_xIaA"
-      ],
-      "qa": "chưa đạt"
+      "replace_ids": [],
+      "rechecked": true
     },
     {
       "ep": "s03_uchu",
       "kind": "long",
-      "status": "recheck",
+      "status": "uploaded",
       "publish_at": "2026-12-30T18:00+07:00",
       "shorts_at": [
         "2027-01-01T20:00+07:00",
         "2027-01-02T20:00+07:00",
         "2027-01-03T20:00+07:00"
       ],
-      "note": "QA lại sau khi sửa lỗi nhận tên AivisSpeech",
+      "note": "",
       "old_ids": [
         "I9O0IbakbB8",
-        "euOjMLcUUVQ"
-      ],
-      "short_ids": [],
-      "main_id": "kWBvxlZnONA",
-      "replace_ids": [
+        "euOjMLcUUVQ",
         "EdhEVDOvDGk",
         "Sf-NIYyr-kQ",
         "uKkYHTF3DDw"
       ],
-      "qa": "chưa đạt"
+      "short_ids": [
+        "g-f22QzKbIM",
+        "i3ofVgAf4_c",
+        "Nbym3wWUBbo"
+      ],
+      "main_id": "kWBvxlZnONA",
+      "replace_ids": [],
+      "rechecked": true
     },
     {
       "ep": "s05_shirobai",
       "kind": "long",
-      "status": "recheck",
+      "status": "uploaded",
       "publish_at": "2027-01-01T18:00+07:00",
       "shorts_at": [
         "2027-01-04T20:00+07:00",
         "2027-01-05T20:00+07:00"
       ],
-      "note": "QA lại sau khi sửa lỗi nhận tên AivisSpeech",
-      "short_ids": [],
-      "replace_ids": [
+      "note": "",
+      "short_ids": [
+        "W2AyDmm14Ng",
+        "1aJZtYsgAE0"
+      ],
+      "replace_ids": [],
+      "main_id": "nSTseoNT0bw",
+      "rechecked": true,
+      "old_ids": [
         "WJlUhBvAu8s",
         "okih7Iukh_s",
         "Wbz9I45Lgsg"
-      ],
-      "qa": "chưa đạt",
-      "main_id": "nSTseoNT0bw"
+      ]
     },
     {
       "ep": "s06_shinkansen",
       "kind": "long",
-      "status": "recheck",
+      "status": "uploaded",
       "publish_at": "2027-01-03T18:00+07:00",
       "shorts_at": [
         "2027-01-06T20:00+07:00",
         "2027-01-07T20:00+07:00"
       ],
-      "note": "QA lại sau khi sửa lỗi nhận tên AivisSpeech",
-      "short_ids": [],
-      "replace_ids": [
+      "note": "",
+      "short_ids": [
+        "CJoHcg-QO3o",
+        "CWhCbaHybYY"
+      ],
+      "replace_ids": [],
+      "main_id": "HGc3CW45JLA",
+      "rechecked": true,
+      "old_ids": [
         "rUXivwyz8Fc",
         "P7xdYcGl3Co",
         "4l5idygSA8w"
-      ],
-      "qa": "chưa đạt",
-      "main_id": "HGc3CW45JLA"
+      ]
     },
     {
       "ep": "z39_satou",

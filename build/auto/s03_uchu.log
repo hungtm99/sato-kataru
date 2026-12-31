@@ -392,3 +392,26 @@ QA s03: CHƯA ĐẠT
   Short 3: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts/s03_s3.mp4  31.7s
 Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s03_uchu/output/shorts  (chữ đăng: posts.txt)
 [2026-12-31 05:35] render xong
+[2026-12-31 07:36] bước pack…
+Gói đăng YouTube: series/episodes/s03_uchu/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-31 07:36] bước qa…
+QA s03: ĐẠT — sẵn sàng đăng
+
+  ✓ Khung hình 1920x1080
+  ✓ Độ dài 11:40 (≥8:00 để đặt quảng cáo giữa video)
+  ✓ Tiếng/hình lệch 0.10s
+  ✓ Độ to -14.1 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -1.1 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit giọng là VOICEVOX/AivisSpeech (không phải bản nháp)
+  ✓ Credit đủ giọng
+  ✓ 13 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 44 ký tự
+  ✓ Mô tả 1376 ký tự (≤5000)
+  ✓ Tag 124 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 201 KB
+[2026-12-31 07:37] Short: https://youtu.be/g-f22QzKbIM, https://youtu.be/i3ofVgAf4_c, https://youtu.be/Nbym3wWUBbo
+[2026-12-31 07:37] bản cũ EdhEVDOvDGk: đã huỷ giờ đăng: private
+[2026-12-31 07:37] bản cũ Sf-NIYyr-kQ: đã huỷ giờ đăng: private
+[2026-12-31 07:37] bản cũ uKkYHTF3DDw: đã huỷ giờ đăng: private

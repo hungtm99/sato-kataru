@@ -288,3 +288,24 @@ QA s04: CHƯA ĐẠT
   Short 3: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts/s04_s3.mp4  29.4s
 Xong: /home/runner/work/sato-kataru/sato-kataru/series/episodes/s04_kenji/output/shorts  (chữ đăng: posts.txt)
 [2026-12-31 04:45] render xong
+[2026-12-31 07:36] bước pack…
+Gói đăng YouTube: series/episodes/s04_kenji/output/youtube.txt + thumbnail.png + thumbnail_b.png + thumbnail_c.png
+[2026-12-31 07:36] bước qa…
+QA s04: ĐẠT — sẵn sàng đăng
+
+  ✓ Khung hình 1920x1080
+  ✓ Độ dài 8:46 (≥8:00 để đặt quảng cáo giữa video)
+  ✓ Tiếng/hình lệch 0.10s
+  ✓ Độ to -14.1 LUFS (chuẩn -14 ±1)
+  ✓ Đỉnh -1.2 dBTP (≤ -0,5)
+  ✓ Không có khoảng lặng >4s
+  ✓ Có youtube.txt
+  ✓ Credit giọng là VOICEVOX/AivisSpeech (không phải bản nháp)
+  ✓ Credit đủ giọng
+  ✓ 15 mốc chương (bắt đầu 0:00, cách nhau ≥10s, nằm trong video)
+  ✓ Tiêu đề 41 ký tự
+  ✓ Mô tả 1935 ký tự (≤5000)
+  ✓ Tag 87 ký tự (≤500)
+  ✓ Thumbnail 1280x720, 206 KB
+[2026-12-31 07:36] Short: https://youtu.be/WsfmeymJGZo, https://youtu.be/1suVY0oPyQE, https://youtu.be/gFm5B7_Nq-Q
+[2026-12-31 07:36] bản cũ c-mCPe_xIaA: đã huỷ giờ đăng: private

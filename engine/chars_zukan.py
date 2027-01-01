@@ -56,6 +56,14 @@ STYLES = {
               "glove": "#f1f3f6", "boot": "#1b1b1f"},
     "rider_helmet": {"suit": "#2f62b8", "trouser": "#233a66", "traits": ["glasses_round"], "outfit": "rider",
                      "glove": "#f1f3f6", "boot": "#1b1b1f", "whelmet": True},
+    # s07_shobo (1/1/2027): áo trực xanh đậm | áo chống cháy + mũ | đồ cứu hộ cam | tạp dề quán mì (không phù hiệu thật)
+    "fireduty": {"suit": "#2b3a5e", "trouser": "#22304f", "traits": ["glasses_round"], "outfit": "fireduty", "boot": "#1b1b1f"},
+    "turnout": {"suit": "#3a3f4b", "trouser": "#31353f", "traits": ["glasses_round"], "outfit": "turnout",
+                "glove": "#d8a94a", "boot": "#1b1b1f", "fhelmet": "#e9edf1"},
+    "rescue": {"suit": "#f0701f", "trouser": "#e0641a", "traits": ["glasses_round"], "outfit": "rescue", "boot": "#1b1b1f"},
+    "rescue_helmet": {"suit": "#f0701f", "trouser": "#e0641a", "traits": ["glasses_round"], "outfit": "rescue",
+                      "glove": "#f1f3f6", "boot": "#1b1b1f", "fhelmet": "#f7c531"},
+    "apron": {"suit": "#f4f1ea", "trouser": "#3b3f4a", "traits": ["glasses_round"], "outfit": "apron"},
 }
 # cánh tay mượn từ tư thế sẵn có của chars._arm
 ARM_OF = {"stand": "idle", "book": "zk_read", "study": "zk_desk", "desk": "zk_desk", "type": "zk_desk",
@@ -106,7 +114,11 @@ def _variant(name, style):
             c[k] = list(v) if isinstance(v, list) else v
     if name == "sato" and style == "base":
         c["traits"] = ["glasses_round", "eye_bags", "loose_tie"]
-    if name == "kurokawa" and c.get("cap"):   # tóc vuốt cao đâm xuyên mũ → dùng nếp tóc thấp khi đội mũ
+    if c.get("outfit") in ("fireduty", "turnout", "rescue", "apron"):   # đồ nghề: bỏ cà vạt, khăn túi, áo khoác mỏng, tai nghe
+        drop = {"slim_tie", "stripe_tie", "loose_tie", "pocket_square", "cardigan", "shoulder_cardigan", "pearls", "earbuds", "gold_watch"}
+        c["traits"] = [t for t in c["traits"] if t not in drop]
+        c["female"] = False      # quần dài
+    if name == "kurokawa" and (c.get("cap") or c.get("fhelmet")):   # tóc vuốt cao đâm xuyên mũ → dùng nếp tóc thấp khi đội mũ
         c["hair_style"] = "sato"
         c["traits"] = [t for t in c["traits"] if t != "shine"]
     return c
@@ -178,6 +190,30 @@ def _outfit_front(kind, c, sh, hip):
                 f'<path d="M-56,{sh+58} L56,{sh+58}" stroke="#c9ced6" stroke-width="3"/>'                                   # dải phản quang
                 f'<rect x="18" y="{sh+72}" width="32" height="24" rx="3" fill="#3f74cc" stroke="{INK}" stroke-width="3"/>'
                 f'<rect x="-56" y="{hip-14}" width="112" height="14" fill="#f4f6f8" stroke="{INK}" stroke-width="3"/>')
+    if kind in ("fireduty", "rescue"):
+        d, l = ("#1d2944", "#3d5080") if kind == "fireduty" else ("#b8480f", "#ff8d3f")
+        return (f'<path d="M-15,{sh+2} L0,{sh+24} L15,{sh+2} Z" fill="#26262b" stroke="{INK}" stroke-width="3"/>'
+                f'<path d="M-36,{sh+2} L-6,{sh+10} L-24,{sh+40} Z" fill="{l}" stroke="{INK}" stroke-width="3.5"/>'
+                f'<path d="M36,{sh+2} L6,{sh+10} L24,{sh+40} Z" fill="{l}" stroke="{INK}" stroke-width="3.5"/>'
+                f'<path d="M0,{sh+24} L0,{hip}" stroke="{d}" stroke-width="7"/>'
+                f'<path d="M0,{sh+24} L0,{hip}" stroke="#c9ced6" stroke-width="2.5" stroke-dasharray="4 3"/>'
+                f'<rect x="-52" y="{sh+56}" width="34" height="30" rx="3" fill="{l}" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="18" y="{sh+56}" width="34" height="30" rx="3" fill="{l}" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="-56" y="{hip-16}" width="112" height="16" fill="#15151a" stroke="{INK}" stroke-width="3"/>'
+                f'<rect x="-11" y="{hip-18}" width="22" height="20" rx="3" fill="#c9ced6" stroke="{INK}" stroke-width="2.5"/>')
+    if kind == "turnout":   # áo chống cháy: cổ cao, dải phản quang vàng-bạc, khoá móc, dây bình khí
+        band = lambda y: (f'<path d="M-58,{y} L58,{y}" stroke="#f2d22e" stroke-width="17"/>'
+                          f'<path d="M-58,{y} L58,{y}" stroke="#eef1f4" stroke-width="7"/>')
+        return (f'<path d="M-40,{sh+2} Q0,{sh+22} 40,{sh+2} L36,{sh+28} Q0,{sh+46} -36,{sh+28} Z" fill="#565c69" stroke="{INK}" stroke-width="4"/>'
+                + band(sh+76) + band(hip-24)
+                + f'<path d="M0,{sh+38} L0,{hip}" stroke="#1c1f26" stroke-width="6"/>'
+                + "".join(f'<rect x="-9" y="{y}" width="18" height="9" rx="2" fill="#c9ced6" stroke="{INK}" stroke-width="2"/>' for y in (sh+48, sh+96, sh+122))
+                + f'<path d="M-40,{sh+6} L-34,{hip-34} M40,{sh+6} L34,{hip-34}" stroke="#15151a" stroke-width="10"/>')
+    if kind == "apron":
+        return (f'<path d="M-22,{sh+2} L0,{sh+34} L22,{sh+2} Z" fill="#fff" stroke="{INK}" stroke-width="3.5"/>'
+                f'<path d="M-32,{sh+4} L-34,{sh+52} M32,{sh+4} L34,{sh+52}" stroke="#23406e" stroke-width="9"/>'
+                f'<path d="M-40,{sh+50} L40,{sh+50} L54,{hip-40} L56,{hip+4} L-56,{hip+4} L-54,{hip-40} Z" fill="#2c5490" stroke="{INK}" stroke-width="4"/>'
+                f'<path d="M-26,{hip-46} L26,{hip-46} L24,{hip-16} L-24,{hip-16} Z" fill="#3a68ac" stroke="{INK}" stroke-width="3"/>')
     # spacesuit: cổ vòng kim loại, hộp điều khiển ngực, ống nối, đường viền
     return (f'<ellipse cx="0" cy="{sh+6}" rx="52" ry="17" fill="#aab3bf" stroke="{INK}" stroke-width="4"/>'
             f'<ellipse cx="0" cy="{sh+2}" rx="38" ry="10" fill="#7d8794" stroke="{INK}" stroke-width="3"/>'
@@ -246,6 +282,19 @@ def _white_helmet(c, hy):
             f'<path d="M{-rx-2},{y-20:.0f} Q0,{y-56:.0f} {rx+2},{y-20:.0f} L{rx-6},{y-6:.0f} Q0,{y-36:.0f} {-rx+6},{y-6:.0f} Z" fill="#9cc9e8" stroke="{INK}" stroke-width="4" opacity="0.92"/>'
             f'<path d="M{-rx*0.5:.0f},{y-76:.0f} Q0,{y-88:.0f} {rx*0.5:.0f},{y-76:.0f}" stroke="#2f62b8" stroke-width="7" fill="none" stroke-linecap="round"/>'
             f'<path d="M{-rx+2},{y+44:.0f} L{-rx*0.45:.0f},{hy+ry-2:.0f} M{rx-2},{y+44:.0f} L{rx*0.45:.0f},{hy+ry-2:.0f}" stroke="#2a2a2e" stroke-width="6"/>')
+
+
+def _fire_helmet(c, hy):
+    """Mũ cứu hoả hở mặt: vành rộng, gờ giữa, băng phản quang, che gáy; không phù hiệu thật."""
+    rx, ry = c["head"]
+    y = hy - ry * 0.42
+    col = c["fhelmet"]
+    return (f'<path d="M{-rx-10},{y+14:.0f} L{-rx-16},{hy+ry*0.72:.0f} L{-rx+12},{hy+ry*0.8:.0f} L{-rx+4},{y+14:.0f} Z" fill="#b9bfc8" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M{rx+10},{y+14:.0f} L{rx+16},{hy+ry*0.72:.0f} L{rx-12},{hy+ry*0.8:.0f} L{rx-4},{y+14:.0f} Z" fill="#b9bfc8" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M{-rx-8},{y+6:.0f} Q{-rx-10},{y-82:.0f} 0,{y-86:.0f} Q{rx+10},{y-82:.0f} {rx+8},{y+6:.0f} Z" fill="{col}" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M-11,{y-85:.0f} L11,{y-85:.0f} L14,{y-4:.0f} L-14,{y-4:.0f} Z" fill="#fff" opacity="0.55"/>'
+            f'<path d="M{-rx-7},{y-16:.0f} Q0,{y-2:.0f} {rx+7},{y-16:.0f}" stroke="#d8342b" stroke-width="10" fill="none"/>'
+            f'<path d="M{-rx-26},{y+14:.0f} Q0,{y-12:.0f} {rx+26},{y+14:.0f} Q{rx+10},{y+26:.0f} {rx-6},{y+18:.0f} Q0,{y+2:.0f} {-rx+6},{y+18:.0f} Q{-rx-10},{y+26:.0f} {-rx-26},{y+14:.0f} Z" fill="{col}" stroke="{INK}" stroke-width="5"/>')
 
 
 def _helmet(c, hy):
@@ -361,7 +410,7 @@ def _chair_back(accent):
 def _draw_zk(name, act, style, gesture, face, turn, mouth_open, blink, fx, walk_phase, bob):
     c = _variant(name, style)
     svg = _with_outfit(c, lambda: _draw_zk_inner(name, c, act, gesture, face, turn, mouth_open, blink, fx, walk_phase, bob))
-    hat = _helmet if c.get("helmet") else _white_helmet if c.get("whelmet") else _police_cap if c.get("cap") else None
+    hat = _fire_helmet if c.get("fhelmet") else _helmet if c.get("helmet") else _white_helmet if c.get("whelmet") else _police_cap if c.get("cap") else None
     if hat:   # mũ vẽ sau cùng, trong cùng hệ toạ độ với đầu (lật/ngồi/nhún theo)
         hy = -int(330 * c["height"]) - c["head"][1] + 10
         dy = SEAT_FIG_DY if act in SEATED else 0

@@ -136,6 +136,12 @@ def _prop(kind, x, y, label=""):
                 f'<text x="0" y="-84" font-size="42" font-weight="bold" text-anchor="middle" fill="#fff">{R.esc(label)}</text>{lines}'
                 f'<circle cx="58" cy="76" r="24" fill="none" stroke="#e0322f" stroke-width="8"/>'
                 f'<path d="M112,10 q-58,-14 -62,14 q0,20 34,20 q-40,4 -34,28 q6,16 36,12 q-26,8 -16,28 q14,18 62,-2 Z" fill="{glove}" {st}/></g>')
+    if kind == "udon":      # bát mì ăn dở, đũa gắp miếng cuối chìa ra trước
+        return (f'<g transform="translate({x},{y})"><path d="M-170,0 Q-150,128 -66,138 L66,138 Q150,128 170,0 Z" fill="#2f4f8f" {st}/>'
+                f'<path d="M-142,50 Q0,84 142,50" stroke="#fff" stroke-width="11" fill="none"/><ellipse cx="0" cy="0" rx="170" ry="42" fill="#f6efdf" {st}/>'
+                f'<ellipse cx="0" cy="4" rx="140" ry="28" fill="#b5763a"/><path d="M-20,8 Q-34,-60 6,-104 M6,10 Q-8,-60 26,-104 M30,8 Q20,-56 44,-102" stroke="#111" stroke-width="25" fill="none" stroke-linecap="round"/>'
+                f'<path d="M-20,8 Q-34,-60 6,-104 M6,10 Q-8,-60 26,-104 M30,8 Q20,-56 44,-102" stroke="#fff6e0" stroke-width="15" fill="none" stroke-linecap="round"/>'
+                f'<path d="M-30,-92 L210,-178 M-26,-116 L204,-210" stroke="#111" stroke-width="22" stroke-linecap="round"/><path d="M-30,-92 L210,-178 M-26,-116 L204,-210" stroke="#d8342b" stroke-width="12" stroke-linecap="round"/></g>')
     if kind == "meter":
         import math
         t = ""

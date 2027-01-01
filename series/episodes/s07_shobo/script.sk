@@ -1,0 +1,312 @@
+# 階級図鑑 「消防士からハイパーレスキューの部隊長まで、8段のぼる」 ※全編ナレーション（佐藤の語り）。会話なし。
+# 1/1/2027：主人公「あなた」を佐藤が演じる。人物・火事・地震・店はすべて架空。実在の隊員・署・災害名は出さない。
+# 芯：23歳の昼、指令が鳴ったのに「あと、ひと口」で7秒遅れた → 7秒で何が変わったかは、誰にもわからない → 食べかけで箸を置く人生
+#     → 36歳、今度は箸を置く → 41歳、箸の音で人を見つける → 50歳、「待て」の7秒が部下を帰す → 最後のひと口を食べる。
+# 黒川＝うその通報をした中学生 → 27年後、署の前のうどん屋。 権田＝最初の隊長。 白石＝若い隊員。
+# 鬼頭＝母。聞くのは一つだけ「ごはん、ちゃんと食べた？」（3回。最後だけ、本当の答え）
+# 通しの小道具：母がくれた赤い箸。 宙づりの問い：なぜ、最後のひと口を残すのか。
+
+# わかること：指令が鳴っているのに食べた／見る所：箸とどんぶり／つなぎ：車庫へ
+@scene zk_fire_dining day 佐藤:640 | オープニング
+!narration light
+!style 佐藤 fireduty
+!act 佐藤 stand
+!bgm tension
+N 佐藤 shock close push se=chime >N worry: 出動の放送が、鳴った。/あなたは、うどんを/あと、ひと口だけ食べた。
+N 佐藤 worry wide >N deadpan: かかった時間は、7秒。/その7秒を、27年間、/忘れられなくなる。
+
+@scene zk_fire_garage day 佐藤:640 |
+!style 佐藤 turnout
+!act 佐藤 stand
+!bgm mystery
+N 佐藤 deadpan close >N deadpan: 人を助けに行く手当は、/東京で、1日260円。
+N 佐藤 worry push >N worry: それでも、この人たちは/昼ごはんを、残して走る。
+!title 佐藤くんが語る 階級図鑑|全8段|消防士 → ハイパーレスキュー
+N 佐藤 normal wide: いちばん下から、8段。/最後のひと口を、いつ/食べられるのか、見ていこう。
+N 佐藤 happy front >N deadpan: お金や制度は、調べた数字。/主人公のあなたと事件は、/作り話です。
+
+# ───────── LEVEL 1
+# わかること：母の箸をもらって家を出る／見る所：母の顔／つなぎ：学校の早食い
+@scene zk_home_night night 鬼頭:330 佐藤:960 | LEVEL1 消防学校
+!style 佐藤 rookie
+!act 鬼頭 stand
+!act 佐藤 bag
+!bgm calm
+!caption 家を出る、前の夜
+N >鬼頭 normal >佐藤 normal two >N deadpan: 家を出る前の夜。/母が、赤い箸をくれた。
+N >鬼頭 happy close >N happy: 「ごはんだけは、/ちゃんと食べなさいよ」
+
+@scene zk_fire_school day 佐藤:640 |
+!style 佐藤 fireduty
+!act 佐藤 stand
+!title LEVEL 1|22歳|消防学校の学生
+!show doc LEVEL 1　消防学校|学校での基礎教育　6か月|★東京の初任給　約32万1,900円|（大卒程度・地域手当をふくむ）
+N 佐藤 normal wide >N deadpan: 東京では、まず約半年、/寮に入って学ぶ。/給料は、もう出ている。
+N 佐藤 worry close shake >N worry: 火に強い服と空気の器具で、/重さは、約18キロ。/着たまま、走る。のぼる。
+N 佐藤 fake_sad front >N deadpan: 正直に言うと、僕なら/着たところで、/今日の仕事を終えたい。
+N 佐藤 worry push >N worry: 昼には、手がふるえて、/母の箸が、うまく/持てなかった。
+
+# ───────── LEVEL 2
+# わかること：うその通報が3回／見る所：中学生／つなぎ：4回目
+@scene zk_fire_garage day 佐藤:330 権田:970 | LEVEL2 新人の消防士
+!style 佐藤 turnout
+!style 権田 turnout
+!act 佐藤 stand
+!act 権田 stand
+!bgm calm
+!title LEVEL 2|23歳|消防士
+!show doc LEVEL 2　消防士|朝8時45分から、次の朝8時45分まで（ある市の例）|★基本給　23万1,600円から|東京の119番　1年で約109万件
+N 佐藤 normal wide >N deadpan: 勤務は、朝から次の朝まで。/いつ鳴るかは、誰にも/わからない。
+N >権田 deadpan >佐藤 worry two >N deadpan: 「鳴ったら、1分で出るぞ。/寝てても、食っててもだ」
+N 佐藤 worry front >N worry: ところが、東京の119番の/約2割は、急ぎではない/用件だという。
+N 佐藤 deadpan close >N deadpan: その週も、同じ家から3回、/「火事です」と電話がきた。/3回とも、うそだった。
+
+@scene zk_fire_after day 佐藤:330 黒川:960 |
+!style 佐藤 turnout
+!style 黒川 student
+!act 佐藤 stand
+!act 黒川 stand
+!bgm mystery
+N >黒川 worry >佐藤 worry two >N deadpan: 出てきたのは、中学生。/昼は、おばあさんと/2人きりだという。
+N 佐藤 angry push >N deadpan: うその通報は、犯罪だ。/法律には、30万円以下の/罰金も書かれている。
+N >黒川 sad close >N worry: 少年は、うつむいたまま、/何も、言わなかった。
+
+# わかること：7秒の遅れ／見る所：箸／つなぎ：煙
+@scene zk_fire_dining day 佐藤:640 | 食べかけの、7秒
+!style 佐藤 fireduty
+!act 佐藤 stand
+!bgm tension
+!caption 2日後　昼の12時31分
+N 佐藤 happy wide >N happy: 2日後の昼。当番の先輩が、/大きな鍋で、うどんを/ゆでてくれた。
+N 佐藤 shock close se=chime >N worry: そこで、放送が鳴る。/読み上げられた住所は、/また、あの家だった。
+N 佐藤 smirk push >N deadpan: どうせ、また、うそだ。/あと、ひと口だけ。
+!pause 0.6
+
+@scene zk_fire_house day 佐藤:330 権田:970 |
+!style 佐藤 turnout
+!style 権田 turnout
+!act 佐藤 stand
+!act 権田 stand
+N 佐藤 shock wide shake >N worry: 角を曲がると、/空が、黒かった。
+N >権田 angry close >N deadpan: 「ホースを、のばせ！」
+N 佐藤 worry push >N worry: 先に着いた隊が、/台所のおばあさんを/外へ運び出していた。
+
+@scene zk_fire_after day 佐藤:330 黒川:960 |
+!style 佐藤 turnout
+!style 黒川 student
+!act 佐藤 stand
+!act 黒川 stand
+!bgm calm
+!caption その日の夕方
+N 佐藤 sad wide >N worry: 命は、助かった。/でも、煙を吸って、/長い入院になった。
+N >黒川 sad close push >N worry: 「今度は、本当だったのに。/なんで、すぐに/来てくれなかったの」
+!pause 0.8
+N 佐藤 sad front >N worry: あなたは、7秒のことを、/言えなかった。
+
+@scene zk_fire_dining_empty night 権田:330 佐藤:960 |
+!style 佐藤 fireduty
+!style 権田 fireduty
+!act 権田 stand
+!act 佐藤 stand
+N >権田 deadpan >佐藤 sad two >N deadpan: 「その7秒で、何か/変わったのかは、/誰にも、わからん」
+N >権田 normal close >N deadpan: 「わからんまま、/持っていくしかない」
+N 佐藤 worry close >N worry: その夜、母から電話。/「ごはん、ちゃんと食べた？」
+N 佐藤 fake_sad push >N deadpan: 食べたよ、と答えた。/目の前では、冷めたうどんが/すっかり、のびていた。
+
+# ───────── LEVEL 3
+# わかること：救助隊への狭い門／見る所：ロープ／つなぎ：オレンジの服
+@scene zk_fire_tower day 佐藤:640 | LEVEL3 救助の研修生
+!style 佐藤 rescue_helmet
+!act 佐藤 stand
+!bgm tension
+!title LEVEL 3|26歳|特別救助の研修生
+!show doc LEVEL 3　特別救助技術研修|まず、庁内の選抜試験|研修　25日間|★ある年度の人数　60人
+N 佐藤 normal wide >N deadpan: 救助隊には、希望だけでは/入れない。選抜試験を/通って、やっと研修だ。
+N 佐藤 worry close shake >N worry: ロープ1本で、向こうの塔へ。/下を見ると、昼に食べた/ものが、もどりそうになる。
+N 佐藤 worry front >N worry: 腕の力は、もうない。/ここで手を離せば、/楽になれる。
+N 佐藤 deadpan push >N deadpan: 頭に浮かぶのは、少年の声。/「なんで、すぐに/来てくれなかったの」
+N 佐藤 normal wide >N deadpan: だから、あなたは/もう一度だけ、/ロープを引いた。
+
+# ───────── LEVEL 4
+@scene zk_fire_garage day 佐藤:640 | LEVEL4 特別救助隊
+!style 佐藤 rescue
+!act 佐藤 stand
+!bgm triumph
+!title LEVEL 4|27歳|特別救助隊の隊員
+!show doc LEVEL 4　東京の手当|消防活動への出動　1回520円から|★人を助け出す仕事　1日260円|（2026年末の規則による）
+N 佐藤 happy wide >N happy: ついに、オレンジの服。/子どもたちが、道で/手をふってくれる。
+N 佐藤 worry close >N worry: さて、命がけで人を/助け出すと、手当は/いくら、つくのか。
+!pause 0.5
+N 佐藤 shock push >N deadpan: 最初に言った、あの数字。/1日、260円だ。
+N 佐藤 deadpan front >N deadpan: 1人につき、ではない。/何人助けても、1日260円。/おにぎり、1つか2つぶんだ。
+
+# わかること：食べることすら見られる／見る所：おにぎり／つなぎ：権田の教え
+@scene zk_street_night night 佐藤:640 |
+!style 佐藤 rescue
+!act 佐藤 stand
+!bgm calm
+N 佐藤 worry wide >N worry: 8時間、続けて現場に出た夜。/帰り道の店で、あなたは/そのおにぎりを買った。
+N 佐藤 shock close >N deadpan: 翌日、署に電話がきた。/「仕事中に、買い物を/していましたよ」
+N 佐藤 worry front >N worry: 国の調査では、約6割の/消防本部が、決まった時間に/食事をとれないと答えている。
+N 佐藤 fake_sad push >N deadpan: 僕なら、言い返している。/あなたは、ただ一言、/「気をつけます」と答えた。
+
+# ───────── LEVEL 5
+@scene zk_fire_dining night 権田:330 佐藤:960 | LEVEL5 消防士長
+!style 佐藤 fireduty
+!style 権田 fireduty
+!act 権田 stand
+!act 佐藤 stand
+!bgm calm
+!title LEVEL 5|31歳|消防士長
+!show doc LEVEL 5　消防士長|試験に受かると、階級が1つ上がる|★基本給　26万1,300円から|東京では、約3割がこの階級
+N 佐藤 normal wide >N deadpan: 31歳。試験に受かって、/消防士長になった。/「長」とつくが、署長ではない。
+N >権田 normal >佐藤 normal two >N deadpan: 同じ春、あの隊長が/定年で、署を去る。/最後の夜も、うどんだった。
+N >権田 happy close >N deadpan: 「なんで、つけ麺にするか、/知ってるか」
+N 佐藤 normal close >N deadpan: 麺と、つゆを分けておく。/途中で出動しても、/麺が、のびないからだ。
+N >権田 normal push >N deadpan: 「箸を置くのは、/あきらめる、じゃない。/あとで食う、って約束だ」
+!pause 0.6
+N 佐藤 worry wide >N worry: 消防士になって、もう9年。/あなたは、まだ一度も、/あの7秒を話していない。
+N 佐藤 happy front >N happy: この約束が、いつ果たされるか。/気になった人は、高評価を/押して、見届けてほしい。
+
+# ───────── LEVEL 6
+# わかること：今度は自分が隊長／見る所：白石の箸／つなぎ：4回目の警報
+@scene zk_fire_dining day 佐藤:330 白石:960 | LEVEL6 小隊長
+!style 佐藤 fireduty
+!style 白石 fireduty
+!act 佐藤 stand
+!act 白石 stand
+!bgm mystery
+!title LEVEL 6|36歳|消防司令補・小隊長
+!show doc LEVEL 6　消防司令補|★基本給　27万1,900円から|隊員の命を、あずかる立場
+N 佐藤 normal wide >N deadpan: 36歳。小隊長になった。/今度は、あなたが/「行くぞ」と言う番だ。
+N >白石 worry >佐藤 normal two >N worry: その日、同じビルの/火災報知器が、3回鳴った。/3回とも、機械の誤作動。
+N 佐藤 worry close >N deadpan: 昼の12時すぎ。/つけうどんを、半分/食べたところで、4回目。
+N >白石 smirk push >N deadpan: 「また、誤作動ですよね。/あと、ひと口だけ…」
+!pause 0.7
+N 佐藤 deadpan close >N deadpan: あなたは、怒らなかった。/ただ、赤い箸を、/どんぶりの上に置いた。
+N >白石 shock wide >N deadpan: カチッ、という音。/その音で、全員の箸が、/止まった。
+
+@scene zk_fire_smoke day 佐藤:640 | 4回目の、警報
+!style 佐藤 turnout
+!act 佐藤 stand
+!bgm tension
+N 佐藤 shock wide >N worry: 4回目は、本物だった。/5階の廊下は、もう、/自分の手も見えない。
+N 佐藤 worry close >N worry: 床をはって、壁をさわって、/前へ進む。聞こえるのは、/自分の息の音だけだ。
+N 佐藤 worry push >N worry: 背中の空気は、/どんどん減っていく。/もどる分も、残さなければ。
+N 佐藤 deadpan front >N deadpan: あと1つ、ドアを開けるか。/ここで、引き返すか。
+
+@scene zk_fire_smoke day 佐藤:330 白石:960 |
+!style 佐藤 turnout
+!style 白石 turnout
+!act 佐藤 stand
+!act 白石 stand
+N >白石 worry >佐藤 worry two >N worry: 「隊長、残りの空気なら、/あと1部屋だけ、行けます」
+N 佐藤 deadpan close push >N deadpan: あなたは、ドアを、/開けた。
+!pause 0.8
+N 佐藤 shock wide >N worry: 机の下に、人がいた。/手を、にぎる。/弱く、にぎり返してきた。
+
+@scene zk_fire_dining_empty day 白石:330 佐藤:960 |
+!style 佐藤 fireduty
+!style 白石 fireduty
+!act 白石 stand
+!act 佐藤 stand
+!bgm calm
+!caption 3時間後
+N >白石 sad >佐藤 normal two >N worry: 「あのひと口を、/食べていたら…」
+N 佐藤 normal close >N deadpan: 「それは、わからない。/だから、置くんだ」
+N 佐藤 normal wide >N deadpan: あなたは、初めて、/23歳の7秒の話をした。
+N >白石 happy push >N happy: 2人で、残りをすすった。/冷たい。でも、麺は、/のびていなかった。
+
+# ───────── LEVEL 7
+@scene zk_fire_garage day 佐藤:640 | LEVEL7 ハイパーレスキュー
+!style 佐藤 rescue_helmet
+!act 佐藤 stand
+!bgm triumph
+!title LEVEL 7|41歳|ハイパーレスキューの隊長
+!show doc LEVEL 7　ハイパーレスキュー|1996年、大地震の教訓から誕生|東京に、5つの部隊|★救助の手当　160円の上乗せ
+N 佐藤 normal wide >N deadpan: 大きな災害のための部隊、/ハイパーレスキュー。/ベテランが中心だ。
+N 佐藤 fake_sad close >N deadpan: 気になる手当は、/160円、上がる。/合わせて、1日420円。
+N 佐藤 deadpan front >N deadpan: 上がった分で、/おにぎりが、もう1個。/…買えるだろうか。
+
+# わかること：音だけが頼り／見る所：耳をすます顔／つなぎ：箸の音
+@scene zk_quake_site night 佐藤:640 | 音を、消す
+!style 佐藤 rescue_helmet
+!act 佐藤 stand
+!bgm tension
+!caption 地震の、次の夜
+N 佐藤 worry wide >N worry: 遠い町で、大きな地震。/たおれた家の下に、/まだ、人がいるかもしれない。
+N 佐藤 deadpan push >N deadpan: あなたは、手を上げた。/重機が止まる。話し声も、/止まる。
+N 佐藤 normal close >N deadpan: 音を消して、声をさがす。/サイレントタイムと/呼ばれる時間だ。
+!pause 1.2
+N 佐藤 shock close push >N deadpan: カン。…カン。…カン。
+N 佐藤 worry wide >N worry: 6時間後、助け出した/おじいさんの手には、/箸が1本、にぎられていた。
+N 佐藤 sad front >N deadpan: 食事の途中だったのだ。/その箸で、茶わんを、/ずっと、たたいていた。
+
+@scene zk_quake_site night 佐藤:640 |
+!act 佐藤 stand
+!bgm calm
+N 佐藤 worry phone close >N worry: 夜明け前。母から、電話。/「ごはん、ちゃんと食べた？」
+N 佐藤 fake_sad push >N deadpan: 食べたよ、と答えた。/18年、ずっと同じ、/うそだった。
+
+# ───────── LEVEL 8
+@scene zk_fire_garage day 佐藤:330 白石:960 | LEVEL8 部隊長
+!style 佐藤 rescue_helmet
+!style 白石 rescue_helmet
+!act 佐藤 stand
+!act 白石 stand
+!bgm mystery
+!title LEVEL 8|50歳|消防司令・部隊長
+!show doc LEVEL 8　消防司令|★東京では、約12人に1人|先頭に立つ人から、止める人へ
+N 佐藤 normal wide >N deadpan: 50歳。部隊長になった。/この階級は、/約12人に1人だ。
+N >白石 normal >佐藤 normal two >N deadpan: 先頭は、もう、あなたでは/ない。あの日、箸を/止めた新人だ。
+
+@scene zk_fire_house night 佐藤:330 白石:960 | 「待て」の、7秒
+!style 佐藤 turnout
+!style 白石 turnout
+!act 佐藤 stand
+!act 白石 stand
+!bgm tension
+N >白石 worry >佐藤 worry two >N worry: 「中に、まだ1人います。/行かせてください！」
+N 佐藤 worry close >N worry: 行け、と言いたい。/でも、屋根の音が、/さっきと、ちがう。
+N 佐藤 deadpan close push >N deadpan: 「待て」
+!pause 1.0
+N >白石 angry wide >N worry: 1秒。2秒。にらまれた。/5秒。6秒。/そして、7秒目。
+N 佐藤 shock wide shake >N deadpan: 玄関の屋根が、/音をたてて、落ちた。
+!pause 0.6
+N 佐藤 deadpan front >N deadpan: 「裏から、行け」
+N 佐藤 normal push >N deadpan: 中の人も、部下も、/全員が、帰ってきた。
+N 佐藤 worry close >N deadpan: 23歳の7秒は、遅れだった。/50歳の7秒は、/命を、帰した。
+
+# わかること：少年のその後／見る所：店主の顔／つなぎ：最後のひと口
+@scene zk_udon_shop day 鬼頭:300 佐藤:640 黒川:990 | 最後の、ひと口
+!style 佐藤 base
+!style 黒川 apron
+!act 鬼頭 stand
+!act 佐藤 stand
+!act 黒川 stand
+!bgm calm
+!caption 休みの日　消防署の前のうどん屋
+N >鬼頭 happy >佐藤 happy wide >N happy: 休みの日。東京に来た母と、/署の前にできた、/うどん屋に入った。
+N >黒川 normal close >N deadpan: 「うちのは、つけうどんです。/途中で出動しても、/のびませんから」
+N 佐藤 shock close >N deadpan: 店主の顔に、/見覚えがあった。
+N >黒川 worry push >N worry: 「あのころ、さみしくて。/誰かが来てくれるのが、/うれしかったんです」
+N 佐藤 sad close >N worry: あなたは、やっと言えた。/「あの日、7秒、遅れた。/うどんを、食べていた」
+!pause 0.9
+N >黒川 sad front >N worry: 店主は、少し、だまった。
+N >黒川 happy close push >N deadpan: 「ばあちゃん、あのあと/12年、生きました。昼は、/いつも一緒に食べました」
+!pause 0.8
+N >鬼頭 normal wide >N deadpan: となりで、母が聞く。/「ごはん、ちゃんと食べた？」
+N 佐藤 normal close >N deadpan: 器の底に、あとひと口。/放送は、鳴らない。
+N 佐藤 happy push >N happy: 赤い箸で、すくって、/食べた。「うん。/最後まで、食べたよ」
+
+# ───────── まとめ
+@scene zk_fire_garage day 佐藤:640 | まとめ
+!style 佐藤 fireduty
+!act 佐藤 stand
+!bgm calm
+!show doc 8段のぼった、結果|かかった年月　28年|救助の手当　1日260円 → 420円|食べかけの昼ごはん　数えきれない|★最後のひと口　1回
+N 佐藤 normal wide >N deadpan: 28年で、8段。/手当は、160円増えた。/食べ残しは、数えきれない。
+N 佐藤 deadpan close >N deadpan: それでも、あの箸を/置く音のむこうに、/誰かの昼ごはんが、続いている。
+N 佐藤 normal push >N deadpan: さて、最後の質問。/3回、うそだった電話が、/また、鳴った。
+N 佐藤 happy front >N happy: あなたなら、ひと口食べる？/すぐに、箸を置く？/コメントで教えてほしい。
+N 佐藤 happy bow wide >N happy: チャンネル登録も、/よろしくお願いします。

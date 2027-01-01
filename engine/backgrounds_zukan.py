@@ -1723,6 +1723,210 @@ def zk_rail_aisle(time="day"):
     return "".join(p)
 
 
+# ================================================================== s07_shobo (1/1/2027)
+def _firetruck(x, y, k=1.0):
+    """Xe chữa cháy đỏ chung chung nhìn ngang, không tên sở/số xe. (x,y) = góc trái ở mặt đất."""
+    return (f'<g transform="translate({x},{y}) scale({k})">'
+            f'<path d="M0,-30 L0,-170 Q4,-190 26,-190 L150,-190 L150,-30 Z" fill="#d8342b" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="150" y="-168" width="370" height="138" fill="#d8342b" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M14,-112 L14,-164 Q16,-174 30,-174 L66,-174 L66,-112 Z" fill="#bfe0f2" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="80" y="-174" width="56" height="62" fill="#bfe0f2" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="28" y="-208" width="110" height="18" rx="8" fill="#ff5a4d" stroke="{INK}" stroke-width="5"/>'
+            '<path d="M3,-82 L517,-82" stroke="#ffffff" stroke-width="13"/>'
+            + "".join(f'<rect x="{168+i*86}" y="-152" width="74" height="56" fill="#c9ced6" stroke="{INK}" stroke-width="4"/>'
+                      + "".join(f'<path d="M{172+i*86},{yy} h66" stroke="#8d96a1" stroke-width="3"/>' for yy in (-140, -128, -116, -104)) for i in range(4))
+            + f'<path d="M160,-186 L516,-186 M160,-174 L516,-174" stroke="#aeb5bf" stroke-width="7"/>'
+            + "".join(f'<path d="M{xx},-188 L{xx},-172" stroke="#aeb5bf" stroke-width="5"/>' for xx in range(180, 516, 34))
+            + "".join(f'<circle cx="{cx}" cy="-28" r="33" fill="#26262b" stroke="{INK}" stroke-width="5"/><circle cx="{cx}" cy="-28" r="14" fill="#c9ced6"/>' for cx in (78, 330, 420))
+            + f'<circle cx="14" cy="-52" r="10" fill="#fff6c9" stroke="{INK}" stroke-width="4"/></g>')
+
+
+@_reg
+def zk_fire_garage(time="day"):
+    """Gara trạm cứu hoả: hai cửa cuốn, xe đỏ, giá treo áo chống cháy."""
+    n = time != "day"
+    p = [f'<rect {FULL} fill="{"#d9dde3" if not n else "#a9b2c2"}"/>',
+         f'<rect x="-200" y="-200" width="1680" height="262" fill="#8f2a24"/><rect x="430" y="6" width="420" height="50" rx="5" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + _txt(640, 43, "消防署", 36, "#b3261e")]
+    for x in (60, 660):
+        p.append(f'<rect x="{x}" y="92" width="560" height="340" fill="{"#26324f" if n else "#b9d8ea"}" stroke="#6b737e" stroke-width="10"/>'
+                 + f'<rect x="{x}" y="92" width="560" height="54" fill="#c3cad3" stroke="#6b737e" stroke-width="5"/>'
+                 + "".join(f'<path d="M{x+4},{y} h552" stroke="#98a1ad" stroke-width="3"/>' for y in (106, 120, 134)))
+    p.append(f'<rect x="-200" y="430" width="1680" height="490" fill="#a3a7ae"/><path d="M-200,434 L1480,434" stroke="#7d838d" stroke-width="6"/>'
+             '<path d="M60,720 L190,450 M620,720 L610,450 M1230,720 L1110,450" stroke="#f1c40f" stroke-width="9"/>')
+    p += [_firetruck(76, 462, 1.0), _firetruck(688, 462, 1.0)]
+    for i in range(4):
+        x = -110 + i * 42
+        p.append(f'<path d="M{x-16},200 L{x+16},200 L{x+20},320 L{x-20},320 Z" fill="#3a3f4b" stroke="{INK}" stroke-width="4"/><path d="M{x-19},270 h38" stroke="#f2d22e" stroke-width="9"/>')
+    p.append(_night(time, 0.16))
+    return "".join(p)
+
+
+def _bowl(x, y, k=1.0, left=True):
+    """Bát mì đang ăn dở + đôi đũa đặt ngang miệng bát."""
+    return (f'<g transform="translate({x},{y}) scale({k})"><ellipse cx="0" cy="44" rx="58" ry="10" fill="#000" opacity="0.16"/>'
+            f'<path d="M-76,0 Q-66,48 -30,50 L30,50 Q66,48 76,0 Z" fill="#2f4f8f" stroke="{INK}" stroke-width="5"/><path d="M-66,18 Q0,32 66,18" stroke="#fff" stroke-width="5" fill="none"/>'
+            f'<ellipse cx="0" cy="0" rx="76" ry="19" fill="#f6efdf" stroke="{INK}" stroke-width="5"/><ellipse cx="0" cy="2" rx="62" ry="13" fill="#b5763a"/>'
+            + ('<path d="M-36,2 Q-20,-9 -4,2 T28,2 M-28,7 Q-10,-3 6,7" stroke="#fff6e0" stroke-width="7" fill="none" stroke-linecap="round"/>' if left else '')
+            + f'<path d="M-92,-14 L84,-22 M-92,-5 L86,-13" stroke="{INK}" stroke-width="10" stroke-linecap="round"/><path d="M-92,-14 L84,-22 M-92,-5 L86,-13" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/></g>')
+
+
+@_reg
+def zk_fire_dining(time="day"):
+    """Phòng ăn trong trạm: loa lệnh, đồng hồ 12:31, bếp lớn, giá treo nồi."""
+    n = time != "day"
+    hour = (-40, 30) if n else (4, 186)
+    p = [f'<rect {FULL} fill="{"#efe7d6" if not n else "#cfc6b6"}"/>',
+         f'<rect x="70" y="90" width="270" height="200" fill="{"#16213f" if n else "#a9d3ef"}" stroke="#8a7a5a" stroke-width="9"/><svg x="75" y="95" width="260" height="190" viewBox="75 95 260 190">{_skyline(70, 340, 288, 977, n, 90)}</svg><path d="M205,90 V290" stroke="#8a7a5a" stroke-width="7"/>',
+         f'<circle cx="460" cy="150" r="58" fill="#fff" stroke="{INK}" stroke-width="8"/>'
+         + "".join(f'<rect x="457.5" y="98" width="5" height="11" fill="{INK}" transform="rotate({a} 460 150)"/>' for a in range(0, 360, 30))
+         + f'<path d="M460,150 V122" stroke="{INK}" stroke-width="8" stroke-linecap="round" transform="rotate({hour[0]+10} 460 150)"/><path d="M460,150 V108" stroke="{INK}" stroke-width="5" stroke-linecap="round" transform="rotate({hour[1]} 460 150)"/>',
+         f'<rect x="570" y="86" width="150" height="104" rx="10" fill="#dfe3e8" stroke="{INK}" stroke-width="5"/>' + "".join(f'<path d="M588,{y} h114" stroke="#7d8692" stroke-width="5"/>' for y in (106, 120, 134)) + f'<rect x="584" y="150" width="122" height="30" rx="5" fill="#d8342b" stroke="{INK}" stroke-width="3"/>' + _txt(645, 173, "出動", 24, "#fff"),
+         f'<rect x="840" y="250" width="420" height="190" fill="#c9ced6" stroke="{INK}" stroke-width="5"/><rect x="826" y="236" width="448" height="20" fill="#eef0f3" stroke="{INK}" stroke-width="4"/>'
+         f'<path d="M905,236 v-66 h150 v66 Z" fill="#aeb5bf" stroke="{INK}" stroke-width="5"/><ellipse cx="980" cy="170" rx="75" ry="14" fill="#dfe3e8" stroke="{INK}" stroke-width="5"/><path d="M905,196 h-22 M1055,196 h22" stroke="{INK}" stroke-width="9"/>'
+         + "".join(f'<path d="M{x},150 q14,-16 0,-34 q-14,-16 0,-34" stroke="#fff" stroke-width="7" fill="none" opacity="0.85" stroke-linecap="round"/>' for x in (950, 1005)),
+         f'<path d="M1120,60 h150" stroke="#8d96a1" stroke-width="8"/>' + "".join(f'<path d="M{x},64 v46" stroke="{INK}" stroke-width="5"/><circle cx="{x}" cy="128" r="21" fill="#8d96a1" stroke="{INK}" stroke-width="4"/>' for x in (1145, 1200, 1250)),
+         '<rect x="-200" y="430" width="1680" height="490" fill="#b99c74"/><path d="M-200,433 L1480,433" stroke="#8a6f4c" stroke-width="6"/>']
+    p.append(_night(time, 0.12))
+    return "".join(p)
+
+
+@_reg
+def zk_fire_dining_fg(time="day"):
+    """Bàn ăn dài; mấy bát mì ăn dở với đũa gác ngang."""
+    return (f'<rect x="-200" y="566" width="1680" height="380" fill="#9a744b"/><rect x="-200" y="552" width="1680" height="24" fill="#d8b98a" stroke="{INK}" stroke-width="4"/>'
+            + _bowl(190, 520, 0.95) + _bowl(1090, 520, 0.95))
+
+
+@_reg
+def zk_fire_dining_empty(time="day"):
+    """Phòng ăn sau khi có lệnh: cả bàn mì bỏ lại, ghế lệch."""
+    return zk_fire_dining(time)
+
+
+@_reg
+def zk_fire_dining_empty_fg(time="day"):
+    return (f'<rect x="-200" y="566" width="1680" height="380" fill="#9a744b"/><rect x="-200" y="552" width="1680" height="24" fill="#d8b98a" stroke="{INK}" stroke-width="4"/>'
+            + "".join(_bowl(x, 520, 0.85) for x in (110, 320, 960, 1170)))
+
+
+def _house(smoke=True, n=False):
+    w = "#e9dcc2" if not n else "#a79c8c"
+    sm = ""
+    if smoke:
+        r = random.Random(7)
+        sm = "".join(f'<circle cx="{840+r.randint(-70,70)+i*7}" cy="{250-i*24}" r="{44+i*7+r.randint(-8,8)}" fill="{r.choice(("#4a4d55","#5d616b","#6d727d"))}" opacity="0.9"/>' for i in range(13))
+    return (sm + f'<path d="M420,200 L700,80 L980,200 Z" fill="#5a6b86" stroke="{INK}" stroke-width="6"/><rect x="450" y="200" width="500" height="250" fill="{w}" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="500" y="300" width="96" height="150" fill="#7a5a3c" stroke="{INK}" stroke-width="5"/><circle cx="580" cy="378" r="6" fill="#e3bb4b"/>'
+            f'<rect x="650" y="250" width="100" height="90" fill="#a9d3ef" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="800" y="240" width="110" height="106" fill="{"#ff9a3c" if smoke else "#a9d3ef"}" stroke="{INK}" stroke-width="5"/>'
+            + ('<path d="M806,342 Q812,290 830,312 Q838,262 858,300 Q872,268 884,312 Q900,296 904,342 Z" fill="#ffe14d"/>'
+               + "".join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="#4a4d55" opacity="0.88"/>' for x, y, q in ((830, 246, 30), (870, 232, 38), (900, 214, 34))) if smoke else ''))
+
+
+@_reg
+def zk_fire_house(time="day"):
+    """Trước một ngôi nhà: khói đen ở cửa sổ bếp, xe đỏ đỗ bên trái, vòi nước trên đường."""
+    n = time != "day"
+    p = ['<defs>' + _grad("zk_sky_fh", "#0f1a3a" if n else "#9fb9cf", "#33477a" if n else "#e9eff4") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_fh)"/>',
+         _skyline(-200, 1480, 380, 655, n, 130), _house(True, n),
+         f'<rect x="-200" y="446" width="1680" height="480" fill="#8a8f98"/><path d="M-200,450 L1480,450" stroke="#c9ced6" stroke-width="14"/>',
+         _firetruck(-190, 486, 1.05),
+         f'<path d="M330,470 Q520,520 690,476 T860,452" stroke="{INK}" stroke-width="19" fill="none"/><path d="M330,470 Q520,520 690,476 T860,452" stroke="#f0e6cf" stroke-width="11" fill="none"/>',
+         _night(time, 0.16)]
+    return "".join(p)
+
+
+@_reg
+def zk_fire_after(time="day"):
+    """Cùng ngôi nhà, lửa đã tắt: cửa sổ cháy sém, đường ướt."""
+    n = time != "day"
+    p = ['<defs>' + _grad("zk_sky_fa", "#0f1a3a" if n else "#e7a977", "#33477a" if n else "#fdeed6") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_fa)"/>',
+         _skyline(-200, 1480, 380, 655, n, 130), _house(False, n),
+         f'<path d="M780,232 L930,232 L916,360 L794,360 Z" fill="#3a3434" opacity="0.75"/><rect x="800" y="240" width="110" height="106" fill="#1f1c1c" stroke="{INK}" stroke-width="5"/><path d="M806,240 Q820,190 846,206 Q862,170 884,206 Q904,196 906,240 Z" fill="#3a3434" opacity="0.7"/>',
+         '<rect x="-200" y="446" width="1680" height="480" fill="#7b808a"/><path d="M-200,450 L1480,450" stroke="#c9ced6" stroke-width="14"/>'
+         '<ellipse cx="420" cy="540" rx="210" ry="20" fill="#b5cbe0" opacity="0.6"/><ellipse cx="960" cy="510" rx="160" ry="14" fill="#b5cbe0" opacity="0.6"/>', _night(time, 0.16)]
+    return "".join(p)
+
+
+@_reg
+def zk_fire_smoke(time="day"):
+    """Hành lang đầy khói: chỉ còn sợi dây dẫn đường và một khung cửa mờ."""
+    r = random.Random(21)
+    p = [f'<rect {FULL} fill="#2b2d33"/>', '<path d="M-200,-200 L430,130 L430,420 L-200,760 Z" fill="#3a3d45"/><path d="M1480,-200 L850,130 L850,420 L1480,760 Z" fill="#3a3d45"/>',
+         f'<rect x="430" y="130" width="420" height="290" fill="#4a4e58"/><rect x="560" y="170" width="160" height="250" fill="#ff9a3c" opacity="0.55" stroke="{INK}" stroke-width="6"/><circle cx="696" cy="300" r="8" fill="#e3bb4b"/>',
+         '<path d="M-200,760 L430,420 L850,420 L1480,760 L1480,920 L-200,920 Z" fill="#212329"/>',
+         "".join(f'<ellipse cx="{r.randint(-100,1380)}" cy="{r.randint(0,330)}" rx="{r.randint(120,260)}" ry="{r.randint(40,90)}" fill="{r.choice(("#5d616b","#6d727d","#4a4d55"))}" opacity="{r.uniform(0.3,0.55):.2f}"/>' for _ in range(26)),
+         f'<path d="M80,720 Q380,520 640,430" stroke="#f2d22e" stroke-width="9" fill="none"/>']
+    return "".join(p)
+
+
+@_reg
+def zk_fire_smoke_fg(time="day"):
+    r = random.Random(33)
+    return "".join(f'<ellipse cx="{r.randint(-150,1430)}" cy="{r.randint(600,760)}" rx="{r.randint(160,300)}" ry="{r.randint(40,80)}" fill="#6d727d" opacity="{r.uniform(0.25,0.45):.2f}"/>' for _ in range(14))
+
+
+@_reg
+def zk_fire_school(time="day"):
+    """Trường cứu hoả: dùng lại sân tập, đổi biển."""
+    return zk_drill_yard(time).replace("警察学校", "消防学校").replace("zk_sky_dy", "zk_sky_fs").replace("#3c5a94", "#2b3a5e")
+
+
+@_reg
+def zk_fire_tower(time="day"):
+    """Sân huấn luyện cứu hộ: tháp tập, dây căng ngang giữa hai tháp, lưới."""
+    n = time != "day"
+    p = ['<defs>' + _grad("zk_sky_ft", "#e79b5a" if n else "#7fbfee", "#fbe3c3" if n else "#eef7fd") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_ft)"/>', _skyline(-200, 1480, 400, 414, False, 90)]
+    for x in (110, 930):
+        p.append(f'<rect x="{x}" y="40" width="240" height="390" fill="#d5cbb8" stroke="{INK}" stroke-width="6"/>'
+                 + "".join(f'<rect x="{x+34}" y="{y}" width="172" height="66" fill="#6b6458" stroke="{INK}" stroke-width="5"/><path d="M{x+34},{y+44} h172" stroke="#e0641a" stroke-width="7"/>' for y in (70, 190, 310)))
+    p.append(f'<path d="M350,110 Q640,134 930,110" stroke="{INK}" stroke-width="11" fill="none"/><path d="M350,110 Q640,134 930,110" stroke="#f4f1ea" stroke-width="6" fill="none"/>'
+             '<path d="M350,330 Q640,392 930,330" stroke="#2c5490" stroke-width="7" fill="none"/>' + "".join(f'<path d="M{x},{336+36*(1-((x-640)/290)**2):.0f} l44,-16 M{x},{322+36*(1-((x-640)/290)**2):.0f} l44,18" stroke="#2c5490" stroke-width="3"/>' for x in range(366, 900, 44))
+             + '<rect x="-200" y="428" width="1680" height="500" fill="#c8b083"/><path d="M-200,431 H1480" stroke="#a08a5c" stroke-width="6"/>')
+    return "".join(p)
+
+
+@_reg
+def zk_quake_site(time="day"):
+    """Hiện trường động đất (hư cấu): nhà gỗ đổ nghiêng, máy xúc dừng, đèn chiếu."""
+    n = time != "day"
+    r = random.Random(9)
+    p = ['<defs>' + _grad("zk_sky_qs", "#0d1530" if n else "#a9b6c4", "#2d3a5c" if n else "#e6ebf0") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_qs)"/>',
+         f'<rect x="-200" y="400" width="1680" height="520" fill="#8d8577"/>',
+         f'<path d="M330,300 L640,170 L1010,270 L960,310 L660,226 L372,338 Z" fill="#4f5d76" stroke="{INK}" stroke-width="6"/>'
+         f'<path d="M380,336 L660,230 L950,312 L1010,440 L320,440 Z" fill="#b9a88a" stroke="{INK}" stroke-width="6"/>'
+         f'<path d="M560,440 L600,330 L700,322 L720,440 Z" fill="#1d1b1a" stroke="{INK}" stroke-width="5"/>']
+    for _ in range(26):
+        x, y, a, w = r.randint(260, 1040), r.randint(380, 470), r.randint(-50, 50), r.randint(70, 190)
+        p.append(f'<rect x="{x}" y="{y}" width="{w}" height="15" fill="{r.choice(("#a98458","#8a6b4c","#c2a27a","#6e6a66"))}" stroke="{INK}" stroke-width="3" transform="rotate({a} {x} {y})"/>')
+    p.append(f'<g transform="translate(60,452)"><rect x="-60" y="-34" width="200" height="40" rx="20" fill="#2b2f3a" stroke="{INK}" stroke-width="5"/><path d="M-30,-36 V-120 H70 L96,-36 Z" fill="#f1c40f" stroke="{INK}" stroke-width="5"/><rect x="2" y="-108" width="60" height="44" fill="#bfe0f2" stroke="{INK}" stroke-width="4"/>'
+             f'<path d="M90,-60 L190,-210 L270,-120" stroke="{INK}" stroke-width="30" fill="none" stroke-linejoin="round"/><path d="M90,-60 L190,-210 L270,-120" stroke="#f1c40f" stroke-width="20" fill="none" stroke-linejoin="round"/><path d="M252,-130 l40,8 -10,46 -46,-14 Z" fill="#6b737e" stroke="{INK}" stroke-width="5"/></g>')
+    p.append(f'<path d="M1180,440 V180" stroke="{INK}" stroke-width="10"/><rect x="1130" y="130" width="100" height="56" rx="6" fill="{"#fff6c9" if n else "#dfe3e8"}" stroke="{INK}" stroke-width="5"/>'
+             + ('<path d="M1130,186 L560,470 L940,470 L1190,186 Z" fill="#fff6c9" opacity="0.16"/>' if n else ''))
+    p.append(_night(time, 0.1))
+    return "".join(p)
+
+
+@_reg
+def zk_udon_shop(time="day"):
+    """Quán mì udon nhỏ: rèm xanh, thực đơn giấy, quầy gỗ; qua cửa thấy gara đỏ."""
+    p = [f'<rect {FULL} fill="#f1e2c4"/>', "".join(f'<path d="M{x},-200 V430" stroke="#d9c39a" stroke-width="4"/>' for x in range(-180, 1480, 80)),
+         f'<rect x="440" y="110" width="400" height="320" fill="#a9d3ef" stroke="#6b4a2b" stroke-width="12"/><rect x="446" y="250" width="388" height="174" fill="#d9dde3"/>'
+         f'<svg x="446" y="116" width="388" height="308" viewBox="446 116 388 308">{_firetruck(470, 420, 0.66)}</svg><path d="M640,110 V430" stroke="#6b4a2b" stroke-width="9"/>',
+         "".join(f'<path d="M{440+i*100},96 h97 v92 q-48,12 -97,0 Z" fill="#23406e" stroke="{INK}" stroke-width="4"/>' + _txt(488 + i * 100, 160, t, 52, "#ffffff") for i, t in enumerate(("う", "ど", "ん", "処"))),
+         f'<rect x="420" y="84" width="440" height="14" fill="#6b4a2b" stroke="{INK}" stroke-width="3"/>']
+    for i, t in enumerate(("つけうどん", "かけうどん", "おにぎり")):
+        p.append(f'<rect x="{70+i*104}" y="110" width="78" height="250" fill="#fffaf0" stroke="#8a6b4c" stroke-width="4"/>' + "".join(_txt(109 + i * 104, 152 + k * 44, c, 36, "#2a2a2e") for k, c in enumerate(t)))
+    p.append(f'<rect x="930" y="250" width="300" height="16" fill="#6b4a2b" stroke="{INK}" stroke-width="4"/>' + "".join(f'<path d="M{x},212 q4,38 24,38 h20 q20,0 24,-38 Z" fill="{c}" stroke="{INK}" stroke-width="4"/>' for x, c in ((950, "#2f4f8f"), (1044, "#b5483a"), (1138, "#2f4f8f")))
+             + '<rect x="-200" y="430" width="1680" height="490" fill="#a8875c"/>')
+    return "".join(p)
+
+
+@_reg
+def zk_udon_shop_fg(time="day"):
+    return (f'<rect x="-200" y="566" width="1680" height="380" fill="#8a5a33"/><rect x="-200" y="552" width="1680" height="24" fill="#c08a52" stroke="{INK}" stroke-width="4"/>' + _bowl(640, 520, 1.0))
+
+
 def register():
     """Gắn các hàm zk_ vào module backgrounds để render.py tìm thấy bằng getattr(bg, tên)."""
     for name in NAMES:

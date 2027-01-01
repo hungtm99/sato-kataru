@@ -102,6 +102,17 @@
       ]
     },
     {
+      "ep": "s07_shobo",
+      "kind": "long",
+      "status": "pending",
+      "publish_at": "2027-01-05T18:00+07:00",
+      "shorts_at": [
+        "2027-01-08T20:00+07:00",
+        "2027-01-09T20:00+07:00"
+      ],
+      "note": ""
+    },
+    {
       "ep": "z39_satou",
       "kind": "short",
       "status": "uploaded",

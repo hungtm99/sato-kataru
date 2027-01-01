@@ -159,18 +159,18 @@
       "x": "うその119番が、3回。\n4回目の放送で、消防士は「あと、ひと口だけ」食べた。"
     },
     {
-      "from": "遠い町で、大きな地震",
-      "to": "カン。…カン。…カン。",
-      "hook": "重機を、全部|止めた",
-      "cliff": "がれきの下の音|正体は？",
-      "title": "がれきの下から「カン…カン…」救助隊が重機を止めた夜【アニメ】 #Shorts",
-      "desc": "大きな地震の次の夜。救助隊は重機も話し声も止めて、耳をすませた。がれきの下から聞こえてきた、小さな音の正体は。",
-      "x": "重機を止めて、耳をすます。\nがれきの下から「カン…カン…」と音がした。"
+      "from": "腕の力は、もうない",
+      "to": "いくら、つくのか",
+      "hook": "レスキュー隊|手当はいくら？",
+      "cliff": "人を助けた手当|1日いくら？",
+      "title": "命がけで人を助けるレスキュー隊、手当は1日いくら？【アニメ】 #Shorts",
+      "desc": "きびしい研修をこえて、ついにオレンジの服を着た消防士。では、人を助け出した日の手当は、いくらつく？",
+      "x": "命がけで人を助けるレスキュー隊。\n手当は、1日いくらだと思いますか？"
     }
   ],
   "shorts_tags": "#佐藤くんが語る #消防士 #ハイパーレスキュー #アニメ",
   "experiment": {
-    "gia_thuyet": "Leo 8 bậc + vế sau tiêu đề là một tình huống bỏ lửng (không phải câu hỏi), 7 giây mở đầu quay lại ở cao trào",
+    "gia_thuyet": "Leo 8 bậc + vế sau tiêu đề là một tình huống bỏ lửng (không phải câu hỏi), 7 giây mở đầu quay lại ở cao trào; một trong hai Short cắt mở bằng câu hỏi tiền (so với Short kể chuyện)",
     "do": "lượt xem sau 7 ngày, % còn xem ở giây 30",
     "so_voi": "s05_shirobai, s06_shinkansen"
   }

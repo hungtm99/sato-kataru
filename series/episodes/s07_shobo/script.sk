@@ -133,11 +133,11 @@ N 佐藤 normal wide >N deadpan: だから、あなたは/もう一度だけ、/
 !act 佐藤 stand
 !bgm triumph
 !title LEVEL 4|27歳|特別救助隊の隊員
-!show doc LEVEL 4　東京の手当|消防活動への出動　1回520円から|★人を助け出す仕事　1日260円|（2026年末の規則による）
 N 佐藤 happy wide >N happy: ついに、オレンジの服。/子どもたちが、道で/手をふってくれる。
 N 佐藤 worry close >N worry: さて、命がけで人を/助け出すと、手当は/いくら、つくのか。
 !pause 0.5
 N 佐藤 shock push >N deadpan: 最初に言った、あの数字。/1日、260円だ。
+!show doc LEVEL 4　東京の手当|消防活動への出動　1回520円から|★人を助け出す仕事　1日260円|（2026年末の規則による）
 N 佐藤 deadpan front >N deadpan: 1人につき、ではない。/何人助けても、1日260円。/おにぎり、1つか2つぶんだ。
 
 # わかること：食べることすら見られる／見る所：おにぎり／つなぎ：権田の教え
@@ -159,8 +159,8 @@ N 佐藤 fake_sad push >N deadpan: 僕なら、言い返している。/あな�
 !bgm calm
 !title LEVEL 5|31歳|消防士長
 !show doc LEVEL 5　消防士長|試験に受かると、階級が1つ上がる|★基本給　26万1,300円から|東京では、約3割がこの階級
-N 佐藤 normal wide >N deadpan: 31歳。試験に受かって、/消防士長になった。/「長」とつくが、署長ではない。
-N >権田 normal >佐藤 normal two >N deadpan: 同じ春、あの隊長が/定年で、署を去る。/最後の夜も、うどんだった。
+N 佐藤 normal wide >N deadpan: 31歳。試験に受かって、/消防士長になった。/えらい人には、まだ遠い。
+N >権田 normal >佐藤 normal two >N deadpan: 同じ春、あの隊長が/定年で、消防署を去る。/最後の夜も、うどんだった。
 N >権田 happy close >N deadpan: 「なんで、つけ麺にするか、/知ってるか」
 N 佐藤 normal close >N deadpan: 麺と、つゆを分けておく。/途中で出動しても、/麺が、のびないからだ。
 N >権田 normal push >N deadpan: 「箸を置くのは、/あきらめる、じゃない。/あとで食う、って約束だ」
@@ -180,7 +180,7 @@ N 佐藤 happy front >N happy: この約束が、いつ果たされるか。/気
 !show doc LEVEL 6　消防司令補|★基本給　27万1,900円から|隊員の命を、あずかる立場
 N 佐藤 normal wide >N deadpan: 36歳。小隊長になった。/今度は、あなたが/「行くぞ」と言う番だ。
 N >白石 worry >佐藤 normal two >N worry: その日、同じビルの/火災報知器が、3回鳴った。/3回とも、機械の誤作動。
-N 佐藤 worry close >N deadpan: 昼の12時すぎ。/つけうどんを、半分/食べたところで、4回目。
+N 佐藤 worry close >N deadpan: 昼の12時すぎ。/うどんを半分食べたところで、/4回目が、鳴った。
 N >白石 smirk push >N deadpan: 「また、誤作動ですよね。/あと、ひと口だけ…」
 !pause 0.7
 N 佐藤 deadpan close >N deadpan: あなたは、怒らなかった。/ただ、赤い箸を、/どんぶりの上に置いた。
@@ -296,8 +296,8 @@ N 佐藤 shock close >N deadpan: 店主の顔に、/見覚えがあった。
 N >黒川 worry push >N worry: 「あのころ、さみしくて。/誰かが来てくれるのが、/うれしかったんです」
 N 佐藤 sad close >N worry: あなたは、やっと言えた。/「あの日、7秒、遅れた。/うどんを、食べていた」
 !pause 0.9
-N >黒川 sad front >N worry: 店主は、少し、だまった。
-N >黒川 happy close push >N deadpan: 「ばあちゃん、あのあと/12年、生きました。昼は、/いつも一緒に食べました」
+N >黒川 sad front >N worry: 店の主人は、少し、だまった。
+N >黒川 happy close push >N deadpan: 「ばあちゃん、あのあと/12年も、元気でした。昼は、/いつも一緒に食べました」
 !pause 0.8
 N >鬼頭 normal wide >N deadpan: となりで、母が聞く。/「ごはん、ちゃんと食べた？」
 N 佐藤 normal close >N deadpan: 器の底に、あとひと口。/放送は、鳴らない。

@@ -27,6 +27,8 @@ def _kana(text, character, face):
     c = voices.cfg()
     ch = c["characters"].get(character) or c["characters"]["N"]
     vv = ch.get("voicevox", {})
+    if vv.get("engine") == "aivis":      # lồng tiếng bằng AivisSpeech: hỏi cách đọc qua giọng VOICEVOX cũ (1/1/2027: trước đó trả về trống)
+        vv = ch.get("voicevox_cu", vv)
     try:
         sid, _ = voices._resolve_style(vv, voices.FACE_TO_STYLE.get(face, "neutral"))
         q = urllib.parse.urlencode({"text": voices.clean(text), "speaker": sid})

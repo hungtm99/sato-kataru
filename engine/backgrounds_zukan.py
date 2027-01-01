@@ -1849,6 +1849,38 @@ def zk_fire_after(time="day"):
 
 
 @_reg
+def zk_fire_before(time="day"):
+    """Cùng ngôi nhà, chưa cháy: sạch sẽ, xe đỏ đỗ bên trái, người ta vừa bị gọi tới vô ích."""
+    n = time != "day"
+    return "".join(['<defs>' + _grad("zk_sky_fb", "#0f1a3a" if n else "#8cc4ee", "#33477a" if n else "#eaf5fc") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_fb)"/>',
+                    _skyline(-200, 1480, 380, 655, n, 130), _house(False, n),
+                    f'<rect x="-200" y="446" width="1680" height="480" fill="#8a8f98"/><path d="M-200,450 L1480,450" stroke="#c9ced6" stroke-width="14"/>',
+                    _firetruck(-190, 486, 1.05), _night(time, 0.16)])
+
+
+@_reg
+def zk_fire_fallen(time="night"):
+    """Ngay sau khi mái hiên trước cửa sập: mái gãy chắn cửa, ván và ngói rơi, bụi."""
+    r = random.Random(4)
+    d = (f'<path d="M440,330 L640,392 L632,418 L432,360 Z" fill="#5a6b86" stroke="{INK}" stroke-width="6"/><path d="M462,300 L492,446 M618,390 L598,446" stroke="#6e4f33" stroke-width="15"/>'
+         + "".join(f'<rect x="{x}" y="{y}" width="{w}" height="14" fill="{r.choice(("#a98458","#8a6b4c","#5a6b86","#6e6a66"))}" stroke="{INK}" stroke-width="3" transform="rotate({a} {x} {y})"/>'
+                   for x, y, w, a in ((r.randint(430, 620), r.randint(400, 462), r.randint(50, 130), r.randint(-45, 45)) for _ in range(15)))
+         + "".join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="#b9b2a6" opacity="0.5"/>' for x, y, q in ((430, 440, 46), (520, 420, 60), (620, 436, 52), (690, 452, 34))))
+    return zk_fire_house(time) + d
+
+
+@_reg
+def zk_night_store(time="night"):
+    """Cửa hàng nhỏ ban đêm (hư cấu, không tên): đèn sáng, kệ cơm nắm, xe đỏ đỗ ngoài."""
+    shelf = "".join(f'<path d="M{x},{y} l20,-36 l20,36 Z" fill="#ffffff" stroke="{INK}" stroke-width="4"/><rect x="{x+12}" y="{y-14}" width="16" height="14" fill="#26362c"/>' for y in (262, 342) for x in range(700, 1000, 58))
+    return "".join(['<defs>' + _grad("zk_sky_ns", "#0d1530", "#2d3a5c") + '</defs>', f'<rect {FULL} fill="url(#zk_sky_ns)"/>', _skyline(-200, 1480, 380, 655, True, 120),
+                    f'<rect x="420" y="96" width="660" height="350" fill="#eef0f3" stroke="{INK}" stroke-width="6"/><rect x="420" y="96" width="660" height="76" fill="#3c8a5a" stroke="{INK}" stroke-width="6"/>' + _txt(750, 150, "おにぎり", 46, "#ffffff"),
+                    f'<rect x="450" y="196" width="190" height="250" fill="#fff6d6" stroke="#6b737e" stroke-width="8"/><path d="M545,196 V446" stroke="#6b737e" stroke-width="7"/><rect x="672" y="196" width="376" height="176" fill="#fff6d6" stroke="#6b737e" stroke-width="8"/><path d="M676,266 H1044 M676,346 H1044" stroke="#c9a66b" stroke-width="9"/>', shelf,
+                    f'<rect x="-200" y="446" width="1680" height="480" fill="#3b404c"/><path d="M420,450 L1080,450 L1240,720 L300,720 Z" fill="#fff6d6" opacity="0.14"/><path d="M-200,450 H1480" stroke="#8d96a1" stroke-width="10"/>',
+                    _firetruck(-190, 490, 1.05)])
+
+
+@_reg
 def zk_fire_smoke(time="day"):
     """Hành lang đầy khói: chỉ còn sợi dây dẫn đường và một khung cửa mờ."""
     r = random.Random(21)
@@ -1881,7 +1913,7 @@ def zk_fire_tower(time="day"):
         p.append(f'<rect x="{x}" y="40" width="240" height="390" fill="#d5cbb8" stroke="{INK}" stroke-width="6"/>'
                  + "".join(f'<rect x="{x+34}" y="{y}" width="172" height="66" fill="#6b6458" stroke="{INK}" stroke-width="5"/><path d="M{x+34},{y+44} h172" stroke="#e0641a" stroke-width="7"/>' for y in (70, 190, 310)))
     p.append(f'<path d="M350,110 Q640,134 930,110" stroke="{INK}" stroke-width="11" fill="none"/><path d="M350,110 Q640,134 930,110" stroke="#f4f1ea" stroke-width="6" fill="none"/>'
-             '<path d="M350,330 Q640,392 930,330" stroke="#2c5490" stroke-width="7" fill="none"/>' + "".join(f'<path d="M{x},{336+36*(1-((x-640)/290)**2):.0f} l44,-16 M{x},{322+36*(1-((x-640)/290)**2):.0f} l44,18" stroke="#2c5490" stroke-width="3"/>' for x in range(366, 900, 44))
+             '<path d="M350,330 Q640,392 930,330" stroke="#2c5490" stroke-width="7" fill="none"/>'
              + '<rect x="-200" y="428" width="1680" height="500" fill="#c8b083"/><path d="M-200,431 H1480" stroke="#a08a5c" stroke-width="6"/>')
     return "".join(p)
 

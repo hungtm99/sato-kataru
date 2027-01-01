@@ -63,6 +63,7 @@ STYLES = {
     "rescue": {"suit": "#f0701f", "trouser": "#e0641a", "traits": ["glasses_round"], "outfit": "rescue", "boot": "#1b1b1f"},
     "rescue_helmet": {"suit": "#f0701f", "trouser": "#e0641a", "traits": ["glasses_round"], "outfit": "rescue",
                       "glove": "#f1f3f6", "boot": "#1b1b1f", "fhelmet": "#f7c531"},
+    "gakuran": {"suit": "#23252d", "trouser": "#1d1f26", "traits": ["glasses_round"], "outfit": "gakuran"},   # đồng phục học sinh cổ đứng
     "apron": {"suit": "#f4f1ea", "trouser": "#3b3f4a", "traits": ["glasses_round"], "outfit": "apron"},
 }
 # cánh tay mượn từ tư thế sẵn có của chars._arm
@@ -114,11 +115,11 @@ def _variant(name, style):
             c[k] = list(v) if isinstance(v, list) else v
     if name == "sato" and style == "base":
         c["traits"] = ["glasses_round", "eye_bags", "loose_tie"]
-    if c.get("outfit") in ("fireduty", "turnout", "rescue", "apron"):   # đồ nghề: bỏ cà vạt, khăn túi, áo khoác mỏng, tai nghe
+    if c.get("outfit") in ("fireduty", "turnout", "rescue", "apron", "gakuran"):   # đồ nghề: bỏ cà vạt, khăn túi, áo khoác mỏng, tai nghe
         drop = {"slim_tie", "stripe_tie", "loose_tie", "pocket_square", "cardigan", "shoulder_cardigan", "pearls", "earbuds", "gold_watch"}
         c["traits"] = [t for t in c["traits"] if t not in drop]
         c["female"] = False      # quần dài
-    if name == "kurokawa" and (c.get("cap") or c.get("fhelmet")):   # tóc vuốt cao đâm xuyên mũ → dùng nếp tóc thấp khi đội mũ
+    if name == "kurokawa" and (c.get("cap") or c.get("fhelmet") or c.get("outfit") == "gakuran"):   # tóc vuốt cao đâm xuyên mũ → dùng nếp tóc thấp khi đội mũ
         c["hair_style"] = "sato"
         c["traits"] = [t for t in c["traits"] if t != "shine"]
     return c
@@ -209,6 +210,11 @@ def _outfit_front(kind, c, sh, hip):
                 + f'<path d="M0,{sh+38} L0,{hip}" stroke="#1c1f26" stroke-width="6"/>'
                 + "".join(f'<rect x="-9" y="{y}" width="18" height="9" rx="2" fill="#c9ced6" stroke="{INK}" stroke-width="2"/>' for y in (sh+48, sh+96, sh+122))
                 + f'<path d="M-40,{sh+6} L-34,{hip-34} M40,{sh+6} L34,{hip-34}" stroke="#15151a" stroke-width="10"/>')
+    if kind == "gakuran":
+        return (f'<path d="M-30,{sh-2} Q0,{sh+14} 30,{sh-2} L28,{sh+18} Q0,{sh+34} -28,{sh+18} Z" fill="#30333e" stroke="{INK}" stroke-width="4"/>'
+                f'<path d="M-24,{sh+1} Q0,{sh+12} 24,{sh+1}" stroke="#fff" stroke-width="5" fill="none"/><path d="M0,{sh+30} L0,{hip}" stroke="#0f1015" stroke-width="5"/>'
+                + "".join(f'<circle cx="0" cy="{y}" r="6.5" fill="#e3bb4b" stroke="{INK}" stroke-width="2.5"/>' for y in range(sh+48, hip-6, 30))
+                + f'<path d="M-50,{sh+66} h30" stroke="#0f1015" stroke-width="5"/>')
     if kind == "apron":
         return (f'<path d="M-22,{sh+2} L0,{sh+34} L22,{sh+2} Z" fill="#fff" stroke="{INK}" stroke-width="3.5"/>'
                 f'<path d="M-32,{sh+4} L-34,{sh+52} M32,{sh+4} L34,{sh+52}" stroke="#23406e" stroke-width="9"/>'

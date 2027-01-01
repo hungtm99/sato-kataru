@@ -61,9 +61,9 @@ N >権田 deadpan >佐藤 worry two >N deadpan: 「鳴ったら、1分で出る�
 N 佐藤 worry front >N worry: ところが、東京の119番の/約2割は、急ぎではない/用件だという。
 N 佐藤 deadpan close >N deadpan: その週も、同じ家から3回、/「火事です」と電話がきた。/3回とも、うそだった。
 
-@scene zk_fire_after day 佐藤:330 黒川:960 |
+@scene zk_fire_before day 佐藤:330 黒川:960 |
 !style 佐藤 turnout
-!style 黒川 student
+!style 黒川 gakuran
 !act 佐藤 stand
 !act 黒川 stand
 !bgm mystery
@@ -93,7 +93,7 @@ N 佐藤 worry push >N worry: 先に着いた隊が、/台所のおばあさん�
 
 @scene zk_fire_after day 佐藤:330 黒川:960 |
 !style 佐藤 turnout
-!style 黒川 student
+!style 黒川 gakuran
 !act 佐藤 stand
 !act 黒川 stand
 !bgm calm
@@ -141,7 +141,7 @@ N 佐藤 shock push >N deadpan: 最初に言った、あの数字。/1日、260�
 N 佐藤 deadpan front >N deadpan: 1人につき、ではない。/何人助けても、1日260円。/おにぎり、1つか2つぶんだ。
 
 # わかること：食べることすら見られる／見る所：おにぎり／つなぎ：権田の教え
-@scene zk_street_night night 佐藤:640 |
+@scene zk_night_store night 佐藤:640 |
 !style 佐藤 rescue
 !act 佐藤 stand
 !bgm calm
@@ -271,6 +271,10 @@ N 佐藤 worry close >N worry: 行け、と言いたい。/でも、屋根の音
 N 佐藤 deadpan close push >N deadpan: 「待て」
 !pause 1.0
 N >白石 angry wide >N worry: 1秒。2秒。にらまれた。/5秒。6秒。/そして、7秒目。
+
+@scene zk_fire_fallen night 佐藤:330 白石:960 |
+!act 佐藤 stand
+!act 白石 stand
 N 佐藤 shock wide shake >N deadpan: 玄関の屋根が、/音をたてて、落ちた。
 !pause 0.6
 N 佐藤 deadpan front >N deadpan: 「裏から、行け」

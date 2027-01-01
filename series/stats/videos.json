@@ -1,11 +1,31 @@
 {
- "generated": "2026-12-31 10:37",
+ "generated": "2027-01-01 10:44",
  "channel": {
   "subs": 7,
-  "views": 27962,
-  "n": 36
+  "views": 29297,
+  "n": 38
  },
  "videos": [
+  {
+   "id": "gFm5B7_Nq-Q",
+   "title": "20人に1人しかなれない「検事」、最初の給料はいくら？【アニメ】 #Shorts",
+   "privacy": "public",
+   "at": "2026-12-31T13:00:11Z",
+   "s": 30,
+   "views": 835,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "CRZprMi7z5s",
+   "title": "【由来】大晦日の夜は、まだ去年？昔の日本人の答えは…【アニメ】",
+   "privacy": "public",
+   "at": "2026-12-31T11:00:14Z",
+   "s": 46,
+   "views": 38,
+   "likes": 2,
+   "comments": 0
+  },
   {
    "id": "CWhCbaHybYY",
    "title": "「お前が運転してたの？ごめん、俺…」新幹線を降りた幼なじみのひと言【アニメ】 #Shorts",
@@ -72,16 +92,6 @@
    "privacy": "private",
    "at": "2027-01-01T13:00:00Z",
    "s": 31,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "gFm5B7_Nq-Q",
-   "title": "20人に1人しかなれない「検事」、最初の給料はいくら？【アニメ】 #Shorts",
-   "privacy": "private",
-   "at": "2026-12-31T13:00:00Z",
-   "s": 30,
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -162,7 +172,7 @@
    "privacy": "private",
    "at": "2027-01-03T11:00:00Z",
    "s": 549,
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -182,7 +192,7 @@
    "privacy": "public",
    "at": "2026-12-30T13:00:27Z",
    "s": 29,
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -192,7 +202,7 @@
    "privacy": "public",
    "at": "2026-12-30T11:00:24Z",
    "s": 45,
-   "views": 1112,
+   "views": 1118,
    "likes": 10,
    "comments": 0
   },
@@ -222,8 +232,8 @@
    "privacy": "public",
    "at": "2026-12-29T11:00:15Z",
    "s": 49,
-   "views": 1037,
-   "likes": 5,
+   "views": 1238,
+   "likes": 6,
    "comments": 0
   },
   {
@@ -242,7 +252,7 @@
    "privacy": "public",
    "at": "2026-12-28T11:00:19Z",
    "s": 47,
-   "views": 1172,
+   "views": 1178,
    "likes": 7,
    "comments": 0
   },
@@ -262,7 +272,7 @@
    "privacy": "public",
    "at": "2026-12-26T12:30:05Z",
    "s": 46,
-   "views": 1304,
+   "views": 1305,
    "likes": 7,
    "comments": 0
   },
@@ -297,22 +307,12 @@
    "comments": 0
   },
   {
-   "id": "CRZprMi7z5s",
-   "title": "【由来】大晦日の夜は、まだ去年？昔の日本人の答えは…【アニメ】",
-   "privacy": "private",
-   "at": "2026-12-31T11:00:00Z",
-   "s": 46,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "-YX8zA0a-9A",
    "title": "【由来】冬至のゆず湯はビタミンCのため？江戸っ子の意外な理由【アニメ】",
    "privacy": "public",
    "at": "2026-12-20T11:00:38Z",
    "s": 43,
-   "views": 1036,
+   "views": 1037,
    "likes": 4,
    "comments": 0
   },
@@ -322,7 +322,7 @@
    "privacy": "public",
    "at": "2026-12-19T11:00:20Z",
    "s": 56,
-   "views": 1246,
+   "views": 1247,
    "likes": 2,
    "comments": 0
   },
@@ -412,7 +412,7 @@
    "privacy": "public",
    "at": "2026-12-13T09:00:27Z",
    "s": 714,
-   "views": 36,
+   "views": 37,
    "likes": 1,
    "comments": 0
   },
@@ -442,7 +442,7 @@
    "privacy": "public",
    "at": "2026-12-11T11:00:22Z",
    "s": 41,
-   "views": 1807,
+   "views": 1808,
    "likes": 2,
    "comments": 1
   },
